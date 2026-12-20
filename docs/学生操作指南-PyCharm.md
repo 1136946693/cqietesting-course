@@ -1,6 +1,9 @@
 # 学生操作指南 · PyCharm 图形界面版
 
-本指南假设你已安装 PyCharm，且教师已把你添加为仓库协作者。全程点按钮操作，不需要敲 Git 命令。
+本指南假设你已安装 PyCharm，且**教师已把你添加为仓库协作者**。全程点按钮操作，不需要敲 Git 命令。
+
+> **前提：仓库是 Private（私有）**，为保护全班姓名学号。没被加为协作者之前，打开仓库链接会显示 404、克隆也会失败，这是正常的。
+> 开通步骤：注册 GitHub 账号 → 把用户名报给老师 → 接受邀请邮件 → 登录后再做下面的第一步。详见《学生操作手册》第零部分。
 
 ---
 
@@ -9,10 +12,12 @@
 1. 打开 PyCharm，在欢迎界面点 **Get from VCS**
    （若已打开项目：`File → New → Project from Version Control`）。
 2. Version control 选 **Git**。
-3. URL 填入教师给的仓库地址，例如 `https://gitee.com/xxx/test-cases-repo.git`。
+3. URL 填：`https://github.com/mxwang1234/cqietesting-course.git`
 4. Directory 选一个本地存放路径，点 **Clone**。
-5. 弹出登录框时，输入你的 Gitee / GitHub 账号密码或访问令牌。
-6. 克隆完成后，PyCharm 右下角出现 **Git** 工具窗口，左侧出现项目文件树。
+5. 弹出 **Connect to GitHub** 登录窗口时，点 **Sign in with your browser**（用浏览器登录），在打开的页面点绿色 **Authorize** 完成授权。
+   - 若浏览器页面加载慢，刷新一次再点；也可以切到 **Token** 标签填 Personal Access Token（勾选 `repo` 权限）。
+   - **GitHub 不接受账号密码**，不要填登录密码。
+6. 克隆完成后，PyCharm 右下角出现 **Git** 工具窗口，左侧出现项目文件树。若提示 `Repository not found`，先回去确认协作者邀请是否已接受。
 
 ---
 
@@ -20,7 +25,8 @@
 
 1. 在 PyCharm 底部点 **Git** 工具窗口 → 上方 **Branches** 按钮（或右下角分支名）。
 2. 点 **New Branch**。
-3. 分支名填 `student/你的学号-姓名`，例如 `student/2024001-张三`，点 Create。
+3. 分支名填 `学号-姓名`，和你在 `students/` 下的文件夹名一致，例如 `249970243-赵泽宇`，点 Create。
+   （建议用学号或拼音，避免中文分支名在部分环境出现编码问题。）
 4. 确认右下角分支名已变成你自己的分支。
 
 > 之后每次都在这个分支上写用例，不要切回 main 写。
@@ -52,17 +58,19 @@
 
 推送后，在浏览器里操作：
 
-1. 打开仓库网页，点 **Pull Request**（Gitee 叫 **合并请求**）。
-2. 源分支选 `student/你的学号-姓名`，目标分支选 `main`。
-3. 标题写清本次提交内容，点创建。
-4. 等待教师审核合并。
+1. 打开 `https://github.com/mxwang1234/cqietesting-course`，点 **Pull requests** 标签（推送自己分支后，页面上方通常会出现绿色的 **Compare & pull request** 按钮，点它更快）。
+2. 确认 **base: `main` ← compare: `学号-姓名`**（左边是 main，右边是你自己的分支，别选反）。
+3. 标题写清本次提交内容，如 `249970243-赵泽宇 第3节课 提交随访管理用例`，点 **Create pull request**。
+4. 等待教师审核合并。**`main` 受保护，你无法直接推送或自己合并**，只能由老师合入。
 
 ---
 
 ## 六、常见问题
 
 - **Pull 时提示冲突**：说明别人改了同一文件。只改自己文件夹一般不会有冲突；若出现，先点 `Merge` 解决，或找教师协助，不要强行 Push。
-- **Push 被拒绝**：先 Pull 再 Push。
+- **Push 被拒绝**：先 Pull 再 Push；如果是往 `main` 推被拒，那是分支保护生效了，改成推自己的分支。
+- **克隆时提示 Repository not found / 网页 404**：仓库是 Private，说明协作者邀请还没接受或浏览器没登录 GitHub，先完成开通步骤。
+- **反复弹登录框**：确认浏览器授权时点的是绿色 Authorize 按钮；仍不行就用 Token 方式。
 - **看不到 Git 工具窗口**：菜单 `View → Tool Windows → Git` 打开。
 - **提交信息写错了**：提交窗口里可以 Amend（修改上次提交），但推送后不建议改。
 

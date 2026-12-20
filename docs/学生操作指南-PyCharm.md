@@ -61,14 +61,14 @@
 1. 打开 `https://github.com/mxwang1234/cqietesting-course`，点 **Pull requests** 标签（推送自己分支后，页面上方通常会出现绿色的 **Compare & pull request** 按钮，点它更快）。
 2. 确认 **base: `main` ← compare: `学号-姓名`**（左边是 main，右边是你自己的分支，别选反）。
 3. 标题写清本次提交内容，如 `249970243-赵泽宇 第3节课 提交随访管理用例`，点 **Create pull request**。
-4. 等待教师审核合并。**`main` 受保护，你无法直接推送或自己合并**，只能由老师合入。
+4. 等待教师审核合并。**`main` 由老师统一合入，不要自己推送或合并**（私有仓库免费版没有自动拦截，请务必遵守）。
 
 ---
 
 ## 六、常见问题
 
 - **Pull 时提示冲突**：说明别人改了同一文件。只改自己文件夹一般不会有冲突；若出现，先点 `Merge` 解决，或找教师协助，不要强行 Push。
-- **Push 被拒绝**：先 Pull 再 Push；如果是往 `main` 推被拒，那是分支保护生效了，改成推自己的分支。
+- **Push 被拒绝**：先 Pull 再 Push；如果是往 `main` 推，请改成推自己的分支（`main` 由老师统一合入）。
 - **克隆时提示 Repository not found / 网页 404**：仓库是 Private，说明协作者邀请还没接受或浏览器没登录 GitHub，先完成开通步骤。
 - **反复弹登录框**：确认浏览器授权时点的是绿色 Authorize 按钮；仍不行就用 Token 方式。
 - **看不到 Git 工具窗口**：菜单 `View → Tool Windows → Git` 打开。

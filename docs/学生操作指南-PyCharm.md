@@ -1,9 +1,9 @@
 # 学生操作指南 · PyCharm 图形界面版
 
-本指南假设你已安装 PyCharm，且**教师已把你添加为仓库协作者**。全程点按钮操作为主，个别同步步骤用内置终端。
+本指南假设你已安装 PyCharm。全程点按钮操作为主，个别同步步骤用内置终端。
 
-> **前提：仓库是 Private（私有）**，为保护全班姓名学号。没被加为协作者之前，打开仓库链接会显示 404、克隆也会失败，这是正常的。
-> 开通步骤：注册 GitHub 账号 → 把用户名报给老师 → 接受邀请邮件 → **Fork 到自己账号** → 再做下面的第一步。详见《学生操作手册》第零部分。
+> **前提：仓库是 Public（公开）**，不需要老师加协作者、不需要邀请邮件。
+> 准备步骤：注册 GitHub 账号 → **Fork 到自己账号** → 再做下面的第一步；另外把用户名报给老师登记成绩即可。详见《学生操作手册》第零部分。
 
 **本课程采用 Fork + PR 流程**：你先把老师的仓库 Fork 到自己账号，之后**所有克隆、提交、推送都在你自己的 fork 上**，写完从网页发起 Pull Request 申请合入老师原仓库。你的提交永远不会误改老师的 `main`。
 
@@ -22,10 +22,10 @@
 2. Version control 选 **Git**。
 3. URL 填**你自己 fork 的地址**：`https://github.com/你的用户名/cqietesting-course.git`
 4. Directory 选一个本地存放路径，点 **Clone**。
-5. 弹出 **Connect to GitHub** 登录窗口时，点 **Sign in with your browser**（用浏览器登录），在打开的页面点绿色 **Authorize** 完成授权。
+5. 首次 Push 弹出 **Connect to GitHub** 登录窗口时，点 **Sign in with your browser**（用浏览器登录），在打开的页面点绿色 **Authorize** 完成授权。
    - 若浏览器页面加载慢，刷新一次再点；也可以切到 **Token** 标签填 Personal Access Token（勾选 `repo` 权限）。
    - **GitHub 不接受账号密码**，不要填登录密码。
-6. 克隆完成后，PyCharm 右下角出现 **Git** 工具窗口，左侧出现项目文件树。若提示 `Repository not found`，先回去确认协作者邀请是否已接受、fork 是否创建成功。
+6. 克隆完成后，PyCharm 右下角出现 **Git** 工具窗口，左侧出现项目文件树。若提示 `Repository not found`，检查 fork 是否创建成功、URL 里的用户名有没有写错。
 7. **添加上游仓库**：`Git → Manage Remotes` → 点 `+`，Name 填 `upstream`，URL 填 `https://github.com/mxwang1234/cqietesting-course.git`。这一步用来每节课同步老师合入的最新内容。
 
 > 记牢：**`origin` = 你的 fork，`upstream` = 老师原仓库**。别把老师的地址填进 Clone 的 URL。
@@ -92,7 +92,7 @@
 
 - **Pull 时提示冲突**：说明别人改了同一文件。只改自己文件夹一般不会有冲突；若出现，先点 `Merge` 解决，或找教师协助，不要强行 Push。
 - **Push 被拒绝**：先 Pull 再 Push；如果是往 `main` 推，请改成推自己的分支（`main` 由老师统一合入）。
-- **克隆时提示 Repository not found / 网页 404**：仓库是 Private，说明协作者邀请还没接受、fork 没建好或浏览器没登录 GitHub，先完成开通步骤。
+- **克隆时提示 Repository not found / 网页 404**：仓库是 Public，正常不该出现 404。检查地址拼写、fork 是否建好；若老师已把仓库临时关闭（改回 Private），未登录就会显示 404，属正常。
 - **不小心克隆了老师的仓库**：`Git → Manage Remotes` 把 `origin` 的 URL 改成自己 fork 的地址（不会丢已有改动），再补一个 `upstream` 指向老师仓库。
 - **fork 的 main 落后 / PR 有冲突**：先按第四部分第 1 步同步 `upstream`，再合并到自己的分支，Push 后 PR 自动更新。
 - **PR 里选不到老师原仓库**：在 PR 页面顶部把 base repository 切到 `mxwang1234/cqietesting-course`、base branch 选 `main`。

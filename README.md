@@ -21,9 +21,11 @@ test-cases-repo/
 │           ├── 03-随访管理/   UC-FOL-01~10
 │           └── 04-消息管理/   UC-MSG-01~05
 └── docs/                      文档
-    ├── 学生操作指南-PyCharm.md
-    ├── 教师操作指南.md
-    └── require/               项目需求文档（写用例的依据）
+    ├── 学生操作手册.md         完整协作流程（命令行 + PyCharm，必读）
+    ├── 学生操作指南-PyCharm.md  PyCharm 图形界面版
+    ├── 教师操作指南.md         教师配置与审核说明
+    ├── 过程文档模板/           测试报告/计划/用例/需求/缺陷记录模板
+    └── requirement/           项目需求文档（写用例的依据）
         ├── 开发需求文档_含用例格式的需求文档.html
         ├── 造口患者术后回访应用系统需求规格说明书.docx
         └── 项目需求.docx
@@ -34,11 +36,14 @@ test-cases-repo/
 
 ## 快速开始（学生）
 
-1. 在 PyCharm 中克隆本仓库：`File → New → Project from Version Control`，填入仓库地址。
-2. 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解命名与提交规范。
-3. 打开 `students/` 下**已为你预建的** `学号-姓名` 文件夹（不要新建），按 [学生操作指南](docs/学生操作指南-PyCharm.md) 在对应模块目录编写用例。
-4. 写用例前先阅读 `docs/require/` 里的需求文档，编号和模块按需求来。
-5. 每次提交前先 `Pull`，减少冲突。
+本仓库为 **Private**，采用 **Fork + Pull Request** 协作。完整步骤见 [学生操作手册](docs/学生操作手册.md)。
+
+1. 注册 GitHub 账号并把**用户名**报给老师，收到邀请后点 **Accept invitation**。
+2. 在仓库页面点 **Fork**，复制一份到自己账号。
+3. 克隆**你自己的 fork**：`https://github.com/你的用户名/cqietesting-course.git`（PyCharm 用 `Get from VCS`），并添加 `upstream` 指向老师原仓库。
+4. 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解命名与提交规范，按 [PyCharm 版指南](docs/学生操作指南-PyCharm.md) 建自己的 `学号-姓名` 分支。
+5. 打开 `students/` 下**已为你预建的** `学号-姓名` 文件夹（不要新建）写用例；写前先读 `docs/requirement/` 里的需求文档。
+6. 每次开始写之前先 `git fetch upstream` 同步最新 `main`；写完 push 到自己的 fork，再从网页发起 PR 等老师合入。
 
 ## 教师说明
 
@@ -48,4 +53,5 @@ test-cases-repo/
 
 - 只提交 `.md` 用例文件，不要提交截图、临时文件或 IDE 配置。
 - 每人只修改自己文件夹内的内容，避免互相覆盖。
+- **只往自己的 fork 推送**，不要向老师原仓库 push；`main` 由老师统一合入。
 - 分支命名、提交信息格式见 CONTRIBUTING.md。

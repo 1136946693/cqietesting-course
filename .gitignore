@@ -13,3 +13,6 @@ desktop.ini
 *.tmp
 *.log
 ~$*
+
+# 开发参考系统源码（体积大，不纳入用例仓库）
+visit_system/

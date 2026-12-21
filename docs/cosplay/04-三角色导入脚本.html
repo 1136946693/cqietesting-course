@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角色导入脚本（需求评审会开场与收口）</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --line:#e2e8f0; --ink:#1e293b; --muted:#64748b;
+    --blue:#2563eb; --blue-bg:#eff6ff; --amber:#b45309; --amber-bg:#fffbeb;
+    --green:#15803d; --green-bg:#f0fdf4; --violet:#7c3aed; --violet-bg:#f5f3ff;
+    --rose:#be123c; --rose-bg:#fff1f2;
+    --shadow:0 2px 12px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+  header{background:linear-gradient(120deg,#6d28d9,#7c3aed 55%,#4f46e5);color:#fff;padding:28px 32px}
+  header h1{margin:0;font-size:25px}
+  header p{margin:8px 0 0;opacity:.93;font-size:14px}
+  .badges{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:13px}
+  main{max-width:1120px;margin:22px auto;padding:0 18px}
+  nav{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:20px;box-shadow:var(--shadow);display:flex;gap:6px;flex-wrap:wrap}
+  nav a{color:var(--violet);text-decoration:none;font-size:13.5px;padding:6px 11px;border-radius:8px}
+  nav a:hover{background:var(--violet-bg)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:22px;box-shadow:var(--shadow)}
+  h2{font-size:20px;margin:0 0 4px;color:#5b21b6;border-left:5px solid var(--violet);padding-left:12px}
+  h3{font-size:16px;margin:20px 0 6px;color:#1e40af}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .card.prod{border-top:4px solid var(--blue)}
+  .card.dev{border-top:4px solid var(--green)}
+  .card.test{border-top:4px solid var(--amber)}
+  .card h3{margin-top:0}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:8px}
+  .tag.prod{background:var(--blue-bg);color:var(--blue)}
+  .tag.dev{background:var(--green-bg);color:var(--green)}
+  .tag.test{background:var(--amber-bg);color:var(--amber)}
+  .say{background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:8px;padding:12px 16px;margin:8px 0;font-size:14.5px}
+  .say::before{content:"照读话术";display:block;font-size:11.5px;font-weight:700;color:var(--blue);letter-spacing:1px;margin-bottom:5px}
+  .say.dev{background:var(--green-bg);border-left-color:var(--green)}
+  .say.dev::before{content:"开发话术";color:var(--green)}
+  .say.test{background:var(--amber-bg);border-left-color:var(--amber)}
+  .say.test::before{content:"测试话术";color:var(--amber)}
+  .cue{background:var(--rose-bg);border-radius:8px;padding:8px 14px;margin:8px 0;font-size:13px;color:var(--rose)}
+  .cue b{color:#9f1239}
+  .out{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:8px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--blue-bg);color:#1e40af}
+  .note{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px}
+  .note.violet{background:var(--violet-bg);border-left:4px solid var(--violet)}
+  .note.amber{background:var(--amber-bg);border-left:4px solid var(--amber)}
+  .small{font-size:12.5px;color:var(--muted)}
+  @media print{
+    body{background:#fff} header{background:#6d28d9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav{display:none} section{box-shadow:none;break-inside:avoid} .card{break-inside:avoid}
+    .say,.cue,.out{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>三角色导入脚本（需求评审会开场与收口）</h1>
+  <p>软件综合项目实训（测试方向）· 三天角色扮演专用 ｜ 产品 / 开发 / 测试依次入场，评审后收口制定测试计划</p>
+  <div class="badges">
+    <span class="badge">三场：12/22 · 12/23 · 12/24</span>
+    <span class="badge">角色：产品 · 开发 · 测试（循环扮演）</span>
+    <span class="badge">两类讲法：上机演示 / 对着文档讲</span>
+    <span class="badge">收口：制定测试计划 + 产出归档</span>
+  </div>
+</header>
+<main>
+<nav>
+  <a href="#intro">使用说明</a>
+  <a href="#prod">产品导入</a>
+  <a href="#dev">开发导入</a>
+  <a href="#test">测试导入</a>
+  <a href="#compare">两类模块讲法</a>
+  <a href="#days">三天背景与范围</a>
+  <a href="#plan">收口·测试计划</a>
+  <a href="#output">角色最终产出</a>
+</nav>
+
+<section id="intro">
+  <h2>使用说明</h2>
+  <ul>
+    <li><b>位置：</b>接在《需求评审会议主持脚本》"1 开场说明"之后、"2 议程介绍"之前，约 10—12 分钟（产品 6—8′、开发 2′、测试 2′）。</li>
+    <li><b>方式：</b>不再由主持人独白，而是三个角色依次入场陈述；主持人只在旁控场、计时。</li>
+    <li><b>会议链接：</b>用占位符 <code>[腾讯会议链接]</code>，上课前把真实链接填入话术即可。</li>
+    <li><b>两类讲法：</b>系统有页面的模块上机演示；没部署的模块<b>照样要讲</b>——打开需求文档逐条讲，不跳过、不猜测。</li>
+  </ul>
+  <div class="note violet"><b>一致性提醒：</b>全程使用统一术语——<b>需求说明卡</b>（产品陈述）、<b>需求问题单</b>（开发/测试提问）、<b>需求说明（完善版）</b>（会后由测试学生汇总产出）、<b>过程记录</b>、<b>阶段总结</b>、<b>测试计划</b>（三天评审收口产出）。本脚本不含具体测试用例表内容。</div>
+</section>
+
+<section id="prod">
+  <h2>一、产品角色导入（五个动作）<span class="tag prod">产品</span></h2>
+  <div class="card prod">
+    <h3>① 群里发会议链接（入会前）</h3>
+    <div class="say">各位同事好，我是今天的产品。评审会 X 点开始，会议链接：<b>[腾讯会议链接]</b>，请准时入会。今天评审范围 <b id="scope-1">SYS-01~05、ORG-01~05（基础数据与权限域）</b>，请提前看一下手里的《需求说明卡》。</div>
+    <div class="out">产出：全员入会、范围与会议信息同步到群。</div>
+  </div>
+  <div class="card prod">
+    <h3>② 说明评审范围与模块（入会后）</h3>
+    <div class="say">今天共 <b id="count-1">10</b> 个模块，分两类讲法：<b>系统有页面的模块</b>，我上机演示；<b>系统无界面的模块</b>，我和大家对着需求文档逐条讲，一条条过。</div>
+  </div>
+  <div class="card prod">
+    <h3>③ 介绍项目背景与为什么开发这些模块</h3>
+    <div class="say">我们做的是造口患者术后回访应用系统，患者出院后要长期随访。今天这批模块是系统的地基——先把用户、医院、科室、护士、患者建起来，没有它们，后面的问卷、随访都无从谈起。</div>
+    <p class="small">12/23、12/24 的范围与背景句见下方"三天背景与范围"，照读时替换本段即可。</p>
+  </div>
+  <div class="card prod">
+    <h3>④ 逐模块讲解——按两类方式</h3>
+    <div class="say"><b>可 demo 的模块：</b>我上机操作演示，每讲一个说清三件事——解决什么问题、业务规则是什么、什么情况算做完。<b>没部署的模块：</b>我打开需求文档，对着原文念编号、定义、关键用例和业务规则。</div>
+    <div class="say">这几个模块系统里没有界面，我们不猜、不跳过，直接看需求文档。文档里写清楚的我们确认，没写清的，正是今天要评出来的问题。比如<b>参数配置（FR-1.5）</b>，就讲 4.1.5 节的两个配置项和 UC-BF-008 规约——文档有、系统没页面，这一点请开发和测试重点问。</div>
+    <div class="cue"><b>控场：</b>两类模块都要讲，时间大致对半；无界面模块必须"打开文档念原文"，不能凭印象口头描述。</div>
+    <div class="out">产出：《模块演示记录》、填写中的《需求说明卡》（两类模块均覆盖）。</div>
+  </div>
+  <div class="card prod">
+    <h3>⑤ 交棒</h3>
+    <div class="say">我讲完了。下面请开发、测试按各自角度提问——可 demo 的看现场现象，没界面的看需求文档，两类都要评。</div>
+  </div>
+</section>
+
+<section id="dev">
+  <h2>二、开发角色导入（按权责）<span class="tag dev">开发</span></h2>
+  <div class="card dev">
+    <div class="say dev">我是今天的开发。我从<b>能不能实现</b>的角度评需求：关注字段与数据约束、接口关联、状态流转、边界与异常。可 demo 的模块，我看系统里的字段和边界；没界面的模块，我对着需求文档问——数据结构怎么支撑、接口和关联写清没有、异常边界定义没有。我提问会念出编号、说明依据，请产品对应作答。我的产出是《开发视角需求问题单》。</div>
+    <div class="out">产出：《开发视角需求问题单》（两类模块均覆盖，逐条念编号与依据）。</div>
+  </div>
+</section>
+
+<section id="test">
+  <h2>三、测试角色导入（按权责）<span class="tag test">测试</span></h2>
+  <div class="card test">
+    <div class="say test">我是今天的测试，兼本场记录员。我从<b>能不能验证</b>的角度评需求：关注验收标准、判定口径、异常场景、数据准备。可 demo 的模块，我按现场现象核对判定口径；没界面的模块，我对着文档问——验收标准写没写、异常怎么处理、数据怎么准备。按老师要求，我还补一条产品视角、一条开发视角的问题，不只站在测试立场。会后我汇总三方问题单成《需求说明（完善版）》，待确认项次日回执。</div>
+    <div class="out">产出：《测试视角需求问题单》《多视角需求问题清单》、会后《需求说明（完善版）》。</div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>四、两类模块讲法对照</h2>
+  <table>
+    <tr><th style="width:16%">模块类型</th><th style="width:34%">怎么讲 / 怎么评</th><th style="width:26%">依据来源</th><th style="width:24%">举例（12/22）</th></tr>
+    <tr><td><b style="color:#b45309">系统有页面（可 demo）</b></td><td>产品上机演示；开发看字段/约束/边界；测试按现场现象核对判定口径</td><td>部署系统（localhost:8091）+ 需求文档</td><td>SYS-01 用户管理、ORG-01 医院管理、ORG-02 科室管理、ORG-03 医护基本信息、ORG-05 患者列表</td></tr>
+    <tr><td><b style="color:#475569">系统无界面（对着文档讲）</b></td><td>产品打开需求文档逐条念；开发问数据结构/接口/异常；测试问验收标准/数据准备——<b>照样讲、照样评</b></td><td>需求文档原文（4.1.x 章节 + 用例表）</td><td>SYS-02 角色管理、SYS-03 菜单管理、SYS-04 字典管理、SYS-05 日志管理、ORG-04 医护二维码</td></tr>
+  </table>
+  <div class="note amber"><b>关键：</b>橙色=可 demo 演示，灰色=对着文档讲解，两者都在评审范围内；区别是"讲的方式"，不是"讲不讲"。参数配置（FR-1.5）属灰色类，按文档讲、记为待确认。</div>
+</section>
+
+<section id="days">
+  <h2>五、三天的背景句与范围</h2>
+  <table>
+    <tr><th style="width:14%">场次</th><th style="width:24%">范围（产品第②点念）</th><th style="width:16%">可 demo</th><th style="width:46%">项目背景句（产品第③点念）</th></tr>
+    <tr><td><b>12/22 第①场</b></td><td>SYS-01~05、ORG-01~05（基础数据与权限域）</td><td>5 个</td><td>系统地基——先把用户、医院、科室、护士、患者建起来，没有它们，后面的问卷、随访都无从谈起。</td></tr>
+    <tr><td><b>12/23 第②场</b></td><td>ORG-06~09、FOL-01~06（业务主流程域）</td><td>4 个</td><td>核心业务——出院登记按配置生成随访计划、发问卷、护士核实随访记录，把随访从线下电话变成线上可追踪、可统计。</td></tr>
+    <tr><td><b>12/24 第③场</b></td><td>FOL-07~10、MSG-01~05（支撑与统计域）</td><td>3 个</td><td>价值延伸——宣教知识、公益活动、AI 问答、人工咨询帮患者康复，康复分析报告让医生看效果；没有它们，随访数据沉淀不下来。</td></tr>
+  </table>
+  <div class="cue"><b>控场：</b>产品照读时把第①段的范围、数量、背景句替换成当天那一行；三场结构完全相同，只换内容。</div>
+</section>
+
+<section id="plan">
+  <h2>六、收口：制定测试计划（三天评审完成后）<span class="tag test">测试牵头</span></h2>
+  <p class="sub">三天评审全部结束后，由测试角色牵头，依据《需求说明（完善版·终稿）》收口，形成测试计划，作为后续编写与执行工作的依据。</p>
+  <div class="card test">
+    <h3>谁来做、依据什么</h3>
+    <div class="say test">三天评审的结论都落在《需求说明（完善版）》里了。我现在依据这份完善版需求主持制定测试计划：明确本次测哪些模块、用什么策略、在什么环境上测、谁负责哪块、什么时间完成。我们把评审成果转成可执行的测试安排。</div>
+  </div>
+  <div class="card">
+    <h3>测试计划要包含的内容</h3>
+    <table>
+      <tr><th style="width:22%">条目</th><th>填写要点</th></tr>
+      <tr><td>测试范围</td><td>以完善版需求为准，列出本次要测的模块（覆盖可 demo 与无界面两类，无界面模块按文档需求验证）；标注不在本次范围的内容。</td></tr>
+      <tr><td>测试策略</td><td>功能测试为主，覆盖正常流程、异常流程、边界/校验；按模块优先级安排先后。</td></tr>
+      <tr><td>测试环境</td><td>已部署系统（localhost:8091）+ 需求文档作为验证依据；说明数据准备方式。</td></tr>
+      <tr><td>人员分工</td><td>按四大模块（SYS / ORG / FOL / MSG）分配到人，明确谁编写、谁执行、谁汇总。</td></tr>
+      <tr><td>时间安排</td><td>衔接进度表：12/25 起编写、1/4—1/5 评审修订、1/6—1/7 执行、1/8 总结归档。</td></tr>
+      <tr><td>准入 / 准出</td><td>准入：需求基线已确认、系统可访问；准出：计划内测试项执行完毕、缺陷有结论。</td></tr>
+    </table>
+    <div class="cue"><b>控场：</b>这里只制定"计划"（范围、策略、分工、时间、准入准出），<b>不展开具体测试用例表</b>；用例在计划通过后按进度表另行编写。</div>
+  </div>
+  <div class="card">
+    <h3>收口动作与产出</h3>
+    <div class="say test">测试计划初稿我今天就整理出来，产品、开发核对范围和分工是否准确，老师确认后定稿。定稿后，我们按计划进入后续编写环节——评审不是终点，把结论落到计划和文档里，后面的工作才有据可依。</div>
+    <div class="out">产出：《测试计划》、需求说明（完善版·终稿）、三天过程记录与阶段总结（归档到本组文件夹）。</div>
+  </div>
+</section>
+
+<section id="output">
+  <h2>七、三个角色最终要交的东西</h2>
+  <table>
+    <tr><th style="width:16%">角色</th><th style="width:46%">导入与评审中的职责</th><th>最终产出</th></tr>
+    <tr><td><b style="color:var(--blue)">产品</b></td><td>发会议链接、说明范围、讲项目背景、两类模块都讲清；对质疑答辩，按意见修订</td><td>《模块演示记录》《需求说明卡》、需求说明（完善版）中的需求修订部分</td></tr>
+    <tr><td><b style="color:var(--green)">开发</b></td><td>从可实现性提问（字段/约束/接口/边界），两类模块均覆盖，念编号说依据</td><td>《开发视角需求问题单》、需求可行性结论</td></tr>
+    <tr><td><b style="color:var(--amber)">测试</b></td><td>从可验证性提问（验收/异常/判定/数据），补产品与开发视角各一条；汇总问题单；牵头制定测试计划</td><td>《测试视角需求问题单》《多视角需求问题清单》《需求说明（完善版）》《测试计划》、待确认项回执</td></tr>
+  </table>
+  <div class="note violet"><b>闭环：</b>产品讲解 → 开发/测试提问 → 结论（通过 / 需修改 / 待确认）→ 完善版需求 → 测试计划 → 后续编写与执行。每一环都有对应产出，过程记录与阶段总结随阶段归档。</div>
+</section>
+</main>
+</body>
+</html>

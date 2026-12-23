@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>造口手术项目 · 接口文档与 IP 地址查询方法</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#14213d; --sub:#4a5b7a;
+    --line:#e3eaf4; --accent:#2563eb; --accent2:#7c3aed;
+    --highlight:#fff4d6; --highlight-ink:#8a5a00;
+    --ok:#0f766e; --ok-bg:#e6f7f4; --warn:#b45309; --warn-bg:#fff7e6;
+    --code-bg:#0f172a; --code-ink:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+  header{background:linear-gradient(125deg,#1e3a8a 0%,#2563eb 55%,#7c3aed 100%);
+    color:#fff;border-radius:20px;padding:34px 38px;box-shadow:0 14px 34px rgba(37,99,235,.22)}
+  header .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+    padding:3px 12px;border-radius:999px;font-size:12px;letter-spacing:.5px;margin-bottom:12px}
+  header h1{margin:0;font-size:28px;letter-spacing:.5px}
+  header p{margin:8px 0 0;opacity:.92;font-size:14px}
+  .formula{margin-top:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    border-radius:14px;padding:16px 20px;font-size:16px;font-weight:600}
+  .formula code{background:rgba(0,0,0,.22);padding:2px 8px;border-radius:6px;font-family:Consolas,monospace}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 30px;margin-top:22px;box-shadow:0 4px 16px rgba(20,33,61,.04)}
+  h2{margin:0 0 6px;font-size:20px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:14px;font-weight:700}
+  .lead{color:var(--sub);font-size:14px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fbfdff}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--accent)}
+  .card p{margin:0;font-size:13.5px;color:var(--sub)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:var(--ok-bg);color:var(--ok);margin-left:6px;vertical-align:middle}
+  .code{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;
+    font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;overflow-x:auto;margin:10px 0 0;white-space:pre-wrap;word-break:break-all}
+  .code .k{color:#93c5fd}.code .s{color:#86efac}.code .c{color:#94a3b8}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin:7px 0;font-size:14px}
+  li b{color:var(--ink)}
+  .note{background:var(--highlight);border-left:4px solid #f59e0b;color:var(--highlight-ink);
+    border-radius:0 12px 12px 0;padding:12px 16px;font-size:13.5px;margin-top:16px}
+  .warn{background:var(--warn-bg);border-left:4px solid #d97706;color:var(--warn);
+    border-radius:0 12px 12px 0;padding:12px 16px;font-size:13.5px;margin-top:16px}
+  .why{display:grid;gap:8px;margin-top:14px}
+  .why-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;font-size:13.5px;color:var(--sub)}
+  .why-item b{color:var(--ink)}
+  .generator{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;
+    border-radius:16px;padding:20px 22px;margin-top:16px}
+  .gen-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .gen-row label{font-weight:700;font-size:14px}
+  .gen-row input{flex:1;min-width:220px;padding:10px 14px;border:2px solid #bfdbfe;border-radius:10px;
+    font-size:15px;font-family:Consolas,monospace;outline:none;background:#fff;color:var(--ink)}
+  .gen-row input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+  .btn{border:0;border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:700;cursor:pointer;
+    background:var(--accent);color:#fff;transition:.15s}
+  .btn:hover{background:#1d4ed8}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid #bfdbfe}
+  .btn.ghost:hover{background:#eff6ff}
+  .links{margin-top:16px;display:grid;gap:9px}
+  .link-item{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 14px;flex-wrap:wrap}
+  .link-item .meta{font-size:12.5px;color:var(--sub);min-width:120px;font-weight:700}
+  .link-item a{font-family:Consolas,monospace;font-size:13.5px;color:var(--accent);
+    text-decoration:none;word-break:break-all;flex:1;min-width:220px}
+  .link-item a:hover{text-decoration:underline}
+  .link-item .cp{border:1px solid var(--line);background:#f8fafc;color:var(--sub);
+    border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .link-item .cp:hover{border-color:var(--accent);color:var(--accent)}
+  table{border-collapse:collapse;width:100%;margin-top:12px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+  th{background:#f1f5f9;color:var(--ink);font-weight:700}
+  td code{background:#f1f5f9;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;color:#be185d}
+  footer{text-align:center;color:var(--sub);font-size:12.5px;margin-top:28px}
+  @media(max-width:600px){.wrap{padding:16px 12px 40px}header{padding:24px 20px}section{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">软件性能测试课程 · 实验环境说明</div>
+  <h1>造口手术项目 · 接口文档与 IP 地址查询方法</h1>
+  <p>后端 8080 一个地址同时提供前端页面、接口和 Swagger 文档，不需要 nginx。换地方、换 WiFi 后 IP 会变，但端口和接口路径不变 —— 学会自己查 IP、拼地址，就能随时找到接口文档。</p>
+  <div class="formula">接口文档地址 ＝ <code>http://</code> ＋ <code>本机IP</code> ＋ <code>:8080</code> ＋ <code>/swagger-ui.html</code></div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>先确认服务在跑，再找接口文档</h2>
+  <p class="lead">接口文档是后端服务自己提供的，服务没启动就打不开；先确认 8080 在监听。</p>
+  <ul>
+    <li>按 Win+R 输入 <code>cmd</code> 回车，执行 <code>netstat -ano | findstr 8080</code>；看到 <code>LISTENING</code> 才说明后端在跑。</li>
+    <li>没有 <code>LISTENING</code> 说明服务没启动，请联系部署人员按部署说明启动后端；启动后本页面所有地址即可使用。</li>
+    <li>不要重复启动：8080 已经被占用时再起一个会失败。</li>
+  </ul>
+  <div class="why">
+    <div class="why-item"><b>① 启动时动态生成接口清单：</b>后端启动时会扫描代码中的 Controller 注解，在内存里生成接口清单（即 <code>/v2/api-docs</code>），所以文档不是硬盘上现成的静态文件，而是始终与当前运行代码一致。</div>
+    <div class="why-item"><b>② 访问时由服务实时返回页面与响应：</b>打开 <code>swagger-ui.html</code> 时，文档页面和接口清单由运行中的后端即时返回，点 Try it out 也是实时调用接口；服务一关就无人监听 8080，自然看不到文档。</div>
+  </div>
+  <div class="note"><b>一个要点：</b>本项目后端程序自带前端页面和接口文档，所以 <b>8080 起来了，页面、接口、Swagger 文档就全都有了</b>；8091 只是可选的 nginx 代理层，不是必须。</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>接口文档可以从哪里查到</h2>
+  <p class="lead">不需要任何额外脚本或本地路径，用浏览器和系统自带功能就能查到。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>① 服务自带的 Swagger 页面 <span class="pill">推荐</span></h3>
+      <p><b>http://&lt;本机IP&gt;:8080/swagger-ui.html</b><br>
+      页面标题「造口手术项目接口文档」，左侧按业务模块分类，共 21 个分类、156 个接口。点开可看请求方式、路径、参数与返回结构，还能直接 Try it out 调试。</p>
+    </div>
+    <div class="card">
+      <h3>② Swagger 接口清单 JSON</h3>
+      <p><b>http://&lt;本机IP&gt;:8080/v2/api-docs</b><br>
+      全部接口的结构化定义，可导入 Postman / JMeter 批量生成请求，做接口自动化和压测时最方便。</p>
+    </div>
+    <div class="card">
+      <h3>③ 浏览器开发者工具 <span class="pill">最通用</span></h3>
+      <p>打开已经能访问的系统页面，按 <b>F12</b> → <b>Network（网络）</b> → 刷新页面，点开任意一条请求，在 Headers 里看 <b>Request URL</b>：里面就包含真实的 <b>IP、端口和接口路径</b>。换任何项目都能用这一招。</p>
+    </div>
+  </div>
+  <div class="note"><b>端口怎么确认：</b>从浏览器地址栏、F12 的 Request URL 里可直接看到实际端口；也可以用 <code>netstat -ano | findstr LISTENING</code> 查看本机正在监听的端口。本项目后端默认 <b>8080</b>、nginx 默认 <b>8091</b>，以实际看到的为准。</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>IP 地址怎么拿到</h2>
+  <p class="lead">四种通用方式任选一种，拿到当前上网网卡的 IPv4 地址，就是下文的 &lt;本机IP&gt;；都不依赖项目里的任何脚本。</p>
+  <ul>
+    <li><b>方法 A：ipconfig（最常用）</b> —— 按 Win+R 输入 <code>cmd</code> 回车，执行 <code>ipconfig</code>，找到当前上网网卡（一般是 WLAN 或 以太网）的「IPv4 地址」，如 <code>192.168.0.101</code>。</li>
+    <li><b>方法 B：浏览器 F12 网络面板</b> —— 页面能打开时，按 <b>F12 → Network</b> 刷新页面，点开任一请求看 <b>Request URL</b>，例如 <code>http://192.168.0.101:8080/noauth/ddlist</code>，其中的 IP 和端口就是当前访问地址；同 WiFi 下其他设备把这个 IP 填进自己的浏览器即可访问。</li>
+    <li><b>方法 C：浏览器地址栏 / 系统网络设置</b> —— 地址栏里 <code>http://</code> 后到冒号之间的部分就是 IP（若是 <code>localhost</code> 或 <code>127.0.0.1</code>，说明就在本机）；也可在「设置 → 网络和 Internet → 状态 → 查看网络属性」里看「IPv4 地址」，手机连同一 WiFi 时可在 WiFi 详情里查看。</li>
+    <li><b>方法 D：PowerShell 一行筛出有效 IP</b></li>
+  </ul>
+  <div class="code"><span class="c"># 自动排除回环地址和未联网的自动地址</span>
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object {$_.IPAddress -ne '127.0.0.1' -and $_.IPAddress -notlike '169.254.*'} | Select-Object InterfaceAlias,IPAddress</div>
+  <div class="warn"><b>别认错：</b><code>127.0.0.1</code> 是本机回环地址，<code>169.254.x.x</code> 是没连上网时的自动地址，这两个都不是给局域网其他设备访问用的 IP。</div>
+  <div class="note"><b>关于 localhost：</b>它是「当前这台电脑自己」的别名，永远等于 <code>127.0.0.1</code>，<b>不是某台固定机器的地址</b>。在部署服务的电脑上打开 <code>localhost:8080</code> 能访问；在别的电脑上打开 <code>localhost:8080</code> 访问的是那台电脑自己，所以打不开。跨设备访问要填部署机的 IPv4 地址。</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>换地方之后：输入新 IP，自动生成全部地址</h2>
+  <p class="lead">把上面查到的 IPv4 填进输入框，下面所有链接会立刻更新，可直接点击或复制；只在本机自测可点「用 localhost」。</p>
+  <div class="generator">
+    <div class="gen-row">
+      <label for="ipInput">当前 &lt;本机IP&gt;：</label>
+      <input id="ipInput" type="text" placeholder="例如 192.168.0.101（换成你查到的 IP）" autocomplete="off">
+      <button class="btn" id="btnLocal">用 localhost（本机自测）</button>
+      <button class="btn ghost" id="btnClear">清空</button>
+    </div>
+    <div class="links" id="links"></div>
+  </div>
+  <div class="note">换网络时只需重新执行 <code>ipconfig</code> 拿到新 IP 并填入上方，<b>端口 8080 / 8091 与所有接口路径都不变，也不需要重启服务</b>。若只在部署项目的这台电脑上测试，直接用 <code>localhost</code>，IP 怎么变都不影响。</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>一分钟验证是否找对</h2>
+  <ul>
+    <li>浏览器打开 <b>http://&lt;本机IP&gt;:8080/swagger-ui.html</b>，能看到「造口手术项目接口文档」即成功。</li>
+    <li>或直接访问 <b>http://&lt;本机IP&gt;:8080/noauth/ddlist</b>，返回 <code>{"success":true, ...}</code> 说明后端接口正常。</li>
+    <li>打开 <b>http://&lt;本机IP&gt;:8080/</b> 还能直接看到系统前端页面，因为前端文件已打包在后端服务里。</li>
+  </ul>
+  <div class="note">8091 是 nginx 前端端口，nginx 未启动<b>不影响</b>直接访问 8080 上的页面、接口和接口文档；若走 nginx 代理，路径为 <code>http://&lt;本机IP&gt;:8091/api/&lt;接口路径&gt;</code>。</div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>做接口测试 / 性能测试时怎么填（JMeter）</h2>
+  <table>
+    <tr><th>项目</th><th>填写内容</th></tr>
+    <tr><td>协议</td><td><code>http</code></td></tr>
+    <tr><td>服务器名称或 IP</td><td><code>&lt;本机IP&gt;</code>（本机测试填 <code>127.0.0.1</code> 或 <code>localhost</code>）</td></tr>
+    <tr><td>端口号</td><td><code>8080</code>（直接压后端，不经过 nginx 8091，结果更干净）</td></tr>
+    <tr><td>路径</td><td>Swagger 查到的具体接口路径，例如 <code>/noauth/ddlist</code></td></tr>
+    <tr><td>鉴权</td><td>大多数接口需在请求头加 <code>Authorization: &lt;登录返回的token&gt;</code>；登录接口 <code>POST /baseUserInfo/login</code>，请求体字段 <code>phoneNumber</code>、<code>password</code>、<code>loginType</code>（手机号登录填 <code>010002</code>）</td></tr>
+    <tr><td>免登录白名单</td><td><code>/login</code>、<code>/noauth</code>、<code>/enroll</code>、<code>/upload</code>、<code>/swagger</code>、<code>/download</code> 等</td></tr>
+  </table>
+  <div class="warn"><b>容易踩的坑：</b>项目配置文件中若出现 <code>hostAddress</code> 之类的旧服务器地址（如 <code>42.192.2.69</code>），那是原项目遗留，不是当前部署机器的地址。实验时一律以自己 <code>ipconfig</code> 或 F12 查到的 &lt;本机IP&gt; 为准。</div>
+</section>
+
+<footer>造口手术项目 · 接口文档与 IP 地址查询方法　|　离线可用，无需联网</footer>
+</div>
+
+<script>
+const P = "8080", F = "8091";
+const items = [
+  {name:"Swagger 接口文档", p:"/swagger-ui.html", tip:"浏览器打开，按模块查看并调试接口"},
+  {name:"接口清单 JSON", p:"/v2/api-docs", tip:"可导入 Postman / JMeter"},
+  {name:"免登录测试接口", p:"/noauth/ddlist", tip:"返回医院下拉列表，用于验证连通"},
+  {name:"免登录字典接口", p:"/noauth/getDictionaryByType?t=016", tip:"返回指定类型数据字典"},
+  {name:"登录接口（POST）", p:"/baseUserInfo/login", tip:"取 token 供后续请求使用"},
+  {name:"系统前端页面", p:"/", tip:"前端已打包在 8080 服务里，无需 nginx"},
+  {name:"nginx 代理接口（可选）", p:":"+F+"/api/noauth/ddlist", tip:"仅在 nginx 运行时可用", front:true}
+];
+const box = document.getElementById("links");
+const inp = document.getElementById("ipInput");
+
+function render(){
+  const host = inp.value.trim().replace(/^https?:\/\//,"").replace(/\/+$/,"");
+  box.innerHTML = "";
+  items.forEach(it => {
+    const url = host ? ("http://" + host + (it.front ? it.p : ":" + P + it.p))
+                     : ("http://<本机IP>" + (it.front ? it.p : ":" + P + it.p));
+    const row = document.createElement("div");
+    row.className = "link-item";
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = it.name;
+    const a = document.createElement("a");
+    if (host) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    a.textContent = url;
+    a.title = it.tip;
+    const btn = document.createElement("button");
+    btn.className = "cp";
+    btn.textContent = "复制";
+    btn.onclick = () => {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.textContent = "已复制"; setTimeout(() => btn.textContent = "复制", 1200);
+      }).catch(() => {
+        const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t);
+        t.select(); document.execCommand("copy"); t.remove();
+        btn.textContent = "已复制"; setTimeout(() => btn.textContent = "复制", 1200);
+      });
+    };
+    row.append(meta, a, btn);
+    box.appendChild(row);
+  });
+}
+inp.addEventListener("input", render);
+document.getElementById("btnLocal").onclick = () => { inp.value = "localhost"; render(); };
+document.getElementById("btnClear").onclick = () => { inp.value = ""; render(); };
+render();
+</script>
+</body>
+</html>

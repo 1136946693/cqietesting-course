@@ -1,6 +1,5 @@
 # PyCharm / IDE
-.idea/
-*.iml
+# .idea/ 与 *.iml 不再忽略：教师要求将 PyCharm 项目配置一并纳入版本控制
 *.ipr
 *.iws
 
@@ -14,5 +13,4 @@ desktop.ini
 *.log
 ~$*
 
-# 开发参考系统源码（体积大，不纳入用例仓库）
-visit_system/
+# 开发参考系统源码：教师要求一并纳入版本控制（不再忽略 visit_system/）

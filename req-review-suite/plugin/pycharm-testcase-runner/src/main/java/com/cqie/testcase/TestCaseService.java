@@ -33,7 +33,15 @@ public class TestCaseService {
     }
 
     public void load(File file) throws IOException {
-        document = TestCaseDocument.load(file);
+        File target = file;
+        if (file != null && file.getName().toLowerCase().endsWith(".testcases.md")) {
+            String name = file.getName();
+            File json = new File(file.getParentFile(), name.substring(0, name.length() - 3) + ".json");
+            if (json.isFile()) {
+                target = json;
+            }
+        }
+        document = TestCaseDocument.load(target);
         fireChanged();
     }
 

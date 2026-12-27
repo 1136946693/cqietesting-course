@@ -3,7 +3,9 @@
 """企业级需求评审规则引擎。
 
 输入：需求文档 .md
-输出：<文档名>-评审报告.html、<文档名>-评审数据.json、<文档名>-评审修订版.md
+输出：<文档名>-评审报告.html；
+      评审结论为「通过」或「有条件通过」时自动生成 <文档名>-评审修订版.md（--no-revise 可关闭）；
+      --with-data 可另生成 <文档名>-评审数据.json
 
 仅使用 Python 标准库，离线执行。规则判据见 references/评审规则库.md，
 报告格式见 references/HTML报告规范.md，自校验见 references/自校验清单.md。
@@ -921,8 +923,12 @@ def render_html(ctx):
         for item in ctx["revision_manual"]:
             parts.append("<li>%s</li>" % esc(item))
         parts.append("</ul>")
+    elif ctx.get("revision_requested"):
+        parts.append("<p>评审结论为「%s」，需求存在需整改问题，本次<strong>不生成修订版</strong>；"
+                     "请先按报告修改需求并重新评审，结论达到「通过」或「有条件通过」后才会生成修订版需求说明。</p>" % esc(ctx["verdict"]))
     else:
-        parts.append("<p>本次未生成修订版（使用了 --no-revise）。</p>")
+        parts.append("<p>本次评审按 <code>--no-revise</code> 仅生成评审报告，未生成修订版需求说明；"
+                     "去掉该参数重新运行即可自动生成。</p>")
     parts.append("</section>")
 
     # 7 selfcheck
@@ -1013,7 +1019,7 @@ def selfcheck(ctx, original_text, revision_text, revision_path):
     else:
         for cid, name in (("SC-08", "修订版已生成"), ("SC-09", "修订记录存在"),
                           ("SC-10", "阻断项清零"), ("SC-11", "问题收敛"), ("SC-12", "待确认标注")):
-            checks.append((cid, name, True, "本次使用 --no-revise，跳过"))
+            checks.append((cid, name, True, "本次未生成修订版，跳过"))
     return checks
 
 
@@ -1023,9 +1029,14 @@ def main(argv=None):
     setup_stdout()
     ap = argparse.ArgumentParser(description="企业级需求评审规则引擎")
     ap.add_argument("doc", help="待评审需求文档 .md")
-    ap.add_argument("--out-dir", dest="out_dir", default=None, help="输出目录")
+    ap.add_argument("--out-dir", dest="out_dir", default=None,
+                    help="输出目录（默认：待评审文档同目录的 评审结果/）")
     ap.add_argument("--manual", default=None, help="人工复核结论 manual.json")
-    ap.add_argument("--no-revise", action="store_true", help="不生成修订版需求说明")
+    ap.add_argument("--with-revision", dest="with_revision", action="store_true",
+                    help="兼容旧参数；默认已在结论为「通过」或「有条件通过」时自动生成修订版")
+    ap.add_argument("--with-data", dest="with_data", action="store_true",
+                    help="同时输出评审数据 JSON（默认不生成）")
+    ap.add_argument("--no-revise", action="store_true", help="只生成评审报告，不生成评审修订版 .md")
     ap.add_argument("--quiet", action="store_true", help="只输出结论行")
     args = ap.parse_args(argv)
 
@@ -1053,8 +1064,10 @@ def main(argv=None):
     module = detect_module(lines, doc_name)
     report_name = "%s-评审报告.html" % stem
     report_path = os.path.join(out_dir, report_name)
-    data_path = os.path.join(out_dir, "%s-评审数据.json" % stem)
-    revision_path = None if args.no_revise else os.path.join(out_dir, "%s-评审修订版.md" % stem)
+    data_path = os.path.join(out_dir, "%s-评审数据.json" % stem) if args.with_data else None
+    # 评审结论为「通过」或「有条件通过」时自动生成修订版；「退回修改」的需求须先整改并重新评审
+    revision_path = (os.path.join(out_dir, "%s-评审修订版.md" % stem)
+                     if not args.no_revise and verdict in ("通过", "有条件通过") else None)
 
     revision_text = ""
     if revision_path:
@@ -1103,7 +1116,7 @@ def main(argv=None):
         "findings": findings, "counts": counts, "dims": dims, "total": total,
         "verdict": verdict, "conclusion_text": conclusion_text,
         "dim_reason": dim_reason, "highlights": highlights,
-        "revision_path": revision_path,
+        "revision_path": revision_path, "revision_requested": not args.no_revise,
         "revision_added": revision_added if revision_path else [],
         "revision_manual": revision_manual if revision_path else [],
         "selfcheck": [], "selfcheck_ok": True, "html": "",
@@ -1120,20 +1133,25 @@ def main(argv=None):
     def rel(p):
         if not p:
             return None
-        return os.path.relpath(p, out_dir).replace("\\", "/")
+        try:
+            return os.path.relpath(p, out_dir).replace("\\", "/")
+        except ValueError:
+            # 输出目录与文档不在同一盘符时退化为绝对路径
+            return p.replace("\\", "/")
 
-    data = {
-        "meta": {
-            "doc": doc_name, "doc_path": rel(doc_path), "module": module, "date": today,
-            "verdict": verdict, "total": total, "counts": counts,
-            "dimensions": dict((DIM_NAME[k], dims[k]) for k in dims),
-            "manual_injected": manual_n,
-        },
-        "findings": [it.as_dict() for it in findings],
-        "selfcheck": [{"id": c[0], "name": c[1], "ok": c[2], "note": c[3]} for c in checks],
-        "artifacts": {"report": rel(report_path), "revision": rel(revision_path), "data": rel(data_path)},
-    }
-    write_text(data_path, json.dumps(data, ensure_ascii=False, indent=2))
+    if data_path:
+        data = {
+            "meta": {
+                "doc": doc_name, "doc_path": rel(doc_path), "module": module, "date": today,
+                "verdict": verdict, "total": total, "counts": counts,
+                "dimensions": dict((DIM_NAME[k], dims[k]) for k in dims),
+                "manual_injected": manual_n,
+            },
+            "findings": [it.as_dict() for it in findings],
+            "selfcheck": [{"id": c[0], "name": c[1], "ok": c[2], "note": c[3]} for c in checks],
+            "artifacts": {"report": rel(report_path), "revision": rel(revision_path), "data": rel(data_path)},
+        }
+        write_text(data_path, json.dumps(data, ensure_ascii=False, indent=2))
 
     if not args.quiet:
         print("=" * 68)
@@ -1143,7 +1161,10 @@ def main(argv=None):
         print("报告：%s" % report_path)
         if revision_path:
             print("修订版：%s" % revision_path)
-        print("数据：%s" % data_path)
+        elif not args.no_revise:
+            print("修订版：未生成（评审结论为「%s」，请先整改需求并重新评审至「通过」或「有条件通过」）" % verdict)
+        if data_path:
+            print("数据：%s" % data_path)
         print("-" * 68)
         for cid, name, ok, note in checks:
             print("%s %s %s  %s" % (cid, "通过" if ok else "失败", name, note))

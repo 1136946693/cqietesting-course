@@ -55,7 +55,7 @@ public class ZenTaoConfigurable implements Configurable {
         priorityField = new JTextField(6);
 
         int row = 0;
-        addRow(row++, "禅道地址", urlField, "例如 http://zentao.公司域名 或 http://127.0.0.1:8080");
+        addRow(row++, "禅道地址", urlField, "例如 http://192.168.0.101/zentao（误填页面地址会自动截断）");
         addRow(row++, "登录账号", accountField, "用于获取 API token 的禅道账号");
         addRow(row++, "登录密码", passwordField, "明文保存在 IDE 配置目录，演示环境使用");
         addRow(row++, "产品ID", productField, "提交缺陷的产品，例如 1");
@@ -64,8 +64,8 @@ public class ZenTaoConfigurable implements Configurable {
         addRow(row++, "默认优先级", priorityField, "1 最高 / 2 高 / 3 中 / 4 低");
 
         JLabel tip = new JLabel("<html>提交缺陷时使用 v1 接口：先取 token，再 POST 到 "
-                + "/api.php/v1/products/{产品ID}/bugs。<br/>"
-                + "测试连通性可在用例窗口点击「测试连接」。</html>");
+                + "/api.php/v1/products/{产品ID}/bugs；弹窗中可查看/修改标题与缺陷内容，并可上传截图或视频附件。<br/>"
+                + "面板启动时会自动测试连接一次，也可随时点击「测试连接」。</html>");
         GridBagConstraints gc = new GridBagConstraints();
         gc.gridx = 0;
         gc.gridy = row;

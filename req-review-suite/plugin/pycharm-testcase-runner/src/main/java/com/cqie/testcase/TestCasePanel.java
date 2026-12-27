@@ -16,23 +16,31 @@ import com.intellij.openapi.vfs.VirtualFile;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.DefaultCellEditor;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JEditorPane;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
+import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicScrollBarUI;
+import javax.swing.plaf.basic.BasicSplitPaneDivider;
+import javax.swing.plaf.basic.BasicSplitPaneUI;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
@@ -251,6 +259,7 @@ public class TestCasePanel extends JPanel {
 
         service.addListener(refreshHook);
         refresh();
+        autoTestConnection();
     }
 
     private static TitledBorder titled(String title) {
@@ -547,12 +556,37 @@ public class TestCasePanel extends JPanel {
         detailScroll.setMinimumSize(new Dimension(120, 170));
         applyLightScrollBar(detailScroll);
 
-        // 上下各占一半：避免 JSplitPane 在暗色主题下的黑色分隔条
-        JPanel center = new JPanel(new GridLayout(2, 1, 0, 6));
-        center.setBackground(C_BG);
-        center.add(tableScroll);
-        center.add(detailScroll);
-        return center;
+        // 上下可拖动分隔条：浅色自绘，避免暗色主题下的黑色分隔条
+        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, tableScroll, detailScroll);
+        split.setResizeWeight(0.55);
+        split.setContinuousLayout(true);
+        split.setDividerSize(10);
+        split.setBorder(null);
+        split.setBackground(C_BG);
+        split.setUI(new BasicSplitPaneUI() {
+            @Override
+            public BasicSplitPaneDivider createDefaultDivider() {
+                return new BasicSplitPaneDivider(this) {
+                    @Override
+                    public void paint(Graphics g) {
+                        Graphics2D g2 = (Graphics2D) g.create();
+                        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                        g2.setColor(Color.WHITE);
+                        g2.fillRect(0, 0, getWidth(), getHeight());
+                        g2.setColor(new Color(0xBFD7FF));
+                        g2.fillRect(0, getHeight() / 2 - 2, getWidth(), 4);
+                        g2.setColor(C_ACCENT);
+                        int cx = getWidth() / 2;
+                        int cy = getHeight() / 2;
+                        g2.fillOval(cx - 18, cy - 2, 4, 4);
+                        g2.fillOval(cx - 2, cy - 2, 4, 4);
+                        g2.fillOval(cx + 14, cy - 2, 4, 4);
+                        g2.dispose();
+                    }
+                };
+            }
+        });
+        return split;
     }
 
     /** 把滚动条换成浅色样式，避免暗色主题的黑滚动条。 */
@@ -1114,37 +1148,191 @@ public class TestCasePanel extends JPanel {
             return;
         }
         final ZenTaoSettings.State st = settings.getState();
-        JTextField titleField = new JTextField("【" + c.id + "】" + c.title + " 执行未通过", 56);
-        JTextField sevField = new JTextField(st.defaultSeverity, 4);
-        JTextField priField = new JTextField(st.defaultPriority, 4);
-        JPanel p = new JPanel(new GridLayout(0, 1, 4, 4));
-        p.setBackground(C_BG);
-        p.add(new JLabel("缺陷标题"));
-        p.add(titleField);
-        p.add(new JLabel("严重程度（1 致命 / 2 严重 / 3 一般 / 4 建议）"));
-        p.add(sevField);
-        p.add(new JLabel("优先级（1 最高 / 2 高 / 3 中 / 4 低）"));
-        p.add(priField);
-        p.add(new JLabel("缺陷内容将自动带上前置条件、步骤、预期与实际结果"));
-        int r = JOptionPane.showConfirmDialog(this, p, "提交禅道缺陷 - " + c.id,
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (r != JOptionPane.OK_OPTION) {
+
+        final String today = new SimpleDateFormat("yyyyMMdd").format(new Date());
+        final JTextField titleField = new JTextField("【" + c.id + "】" + c.title + " 执行未通过_" + today, 50);
+        final JComboBox<String> sevBox = new JComboBox<String>(new String[]{"1 致命", "2 严重", "3 一般", "4 建议"});
+        final JComboBox<String> priBox = new JComboBox<String>(new String[]{"1 最高", "2 高", "3 中", "4 低"});
+        styleWhiteCombo(sevBox);
+        styleWhiteCombo(priBox);
+        int defSev = parseInt(st.defaultSeverity, 3);
+        int defPri = parseInt(st.defaultPriority, 3);
+        sevBox.setSelectedIndex(Math.max(0, Math.min(3, defSev - 1)));
+        priBox.setSelectedIndex(Math.max(0, Math.min(3, defPri - 1)));
+        styleWhiteField(titleField);
+        final JTextArea contentArea = new JTextArea(buildBugContent(c), 15, 60);
+        contentArea.setLineWrap(true);
+        contentArea.setWrapStyleWord(true);
+        contentArea.setFont(new Font("Microsoft YaHei", Font.PLAIN, 12));
+        contentArea.setBackground(Color.WHITE);
+        contentArea.setForeground(C_TEXT);
+        contentArea.setCaretColor(C_TEXT);
+        contentArea.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
+
+        final List<File> attachments = new ArrayList<File>();
+        final JTextField pathField = new JTextField(40);
+        styleWhiteField(pathField);
+        final JLabel attachLabel = new JLabel("未选择附件（可选，不传附件只填文字描述也可以）");
+        attachLabel.setFont(new Font("Microsoft YaHei", Font.PLAIN, 12));
+        attachLabel.setForeground(C_MUTED);
+        JButton chooseBtn = secondaryButton("选择截图/视频…");
+        chooseBtn.addActionListener(e -> {
+            FileChooserDescriptor desc = FileChooserDescriptorFactory.createMultipleFilesNoJarsDescriptor()
+                    .withTitle("选择截图或视频")
+                    .withDescription("支持 png / jpg / jpeg / gif / bmp 截图，mp4 / mov / avi 视频，单个文件不超过 50MB");
+            VirtualFile[] chosen = FileChooser.chooseFiles(desc, project, null);
+            for (VirtualFile vf : chosen) {
+                File f = new File(vf.getPath());
+                if (!isAllowedAttachment(f.getName())) {
+                    error("不支持的附件类型：" + f.getName() + "（仅支持截图 png/jpg/jpeg/gif/bmp 和视频 mp4/mov/avi）");
+                    continue;
+                }
+                if (f.length() > 50L * 1024 * 1024) {
+                    error("附件超过 50MB：" + f.getName());
+                    continue;
+                }
+                if (!attachments.contains(f)) {
+                    attachments.add(f);
+                }
+            }
+            updateAttachLabel(attachLabel, attachments);
+        });
+        JButton clearBtn = secondaryButton("清空附件");
+        clearBtn.addActionListener(e -> {
+            attachments.clear();
+            updateAttachLabel(attachLabel, attachments);
+        });
+        JPanel attachRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));
+        attachRow.setBackground(Color.WHITE);
+        attachRow.add(chooseBtn);
+        attachRow.add(clearBtn);
+        attachRow.add(attachLabel);
+        JPanel pathRow = new JPanel(new BorderLayout(6, 2));
+        pathRow.setBackground(Color.WHITE);
+        pathRow.add(formLabel("或粘贴附件路径（可选，多个用分号分隔）："), BorderLayout.WEST);
+        pathRow.add(pathField, BorderLayout.CENTER);
+        JPanel attachPanel = new JPanel(new GridLayout(2, 1, 2, 2));
+        attachPanel.setBackground(Color.WHITE);
+        attachPanel.add(attachRow);
+        attachPanel.add(pathRow);
+
+        JPanel form = new JPanel(new GridLayout(0, 1, 4, 4));
+        form.setBackground(Color.WHITE);
+        form.add(formLabel("缺陷标题（自动生成格式：【用例编号】用例标题 执行未通过_年月日，可修改）"));
+        form.add(titleField);
+        JPanel numRow = new JPanel(new GridLayout(1, 4, 8, 4));
+        numRow.setBackground(Color.WHITE);
+        numRow.add(formLabel("严重程度"));
+        numRow.add(sevBox);
+        numRow.add(formLabel("优先级"));
+        numRow.add(priBox);
+        form.add(numRow);
+
+        JPanel contentPanel = new JPanel(new BorderLayout(4, 4));
+        contentPanel.setBackground(Color.WHITE);
+        contentPanel.add(formLabel("缺陷内容（自动带入前置条件、复现步骤、预期结果、实际结果，可修改）"),
+                BorderLayout.NORTH);
+        JScrollPane contentScroll = new JScrollPane(contentArea);
+        contentScroll.setBorder(BorderFactory.createLineBorder(C_ACCENT, 1));
+        contentScroll.getViewport().setBackground(Color.WHITE);
+        styleWhiteScrollBar(contentScroll);
+        contentPanel.add(contentScroll, BorderLayout.CENTER);
+        contentPanel.add(attachPanel, BorderLayout.SOUTH);
+
+        JPanel body = new JPanel(new BorderLayout(8, 8));
+        body.setBackground(Color.WHITE);
+        body.setBorder(BorderFactory.createEmptyBorder(12, 14, 8, 14));
+        body.add(form, BorderLayout.NORTH);
+        body.add(contentPanel, BorderLayout.CENTER);
+
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(C_ACCENT);
+        JLabel headerLabel = new JLabel("提交禅道缺陷 · " + c.id);
+        headerLabel.setFont(new Font("Microsoft YaHei", Font.BOLD, 16));
+        headerLabel.setForeground(Color.WHITE);
+        headerLabel.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
+        header.add(headerLabel, BorderLayout.CENTER);
+
+        final boolean[] confirmed = {false};
+        Window owner = SwingUtilities.getWindowAncestor(this);
+        final JDialog dialog = new JDialog(owner, "提交禅道缺陷 - " + c.id, Dialog.ModalityType.APPLICATION_MODAL);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        JButton okBtn = primaryButton("确定");
+        JButton cancelBtn = secondaryButton("取消");
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 8));
+        footer.setBackground(Color.WHITE);
+        footer.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(0xBFD7FF)));
+        footer.add(cancelBtn);
+        footer.add(okBtn);
+
+        JPanel root = new JPanel(new BorderLayout());
+        root.setBackground(Color.WHITE);
+        root.add(header, BorderLayout.NORTH);
+        root.add(body, BorderLayout.CENTER);
+        root.add(footer, BorderLayout.SOUTH);
+        dialog.setContentPane(root);
+        dialog.setSize(840, 680);
+        dialog.setMinimumSize(new Dimension(720, 520));
+        dialog.setLocationRelativeTo(this);
+
+        cancelBtn.addActionListener(e -> dialog.dispose());
+        okBtn.addActionListener(e -> {
+            if (titleField.getText().trim().length() == 0) {
+                error("缺陷标题不能为空");
+                return;
+            }
+            if (contentArea.getText().trim().length() == 0) {
+                error("缺陷内容不能为空");
+                return;
+            }
+            String rawPaths = pathField.getText().trim();
+            if (rawPaths.length() > 0) {
+                for (String part : rawPaths.split("[;；\\r\\n]+")) {
+                    String path = part.trim();
+                    if (path.length() > 1 && ((path.startsWith("\"") && path.endsWith("\""))
+                            || (path.startsWith("'") && path.endsWith("'")))) {
+                        path = path.substring(1, path.length() - 1).trim();
+                    }
+                    if (path.length() == 0) {
+                        continue;
+                    }
+                    File f = new File(path);
+                    if (!f.isFile()) {
+                        error("附件路径不存在：" + path);
+                        return;
+                    }
+                    if (!isAllowedAttachment(f.getName())) {
+                        error("不支持的附件类型：" + f.getName()
+                                + "（仅支持截图 png/jpg/jpeg/gif/bmp 和视频 mp4/mov/avi）");
+                        return;
+                    }
+                    if (f.length() > 50L * 1024 * 1024) {
+                        error("附件超过 50MB：" + f.getName());
+                        return;
+                    }
+                    if (!attachments.contains(f)) {
+                        attachments.add(f);
+                    }
+                }
+            }
+            confirmed[0] = true;
+            dialog.dispose();
+        });
+        dialog.setVisible(true);
+        if (!confirmed[0]) {
             return;
         }
         final String title = titleField.getText().trim();
-        if (title.length() == 0) {
-            info("缺陷标题不能为空");
-            return;
-        }
-        final int severity = parseInt(sevField.getText(), 3);
-        final int pri = parseInt(priField.getText(), 3);
-        final String steps = buildBugContent(c);
+        final String steps = contentArea.getText().trim();
+        final int severity = parseComboNumber(sevBox.getSelectedItem(), 3);
+        final int pri = parseComboNumber(priBox.getSelectedItem(), 3);
+        final List<File> files = new ArrayList<File>(attachments);
 
         ApplicationManager.getApplication().executeOnPooledThread(new Runnable() {
             @Override
             public void run() {
                 try {
-                    final String bugId = ZenTaoClient.createBug(st, title, severity, pri, steps);
+                    final String bugId = ZenTaoClient.createBug(st, title, severity, pri, steps, files);
                     ApplicationManager.getApplication().invokeLater(new Runnable() {
                         @Override
                         public void run() {
@@ -1159,6 +1347,242 @@ public class TestCasePanel extends JPanel {
                         @Override
                         public void run() {
                             error("提交禅道失败：" + ex.getMessage());
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    private static boolean isAllowedAttachment(String name) {
+        if (name == null) {
+            return false;
+        }
+        int dot = name.lastIndexOf('.');
+        if (dot < 0) {
+            return false;
+        }
+        String ext = name.substring(dot + 1).toLowerCase();
+        return ext.equals("png") || ext.equals("jpg") || ext.equals("jpeg") || ext.equals("gif") || ext.equals("bmp")
+                || ext.equals("mp4") || ext.equals("mov") || ext.equals("avi");
+    }
+
+    private static void updateAttachLabel(JLabel label, List<File> files) {
+        if (files.isEmpty()) {
+            label.setText("未选择附件（可选，不传附件只填文字描述也可以）");
+            return;
+        }
+        StringBuilder sb = new StringBuilder("已选 " + files.size() + " 个：");
+        for (int i = 0; i < files.size(); i++) {
+            if (i > 0) {
+                sb.append("、");
+            }
+            sb.append(files.get(i).getName());
+        }
+        label.setText(sb.toString());
+    }
+
+    private static JLabel formLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(new Font("Microsoft YaHei", Font.PLAIN, 12));
+        label.setForeground(C_TEXT);
+        return label;
+    }
+
+    private static void styleWhiteField(JTextField field) {
+        field.setBackground(Color.WHITE);
+        field.setForeground(C_TEXT);
+        field.setCaretColor(C_TEXT);
+        field.setFont(new Font("Microsoft YaHei", Font.PLAIN, 13));
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(C_ACCENT, 1),
+                BorderFactory.createEmptyBorder(5, 7, 5, 7)));
+    }
+
+    /** 白底蓝边的下拉框，显示区与箭头全部自绘，彻底避免暗色主题下看不清。 */
+    private static void styleWhiteCombo(JComboBox<String> combo) {
+        combo.setFont(new Font("Microsoft YaHei", Font.PLAIN, 13));
+        combo.setUI(new BasicComboBoxUI() {
+            @Override
+            protected JButton createArrowButton() {
+                JButton button = new JButton() {
+                    @Override
+                    protected void paintComponent(Graphics g) {
+                        Graphics2D g2 = (Graphics2D) g.create();
+                        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                        g2.setColor(Color.WHITE);
+                        g2.fillRect(0, 0, getWidth(), getHeight());
+                        g2.setColor(new Color(0xBFD7FF));
+                        g2.drawLine(0, 0, 0, getHeight());
+                        g2.setColor(C_ACCENT);
+                        int cx = getWidth() / 2;
+                        int cy = getHeight() / 2;
+                        int[] xs = {cx - 5, cx + 5, cx};
+                        int[] ys = {cy - 2, cy - 2, cy + 4};
+                        g2.fillPolygon(xs, ys, 3);
+                        g2.dispose();
+                    }
+                };
+                button.setPreferredSize(new Dimension(30, 28));
+                button.setBorder(BorderFactory.createEmptyBorder());
+                button.setOpaque(false);
+                button.setContentAreaFilled(false);
+                button.setBorderPainted(false);
+                button.setFocusPainted(false);
+                button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                return button;
+            }
+
+            @Override
+            public void paintCurrentValueBackground(Graphics g, Rectangle bounds, boolean hasFocus) {
+                g.setColor(Color.WHITE);
+                g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+            }
+
+            @Override
+            public void paintCurrentValue(Graphics g, Rectangle bounds, boolean hasFocus) {
+                Object value = combo.getSelectedItem();
+                String text = value == null ? "" : String.valueOf(value);
+                g.setColor(C_TEXT);
+                g.setFont(new Font("Microsoft YaHei", Font.PLAIN, 13));
+                FontMetrics fm = g.getFontMetrics();
+                int y = bounds.y + (bounds.height - fm.getHeight()) / 2 + fm.getAscent();
+                g.drawString(text, bounds.x + 8, y);
+            }
+        });
+        combo.setBackground(Color.WHITE);
+        combo.setForeground(C_TEXT);
+        combo.setBorder(BorderFactory.createLineBorder(C_ACCENT, 1));
+        combo.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean isSelected, boolean cellHasFocus) {
+                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                label.setFont(new Font("Microsoft YaHei", Font.PLAIN, 13));
+                label.setOpaque(true);
+                label.setBackground(isSelected && index >= 0 ? new Color(0xDDEBFF) : Color.WHITE);
+                label.setForeground(C_TEXT);
+                label.setBorder(BorderFactory.createEmptyBorder(5, 8, 5, 8));
+                return label;
+            }
+        });
+    }
+
+    private static int parseComboNumber(Object item, int def) {
+        if (item == null) {
+            return def;
+        }
+        String s = String.valueOf(item).trim();
+        if (s.length() == 0) {
+            return def;
+        }
+        try {
+            int v = Integer.parseInt(s.substring(0, 1));
+            return v >= 1 && v <= 4 ? v : def;
+        } catch (Exception e) {
+            return def;
+        }
+    }
+
+    /** 自绘扁平按钮：彻底避开 IDE 暗色主题，保证蓝白配色清晰可见。 */
+    private static class FlatButton extends JButton {
+        private final Color bg;
+        private final Color borderColor;
+
+        FlatButton(String text, Color bg, Color fg, Color borderColor) {
+            super(text);
+            this.bg = bg;
+            this.borderColor = borderColor;
+            setFont(new Font("Microsoft YaHei", Font.BOLD, 13));
+            setForeground(fg);
+            setBackground(bg);
+            setOpaque(false);
+            setContentAreaFilled(false);
+            setBorderPainted(false);
+            setFocusPainted(false);
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            setBorder(BorderFactory.createEmptyBorder(6, 14, 6, 14));
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(bg);
+            g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 8, 8);
+            if (borderColor != null) {
+                g2.setColor(borderColor);
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 8, 8);
+            }
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+
+    private static JButton primaryButton(String text) {
+        FlatButton button = new FlatButton(text, C_ACCENT, Color.WHITE, C_ACCENT);
+        button.setPreferredSize(new Dimension(96, 34));
+        return button;
+    }
+
+    private static JButton secondaryButton(String text) {
+        return new FlatButton(text, Color.WHITE, C_ACCENT, C_ACCENT);
+    }
+
+    /** 把滚动条改成浅色轨道 + 蓝色滑块，避免暗色主题下看不清。 */
+    private static void styleWhiteScrollBar(JScrollPane scrollPane) {
+        scrollPane.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = C_ACCENT;
+                this.trackColor = new Color(0xEEF4FF);
+            }
+
+            @Override
+            protected JButton createDecreaseButton(int orientation) {
+                return zeroScrollButton();
+            }
+
+            @Override
+            protected JButton createIncreaseButton(int orientation) {
+                return zeroScrollButton();
+            }
+
+            private JButton zeroScrollButton() {
+                JButton b = new JButton();
+                Dimension zero = new Dimension(0, 0);
+                b.setPreferredSize(zero);
+                b.setMinimumSize(zero);
+                b.setMaximumSize(zero);
+                return b;
+            }
+        });
+    }
+
+    /** 面板启动时如果已配置禅道，自动测试一次连接。 */
+    private void autoTestConnection() {
+        final ZenTaoSettings settings = ZenTaoSettings.getInstance();
+        if (settings == null || !settings.isConfigured()) {
+            return;
+        }
+        final ZenTaoSettings.State st = settings.getState();
+        ApplicationManager.getApplication().executeOnPooledThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    String token = ZenTaoClient.login(st.url, st.account, st.password);
+                    final String msg = "禅道自动连接成功，已获取 token（长度 " + token.length() + "）";
+                    ApplicationManager.getApplication().invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            info(msg);
+                        }
+                    });
+                } catch (final IOException ex) {
+                    ApplicationManager.getApplication().invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            error("禅道自动连接失败：" + ex.getMessage());
                         }
                     });
                 }

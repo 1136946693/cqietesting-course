@@ -63,6 +63,11 @@ public class ZenTaoSettings implements PersistentStateComponent<ZenTaoSettings.S
         return s != null && s.trim().length() > 0;
     }
 
+    /** 保存当前配置到 IDE 配置文件（修改 State 字段后调用）。 */
+    public void save() {
+        com.intellij.openapi.application.ApplicationManager.getApplication().saveSettings();
+    }
+
     @Nullable
     public static ZenTaoSettings getInstance() {
         return com.intellij.openapi.application.ApplicationManager.getApplication().getService(ZenTaoSettings.class);

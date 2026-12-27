@@ -81,8 +81,6 @@
 │   ├─ 需求评审到用例执行.html          投屏用（原理与规则）
 │   ├─ 使用指南.html                   本文件（手把手操作 + 插件使用漫画）
 │   └─ images/                         指南截图（安装插件 3 张：齿轮菜单、选择 jar、设置页入口）
-├─ scripts/
-│   └─ verify_execution.py            教师端执行成果防抄袭校验脚本
 ├─ skills/
 │   ├─ requirement-review/            需求评审 Skill
 │   │   ├─ SKILL.md                   工作流、门禁、禁止项
@@ -109,7 +107,6 @@
   <tr><td>评一份需求文档</td><td><code>skills\requirement-review\scripts\requirement_review.py</code></td></tr>
   <tr><td>把修订版需求变成用例</td><td><code>skills\testcase-generation\scripts\generate_testcases.py</code></td></tr>
   <tr><td>在 PyCharm 里执行用例、提禅道、出报告</td><td><code>plugin\pycharm-testcase-runner\dist\pycharm-testcase-runner.jar</code></td></tr>
-  <tr><td>教师核验学生执行成果是否抄袭</td><td><code>scripts\verify_execution.py</code></td></tr>
   <tr><td>看跑好的结果长什么样</td><td><code>samples\评审结果\</code></td></tr>
 </table>
 
@@ -124,6 +121,33 @@
 打开终端后，先进入套件目录（路径都相对仓库根目录 <code>test-case-pj</code>），后面命令都从<strong>这个目录</strong>执行：
 <pre><code>cd cqietesting-course\req-review-suite</code></pre>
 </div>
+
+<h3>命令执行方式（分情况，先看终端在哪）</h3>
+<div class="warn">
+<strong>所有命令都要在套件根目录 <code>req-review-suite</code> 下执行。</strong>
+命令里的 <code>skills\...</code>、<code>scripts\...</code>、<code>samples\...</code> 都是相对<strong>当前终端目录</strong>的路径。
+如果终端停在 <code>D:\</code> 或用户目录，直接敲 <code>python skills\...</code> 会报
+<code>can't open file 'D:\skills\...': No such file or directory</code>——不是脚本坏了，是没进对目录。
+</div>
+<table>
+  <tr><th style="width:20%">终端在哪</th><th style="width:38%">怎么做</th><th>示例</th></tr>
+  <tr>
+    <td>已经在 <code>req-review-suite</code> 根目录（推荐）</td>
+    <td>先 <code>dir</code> 确认能看到 <code>skills</code>、<code>scripts</code>、<code>samples</code>，然后直接用相对路径执行</td>
+    <td><code>python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"</code></td>
+  </tr>
+  <tr>
+    <td>在别的目录（如 <code>D:\</code>、用户目录）</td>
+    <td>先 <code>cd</code> 进入套件根目录，再按上面执行</td>
+    <td><code>cd 你的路径\req-review-suite</code><br>再执行评审命令</td>
+  </tr>
+  <tr>
+    <td>不想切换目录</td>
+    <td>脚本路径和文档路径都写完整路径，含中文或空格时加双引号</td>
+    <td><code>python "完整路径\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "完整路径\req-review-suite\samples\医护基本信息需求细化文档-示例.md"</code></td>
+  </tr>
+</table>
+<p>命令格式统一是：<code>python 脚本路径 "文档路径" 参数</code>。例如要指定输出目录就在最后加 <code>--out-dir "目录路径"</code>；要只出报告不生成修订版就加 <code>--no-revise</code>。</p>
 
 <h2>三、<span class="step">1</span>需求评审：一条命令出报告</h2>
 <p>输入一份需求文档（<code>.md</code>），脚本自动找规则/定义不合理的地方并生成 HTML 评审报告；评审结论为「通过」或「有条件通过」时会<strong>自动生成修订版需求说明</strong>，可直接用于下一步生成用例。</p>
@@ -143,6 +167,9 @@ SC-01 通过 ... SC-12 通过
 
 <h3>产物在哪</h3>
 <p>默认输出到<strong>被评审文档所在目录下的 <code>评审结果\</code></strong>。也可以加 <code>--out-dir</code> 指定。评审结论为「通过」或「有条件通过」时自动生成修订版 md，无需额外参数。</p>
+<div class="note">
+<strong>修改后再评审会自动对比：</strong>只有评审结论为「退回修改」时才会自动保存需求原文快照；整改后重新评审时，新报告会自动增加「与上次评审对比」章节，显示结论、总分、各级问题数量的前后变化，列出已解决/新增/仍存在的问题，并展示需求 md 的逐行修改差异。通过后不保留旧快照。
+</div>
 <table>
   <tr><th style="width:40%">产物</th><th>用途</th></tr>
   <tr><td><code>&lt;文档名&gt;-评审报告.html</code></td><td>双击打开：结论、六维评分、问题清单（带行号证据）、自校验结果</td></tr>
@@ -150,14 +177,15 @@ SC-01 通过 ... SC-12 通过
   <tr><td><code>&lt;文档名&gt;-评审数据.json</code></td><td>仅加 <code>--with-data</code> 时生成：机器可读的问题清单与统计</td></tr>
 </table>
 
-<h3>参数速查</h3>
+<h3>参数速查（附使用示例）</h3>
 <table>
-  <tr><th style="width:30%">参数</th><th>作用</th></tr>
-  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到需求文件同目录的 <code>评审结果\</code>）</td></tr>
-  <tr><td><code>--no-revise</code></td><td>只生成评审报告，不生成评审修订版 <code>.md</code></td></tr>
-  <tr><td><code>--with-data</code></td><td>同时输出评审数据 <code>.json</code>（默认不生成）</td></tr>
-  <tr><td><code>--manual manual.json</code></td><td>并入人工复核发现的问题</td></tr>
-  <tr><td><code>--quiet</code></td><td>只打印一行结论</td></tr>
+  <tr><th style="width:22%">参数</th><th style="width:30%">作用</th><th>什么时候用 / 示例</th></tr>
+  <tr><td>脚本后的第一个路径</td><td>要评审的需求文档 <code>.md</code>（必填）</td><td>普通评审：<code>python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"</code></td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到需求文件同目录的 <code>评审结果\</code>）</td><td>想把结果放到指定目录：在命令最后加 <code>--out-dir "reports\评审结果"</code></td></tr>
+  <tr><td><code>--no-revise</code></td><td>只生成评审报告，不生成评审修订版 <code>.md</code></td><td>只检查不生成用例：在命令最后加 <code>--no-revise</code></td></tr>
+  <tr><td><code>--with-data</code></td><td>同时输出评审数据 <code>.json</code>（默认不生成）</td><td>需要机器可读问题清单：在命令最后加 <code>--with-data</code></td></tr>
+  <tr><td><code>--manual manual.json</code></td><td>并入人工复核发现的问题</td><td>人工复核后重跑：在命令最后加 <code>--manual manual.json</code></td></tr>
+  <tr><td><code>--quiet</code></td><td>只打印一行结论</td><td>批量跑多个文档时：在命令最后加 <code>--quiet</code></td></tr>
 </table>
 
 <h3>退出码怎么看</h3>
@@ -209,12 +237,13 @@ python skills\testcase-generation\scripts\generate_testcases.py "samples\评审�
   <tr><td><code>&lt;文档名&gt;.testcases.md</code></td><td>给人看：清单表 + 每条明细（前置/步骤/预期）</td></tr>
 </table>
 
-<h3>参数速查</h3>
+<h3>参数速查（附使用示例）</h3>
 <table>
-  <tr><th style="width:30%">参数</th><th>作用</th></tr>
-  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到修订版文档同目录的 <code>用例结果\</code>）</td></tr>
-  <tr><td><code>--prefix &lt;前缀&gt;</code></td><td>用例编号前缀，默认取功能点编号中段（F-RV-01 → RV）</td></tr>
-  <tr><td><code>--force</code></td><td>跳过「必须评审修订版」检查（不推荐）</td></tr>
+  <tr><th style="width:22%">参数</th><th style="width:30%">作用</th><th>什么时候用 / 示例</th></tr>
+  <tr><td>脚本后的第一个路径</td><td>评审修订版 <code>*-评审修订版.md</code>（必填）</td><td>普通生成：<code>python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"</code></td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到修订版文档同目录的 <code>用例结果\</code>）</td><td>在命令最后加 <code>--out-dir "reports\用例结果"</code></td></tr>
+  <tr><td><code>--prefix &lt;前缀&gt;</code></td><td>用例编号前缀，默认取功能点编号中段（F-RV-01 → RV）</td><td>需要自定义编号时在命令最后加 <code>--prefix TC</code></td></tr>
+  <tr><td><code>--force</code></td><td>跳过「必须评审修订版」检查（不推荐）</td><td>仅调试脚本时用，正常作业不要加</td></tr>
 </table>
 
 <div class="warn">
@@ -462,12 +491,12 @@ bash build.sh</code></pre>
 
   <!-- 第 5 格：执行凭证 -->
   <div class="comic-panel">
-    <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漫画第五格：执行凭证与防抄袭校验">
+    <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漫画第五格：执行凭证">
       <rect width="520" height="330" fill="#FFFFFF"/>
       <rect x="0" y="0" width="520" height="42" fill="#EAF3FF"/>
       <circle cx="26" cy="21" r="14" fill="#2563EB"/>
       <text x="26" y="27" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF">5</text>
-      <text x="52" y="27" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#0B3B8C">自动写执行凭证，抄袭会被教师端查出</text>
+      <text x="52" y="27" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="bold" fill="#0B3B8C">自动写执行凭证，记录执行人和电脑设备</text>
       <!-- 盾牌 -->
       <path d="M120 66 L232 66 L232 158 Q232 210 176 236 Q120 210 120 158 Z" fill="#E6F4EA" stroke="#1A7F37" stroke-width="4"/>
       <path d="M148 150 L168 172 L204 124" stroke="#1A7F37" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -483,11 +512,11 @@ bash build.sh</code></pre>
       <!-- 教师印章 -->
       <g transform="rotate(-8 400 256)">
         <rect x="306" y="236" width="180" height="42" rx="8" fill="#FFFFFF" stroke="#CF222E" stroke-width="3"/>
-        <text x="396" y="263" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="bold" fill="#CF222E">教师端校验：通过 ✓</text>
+        <text x="396" y="263" text-anchor="middle" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="bold" fill="#1A7F37">执行凭证：有效 ✓</text>
       </g>
       <!-- 字幕 -->
       <rect x="14" y="286" width="492" height="34" rx="8" fill="#F0F7FF" stroke="#BFD7FF"/>
-      <text x="26" y="308" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1E3A8A">拷贝他人文件 → 学号/姓名不一致；改 JSON → 签名失效；改名重签 → 时间戳重合</text>
+      <text x="26" y="308" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13" fill="#1E3A8A">标记后自动记录学号、执行人、时间和设备信息，请勿手工修改用例文件</text>
     </svg>
   </div>
 </div>
@@ -533,7 +562,7 @@ bash build.sh</code></pre>
 如果打开的是 <code>.testcases.md</code>，同目录存在同名 <code>.testcases.json</code> 时插件会自动切换到 json（可执行、可提交缺陷）；若没有 json，则按只读方式解析 md 中的前置条件、测试步骤、预期结果和追溯需求，仅用于查看和提交缺陷，不能标记执行状态。
 </div>
 
-<h2>七、<span class="step">5</span>生成汇总报告与防抄袭校验</h2>
+<h2>七、<span class="step">5</span>生成汇总报告</h2>
 
 <h3>报告怎么生成、生成在哪</h3>
 <ol>
@@ -549,31 +578,19 @@ bash build.sh</code></pre>
   <tr><td>用例文件汇总 / 模块明细</td><td>全部汇总中按文件和模块统计执行进度与状态</td></tr>
 </table>
 
-<h3>执行凭证与防抄袭</h3>
+<h3>执行凭证</h3>
 <p>插件在标记每条用例时，会把 <strong>学号 + 执行人 + 精确到秒的执行时间 + 电脑设备指纹 + 签名</strong> 写进 <code>.testcases.json</code>；选中用例时，详情区最上方显示「执行凭证：有效（设备 xxxx）/ 无效 / 缺失」。</p>
 <table>
-  <tr><th style="width:34%">抄袭/篡改方式</th><th>会被怎么发现</th></tr>
-  <tr><td>直接拷贝同学改好的 <code>.testcases.json</code> 提交</td><td>用例里的学号、执行人与你提交文件夹「学号-姓名」不一致，教师端校验判为可疑</td></tr>
-  <tr><td>手工改 JSON 里的结果、时间或执行人</td><td>签名对不上，凭证「无效」，教师端校验判为可疑</td></tr>
-  <tr><td>拷贝后改成自己名字并在插件里重新保存</td><td>执行时间（秒级）与原作者完全重合，教师端检测出跨学生时间戳重合</td></tr>
-  <tr><td>用旧版插件或手写 JSON 伪造</td><td>没有 <code>signature</code> 字段，判为「未签名用例」</td></tr>
+  <tr><th style="width:26%">凭证状态</th><th>说明</th></tr>
+  <tr><td><span class="tag t-green">有效</span></td><td>正常标记后生成，内容与签名一致</td></tr>
+  <tr><td><span class="tag t-red">无效</span></td><td>用例文件内容被手工改过，与签名不符；重新标记该条用例即可恢复</td></tr>
+  <tr><td><span class="tag t-gray">缺失</span></td><td>旧版插件生成或手工写入的文件，重新标记一次即可生成凭证</td></tr>
 </table>
-
-<h3>教师端批量校验（一条命令出报告）</h3>
-<pre><code># 在 req-review-suite 目录下执行；默认扫描仓库根目录的 students 文件夹
-python scripts\verify_execution.py
-
-# 也可以指定学生目录和报告输出位置
-python scripts\verify_execution.py --root ..\..\students --out 执行成果校验报告.html</code></pre>
-<p>脚本输出 <code>执行成果校验报告.html</code>（白底，与汇总报告风格一致）：每个学生的凭证有效数、签名异常数、身份是否一致、结论（<span class="tag t-green">通过</span> / <span class="tag t-red">可疑</span> / <span class="tag t-gray">未提交</span>）和问题说明，并列出跨学生执行时间戳重合明细、同设备提示。存在可疑学生时退出码为 1。</p>
-<div class="note">
-判定规则：签名无效或未签名、学号/执行人与提交文件夹不一致、与其他学生出现相同执行时间戳 → 可疑；同一设备指纹出现在多个学生名下仅作提示（机房共用电脑时属正常）。
-</div>
 
 <h2>八、<span class="step">6</span>连接禅道，一键提交缺陷</h2>
 
 <h3>先配置</h3>
-<p>两个入口都可以：点工具窗口顶部的 <strong>「禅道配置」</strong> 按钮（最方便）；或 <code>File → Settings → 测试用例执行与禅道</code>（见图 3）。点「提交禅道缺陷」或「测试连接」时如果还没配置，也会自动弹出这个配置页。</p>
+<p>点工具窗口顶部的 <strong>「禅道配置」</strong> 按钮会弹出蓝白配置弹窗，填写禅道地址（本机 IP）、账号、密码、产品ID 后点「保存并测试」。点「测试连接」也会先弹出该弹窗（预填当前地址/IP，换 IP 时直接改地址再点「测试连接」）；点「提交禅道缺陷」前会自动检查连接，连接失败也会弹出这个弹窗让你修改 IP。</p>
 <table>
   <tr><th style="width:24%">字段</th><th style="width:30%">示例</th><th>说明</th></tr>
   <tr><td>禅道地址</td><td><code>http://192.168.0.101/zentao</code></td><td>不带 <code>/api.php</code>，结尾斜杠可省略；误填 <code>/my.html</code> 等页面地址会自动截断</td></tr>
@@ -605,17 +622,35 @@ POST {地址}/api.php/v1/products/{产品ID}/bugs        Header: Token: &lt;toke
                                                      → 响应里的 id 写回用例 bugId</code></pre>
 
 <h2>九、命令速查（一页搞定）</h2>
-<pre><code># 进入套件目录（相对仓库根目录 test-case-pj）
+<div class="warn">
+<strong>先看终端在哪：</strong>所有命令默认都在 <code>req-review-suite</code> 根目录执行。如果终端不在这个目录，先 <code>cd</code> 进去；或者不切换目录，把脚本路径和文档路径都写成完整路径（含中文/空格加双引号）。否则会报 <code>can't open file 'D:\skills\...'</code>。
+</div>
+<pre><code># 第 0 步：进入套件根目录（相对仓库根目录 test-case-pj）
 cd cqietesting-course\req-review-suite
+dir   # 确认能看到 skills、scripts、samples 文件夹
 
-# 1) 评审需求（通过或有条件通过时自动生成修订版供用例生成；加 --no-revise 可只出报告）
-python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md"
+# 1) 评审需求（通过或有条件通过时自动生成修订版；默认输出到文档同目录 评审结果\）
+python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"
 
-# 2) 用修订版生成用例（默认输出到修订版同目录的 用例结果\；可用 --out-dir 指定目录）
-python skills\testcase-generation\scripts\generate_testcases.py "评审结果\你的需求文档-评审修订版.md"
+# 1.1) 只出报告不生成修订版
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --no-revise
 
-# 3) 教师端校验学生执行成果（防抄袭）
-python scripts\verify_execution.py --root ..\..\students --out 执行成果校验报告.html
+# 1.2) 指定输出目录
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --out-dir "reports\评审结果"
+
+# 1.3) 并入人工复核结论 / 只要一行结论
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --manual manual.json
+python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --quiet
+
+# 2) 用修订版生成用例（默认输出到修订版同目录 用例结果\）
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"
+
+# 2.1) 指定用例输出目录
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md" --out-dir "reports\用例结果"
+
+# 3) 终端不在 req-review-suite 目录时：脚本和文档都写完整路径
+python "完整路径\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "完整路径\需求文档.md"
+python "完整路径\req-review-suite\skills\testcase-generation\scripts\generate_testcases.py" "完整路径\评审修订版.md"
 
 # 4) 重新构建插件（只有改了 Java 源码才需要）
 powershell -ExecutionPolicy Bypass -File plugin\pycharm-testcase-runner\build.ps1
@@ -629,6 +664,7 @@ start "" "docs\需求评审到用例执行.html"</code></pre>
   <tr><th style="width:34%">现象</th><th>原因与处理</th></tr>
   <tr><td>终端中文乱码</td><td>执行 <code>chcp 65001</code> 切到 UTF-8；脚本本身已设置 UTF-8 输出</td></tr>
   <tr><td>提示「找不到文档」</td><td>路径含空格或中文时用双引号包住；确认当前目录是套件根目录</td></tr>
+  <tr><td>报 <code>can't open file 'D:\skills\...'</code></td><td>终端没在套件根目录。先 <code>cd 你的路径\req-review-suite</code> 再执行，或者把脚本路径写成完整路径（如 <code>python "D:\...\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "文档完整路径"</code>）</td></tr>
   <tr><td>退出码 1</td><td>评审结论是「退回修改」，正常；打开报告看阻断/严重项，改完再评</td></tr>
   <tr><td>退出码 2</td><td>用例生成的输入不是评审修订版，或修订版评审结论为「退回修改」；回到第 1 步去掉 <code>--no-revise</code> 重新评审生成修订版，退回修改的先整改并重评</td></tr>
   <tr><td>退出码 3</td><td>自校验或质量门禁失败，看控制台失败项（SC-xx / TC-SC-xx）</td></tr>

@@ -13,6 +13,7 @@
 
 import argparse
 import datetime
+import difflib
 import html
 import json
 import os
@@ -53,6 +54,7 @@ SUBJECTIVE = ["友好", "易用", "直观", "流畅", "美观", "稳定", "高�
 
 SECTIONS = [
     ("summary", "评审结论"),
+    ("diff", "前后对比"),
     ("scores", "六维评分"),
     ("stats", "问题分布"),
     ("findings", "问题清单"),
@@ -823,8 +825,103 @@ blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
 .ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
 .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
   padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
 @media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
 """
+
+
+def parse_previous_report(path):
+    """解析上一次生成的评审报告 HTML，提取结论/分数/问题清单用于前后对比。"""
+    if not path or not os.path.isfile(path):
+        return None
+    text = read_text(path)
+    m = re.search(r'结论：<span class="badge [^"]*">([^<]+)</span>\s*｜\s*总分：<b>([^<]+)</b>', text)
+    if not m:
+        return None
+    try:
+        total = float(m.group(2))
+    except ValueError:
+        total = 0.0
+    counts = {}
+    for sev in SEVERITIES:
+        cm = re.search(r'<div><b>(\d+)</b>%s</div>' % sev, text)
+        counts[sev] = int(cm.group(1)) if cm else 0
+    findings = []
+    pattern = (r'<tr><td>(F\d+)</td><td>(.*?)</td><td>.*?</td><td>.*?</td>'
+               r'<td>.*?</td><td>(.*?)</td><td>(.*?)</td></tr>')
+    for fid, rule, message, suggestion in re.findall(pattern, text, re.S):
+        findings.append({
+            "fid": fid,
+            "rule": html.unescape(re.sub(r"<[^>]+>", "", rule)).strip(),
+            "message": html.unescape(re.sub(r"<[^>]+>", "", message)).strip(),
+            "suggestion": html.unescape(re.sub(r"<[^>]+>", "", suggestion)).strip(),
+        })
+    return {"verdict": m.group(1), "total": total, "counts": counts, "findings": findings}
+
+
+def build_comparison(prev, findings, counts, total, verdict, old_md, new_md):
+    """生成与上次评审的前后对比数据，并计算需求 md 的逐行修改差异。"""
+    if not prev:
+        return {"has_prev": False}
+    old_map = {}
+    for item in prev.get("findings", []):
+        old_map.setdefault(item["rule"], item)
+    new_map = {}
+    for it in findings:
+        new_map.setdefault(it.rule, it)
+    resolved = [old_map[r] for r in old_map if r not in new_map]
+    added = [new_map[r] for r in new_map if r not in old_map]
+    remaining = [new_map[r] for r in new_map if r in old_map]
+
+    md_diff_html = ""
+    md_added = 0
+    md_removed = 0
+    md_available = old_md is not None
+    if md_available:
+        diff_lines = list(difflib.unified_diff(
+            old_md.splitlines(), new_md.splitlines(),
+            fromfile="上次评审版本", tofile="本次评审版本", lineterm="", n=2))
+        if not diff_lines:
+            md_diff_html = '<div class="note">需求文档 md 内容与上次评审版本一致，没有修改。</div>'
+        else:
+            chunks = []
+            for line in diff_lines:
+                if line.startswith("+++") or line.startswith("---"):
+                    cls = "diff-ctx"
+                elif line.startswith("@@"):
+                    cls = "diff-hunk"
+                elif line.startswith("+"):
+                    cls = "diff-add"
+                    md_added += 1
+                elif line.startswith("-"):
+                    cls = "diff-del"
+                    md_removed += 1
+                else:
+                    cls = "diff-ctx"
+                chunks.append('<span class="%s">%s</span>' % (cls, esc(line)))
+            md_diff_html = "\n".join(chunks)
+
+    return {
+        "has_prev": True,
+        "prev": prev,
+        "prev_total": prev.get("total", 0.0),
+        "score_delta": round(total - prev.get("total", 0.0), 1),
+        "prev_count": len(prev.get("findings", [])),
+        "cur_count": len(findings),
+        "resolved": resolved,
+        "added": added,
+        "remaining": remaining,
+        "md_available": md_available,
+        "md_diff_html": md_diff_html,
+        "md_added": md_added,
+        "md_removed": md_removed,
+    }
 
 
 def render_html(ctx):
@@ -857,6 +954,75 @@ def render_html(ctx):
         parts.append('<div><b>%d</b>%s</div>' % (counts.get(sev, 0), sev))
     parts.append("</div>")
     parts.append('<div class="note">%s</div>' % esc(ctx["conclusion_text"]))
+    parts.append("</section>")
+
+    # 1.5 前后对比
+    comp = ctx.get("comparison") or {"has_prev": False}
+    parts.append('<section id="diff"><h2>与上次评审对比</h2>')
+    if not comp.get("has_prev"):
+        parts.append('<div class="note">未找到上次评审报告，本次为首次评审。'
+                     '若本次结论为「退回修改」，会自动保存需求原文快照；整改后重新评审时，'
+                     '这里会自动显示前后结论、分数、问题清单差异和 md 逐行修改对比。</div>')
+    else:
+        prev = comp["prev"]
+        parts.append("<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>")
+        parts.append("<table><tr><th style=\"width:22%\">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>")
+        verdict_changed = "不变" if prev.get("verdict") == verdict else "已变化"
+        parts.append("<tr><td>结论</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+                     % (esc(prev.get("verdict", "")), esc(verdict), verdict_changed))
+        delta = comp["score_delta"]
+        delta_text = ("+%s" % delta) if delta > 0 else str(delta)
+        parts.append("<tr><td>总分</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+                     % (prev.get("total", 0), total, delta_text))
+        parts.append("<tr><td>问题总数</td><td>%d</td><td>%d</td><td>%+d</td></tr>"
+                     % (comp["prev_count"], comp["cur_count"], comp["cur_count"] - comp["prev_count"]))
+        for sev in SEVERITIES:
+            old_c = prev.get("counts", {}).get(sev, 0)
+            new_c = counts.get(sev, 0)
+            parts.append("<tr><td>%s</td><td>%d</td><td>%d</td><td>%+d</td></tr>"
+                         % (sev, old_c, new_c, new_c - old_c))
+        parts.append("</table>")
+
+        parts.append("<h3>已解决问题（上次有、本次无，共 %d 条）</h3>" % len(comp["resolved"]))
+        if comp["resolved"]:
+            parts.append("<table><tr><th style=\"width:24%\">规则编号</th><th>上次问题与影响</th></tr>")
+            for item in comp["resolved"]:
+                parts.append("<tr><td>%s</td><td>%s</td></tr>"
+                             % (esc(item["rule"]), esc(item["message"])))
+            parts.append("</table>")
+        else:
+            parts.append("<div class=\"note\">没有已解决的问题。</div>")
+
+        parts.append("<h3>新增问题（上次无、本次有，共 %d 条）</h3>" % len(comp["added"]))
+        if comp["added"]:
+            parts.append("<table><tr><th style=\"width:24%\">规则编号</th><th style=\"width:10%\">级别</th>"
+                         "<th>问题与影响</th><th>整改建议</th></tr>")
+            for it in comp["added"]:
+                parts.append("<tr><td>%s</td><td><span class=\"sev sev-%s\">%s</span></td><td>%s</td><td>%s</td></tr>"
+                             % (esc(it.rule), it.severity, it.severity, esc(it.message), esc(it.suggestion)))
+            parts.append("</table>")
+        else:
+            parts.append("<div class=\"note\">没有新增问题。</div>")
+
+        parts.append("<h3>仍存在的问题（两次评审都有，共 %d 条）</h3>" % len(comp["remaining"]))
+        if comp["remaining"]:
+            parts.append("<table><tr><th style=\"width:24%\">规则编号</th><th style=\"width:10%\">级别</th>"
+                         "<th>问题与影响</th><th>整改建议</th></tr>")
+            for it in comp["remaining"]:
+                parts.append("<tr><td>%s</td><td><span class=\"sev sev-%s\">%s</span></td><td>%s</td><td>%s</td></tr>"
+                             % (esc(it.rule), it.severity, it.severity, esc(it.message), esc(it.suggestion)))
+            parts.append("</table>")
+        else:
+            parts.append("<div class=\"note\">上次的问题已全部解决。</div>")
+
+        parts.append("<h3>需求文档 md 修改对比</h3>")
+        if comp["md_available"]:
+            parts.append("<details><summary>查看需求文档 md 逐行修改明细（新增 %d 行，删除 %d 行）</summary>"
+                         "<pre class=\"diff\">%s</pre></details>"
+                         % (comp["md_added"], comp["md_removed"], comp["md_diff_html"]))
+        else:
+            parts.append("<div class=\"note\">上次评审未保存需求原文快照：仅评审结论为「退回修改」时才会保存 md 快照，"
+                         "供整改后重新评审对比；上次结论不是退回修改，因此不显示 md 逐行修改对比。</div>")
     parts.append("</section>")
 
     # 2 scores
@@ -983,7 +1149,7 @@ def selfcheck(ctx, original_text, revision_text, revision_path):
 
     missing = [sid for sid, _ in SECTIONS if ('id="%s"' % sid) not in html_text]
     checks.append(("SC-04", "章节完整", not missing,
-                   "8 个章节齐全" if not missing else "缺章节：%s" % "、".join(missing)))
+                   "%d 个章节齐全" % len(SECTIONS) if not missing else "缺章节：%s" % "、".join(missing)))
 
     o_s = html_text.count("<section")
     c_s = html_text.count("</section>")
@@ -1064,6 +1230,10 @@ def main(argv=None):
     module = detect_module(lines, doc_name)
     report_name = "%s-评审报告.html" % stem
     report_path = os.path.join(out_dir, report_name)
+    baseline_dir = os.path.join(out_dir, ".review_baseline")
+    baseline_md_path = os.path.join(baseline_dir, stem + ".md")
+    prev_report = parse_previous_report(report_path)
+    old_md = read_text(baseline_md_path) if os.path.isfile(baseline_md_path) else None
     data_path = os.path.join(out_dir, "%s-评审数据.json" % stem) if args.with_data else None
     # 评审结论为「通过」或「有条件通过」时自动生成修订版；「退回修改」的需求须先整改并重新评审
     revision_path = (os.path.join(out_dir, "%s-评审修订版.md" % stem)
@@ -1120,6 +1290,8 @@ def main(argv=None):
         "revision_added": revision_added if revision_path else [],
         "revision_manual": revision_manual if revision_path else [],
         "selfcheck": [], "selfcheck_ok": True, "html": "",
+        "comparison": build_comparison(prev_report, findings, counts, total, verdict,
+                                       old_md, original_text),
     }
 
     html_text = render_html(ctx)
@@ -1129,6 +1301,11 @@ def main(argv=None):
     ctx["selfcheck_ok"] = all(ok for _, _, ok, _ in checks)
     html_text = render_html(ctx)
     write_text(report_path, html_text)
+    # 只有评审失败（退回修改）时才保存原文快照，供整改后重新评审做 md 修改对比
+    if verdict == "退回修改":
+        write_text(baseline_md_path, original_text)
+    elif os.path.isfile(baseline_md_path):
+        os.remove(baseline_md_path)
 
     def rel(p):
         if not p:
@@ -1159,6 +1336,10 @@ def main(argv=None):
         print("结论：%s   总分：%s   阻断 %d / 严重 %d / 一般 %d / 建议 %d"
               % (verdict, total, counts["阻断"], counts["严重"], counts["一般"], counts["建议"]))
         print("报告：%s" % report_path)
+        if prev_report:
+            print("前后对比：报告已加入与上次评审的对比（结论 %s → %s，总分 %s → %s，问题 %d → %d 条）"
+                  % (prev_report.get("verdict", ""), verdict, prev_report.get("total", 0), total,
+                     len(prev_report.get("findings", [])), len(findings)))
         if revision_path:
             print("修订版：%s" % revision_path)
         elif not args.no_revise:

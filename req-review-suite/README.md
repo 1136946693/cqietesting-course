@@ -55,20 +55,37 @@ req-review-suite/
 
 ## 快速开始
 
+> **所有脚本都要在套件根目录 `req-review-suite` 下执行。** 命令里的 `skills/...`、`scripts/...`、`samples/...` 是相对**当前终端目录**的路径；如果终端停在 `D:\` 或用户目录，直接敲 `python skills\...` 会报 `can't open file 'D:\skills\...': No such file or directory`，先 `cd` 进套件根目录，或者把脚本和文档都写成完整路径（含中文/空格时加双引号）。
+
 ```bash
 cd cqietesting-course/req-review-suite
 
-# 1) 评审需求：出报告 + 数据 + 修订版
-python skills/requirement-review/scripts/requirement_review.py \
-       samples/医护基本信息需求细化文档-示例.md
+# 1) 评审需求：出报告 + 数据 + 修订版（通过/有条件通过自动生成修订版）
+python skills/requirement-review/scripts/requirement_review.py "samples/医护基本信息需求细化文档-示例.md"
 
-# 2) 用修订版生成用例
-python skills/testcase-generation/scripts/generate_testcases.py \
-       samples/评审结果/医护基本信息需求细化文档-示例-评审修订版.md
+# 2) 用修订版生成用例（默认输出到修订版同目录的 用例结果/）
+python skills/testcase-generation/scripts/generate_testcases.py "samples/评审结果/医护基本信息需求细化文档-示例-评审修订版.md"
 
 # 3) 打开插件加载的用例文件（IDE 内操作）
 #    samples/评审结果/用例结果/医护基本信息需求细化文档-示例-评审修订版.testcases.json
 ```
+
+**常用参数（写在脚本和文档路径后面）**
+
+| 脚本 | 参数 | 作用 |
+|---|---|---|
+| `requirement_review.py` | `--out-dir <目录>` | 指定评审输出目录（默认文档同目录 `评审结果/`） |
+| `requirement_review.py` | `--no-revise` | 只出评审报告，不生成修订版 md |
+| `requirement_review.py` | `--with-data` | 额外输出评审数据 json |
+| `requirement_review.py` | `--manual manual.json` | 并入人工复核结论 |
+| `requirement_review.py` | `--quiet` | 只打印一行结论 |
+| `generate_testcases.py` | `--out-dir <目录>` | 指定用例输出目录（默认修订版同目录 `用例结果/`） |
+| `generate_testcases.py` | `--prefix <前缀>` | 自定义用例编号前缀 |
+| `generate_testcases.py` | `--force` | 跳过「必须是评审修订版」检查（不推荐） |
+
+示例：`python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md" --no-revise --quiet`
+
+> **修改后再评审会自动对比：** 只有评审结论为「退回修改」时才保存需求原文快照；整改后重新评审时，报告会自动增加「与上次评审对比」章节：结论/总分/问题数前后变化、已解决/新增/仍存在的问题，以及需求 md 的逐行修改差异。通过后不保留旧快照。
 
 Windows 上 Python 输出中文如出现乱码，脚本已设置 UTF-8 输出；仍异常时执行 `chcp 65001`。
 
@@ -104,18 +121,6 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # 或：bash build.sh
 
 - 插件在 PyCharm 界面内的点击级验证（工具窗口渲染、按钮交互、禅道真实提单）——首次使用请按 README 五步逐条试
 - 禅道真实服务端联调（接口按禅道 v1 REST 规范实现，需用实际环境确认字段与权限）
-
-## 执行成果防抄袭校验
-
-- 插件工具栏需填写「学号」「执行人」后才能标记执行结果；每条已标记用例会写入 `studentId`、`executedAt`（秒级）、`deviceId`（设备指纹）、`signature`（HMAC-SHA256 签名，覆盖编号/状态/实际结果/执行人/学号/执行时间/设备/缺陷编号）。
-- 直接拷贝他人 `.testcases.json`：学号、执行人与提交文件夹「学号-姓名」不一致；手工改 JSON 冒充：签名校验失败；拷贝后改名字重签：执行时间戳与原作者完全重合。
-- 教师端校验（Python 3.8+，仅标准库）：
-
-```bash
-python scripts/verify_execution.py --root ../students --out 执行成果校验报告.html
-```
-
-默认扫描仓库根目录下的 `students`，报告输出到 `students` 同级目录 `执行成果校验报告.html`；存在可疑学生时退出码为 1。
 
 ## 规则与门禁速查
 

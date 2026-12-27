@@ -27,6 +27,7 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTable;
@@ -719,9 +720,9 @@ public class TestCasePanel extends JPanel {
         }
     }
 
-    /** 打开 Settings → 测试用例执行与禅道 配置页。 */
+    /** 打开蓝白配色的禅道连接配置弹窗（可修改 IP/地址并测试连接）。 */
     private void openZenTaoConfig() {
-        ShowSettingsUtil.getInstance().showSettingsDialog(project, ZenTaoConfigurable.class);
+        openZenTaoConfigDialog("禅道连接配置", "保存并测试", null);
     }
 
     /** 生成执行汇总 HTML（白底、饼图 + 条形图 + 模块明细）并在编辑器中打开。 */
@@ -1143,12 +1144,39 @@ public class TestCasePanel extends JPanel {
         }
         final ZenTaoSettings settings = ZenTaoSettings.getInstance();
         if (settings == null || !settings.isConfigured()) {
-            info("禅道未配置，已为你打开配置页，请填写禅道地址、账号、密码、产品ID 后重试");
-            openZenTaoConfig();
+            info("禅道未配置，请先填写禅道地址、账号、密码、产品ID");
+            openZenTaoConfigDialog("禅道连接配置", "保存并测试", null);
             return;
         }
         final ZenTaoSettings.State st = settings.getState();
+        // 先检查连接：如果 IP 变化连接失败，直接弹出配置框修改地址，避免填完缺陷才报错
+        info("正在检查禅道连接…");
+        ApplicationManager.getApplication().executeOnPooledThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    ZenTaoClient.login(st.url, st.account, st.password);
+                    ApplicationManager.getApplication().invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            openBugDialog(c, st);
+                        }
+                    });
+                } catch (final IOException ex) {
+                    ApplicationManager.getApplication().invokeLater(new Runnable() {
+                        @Override
+                        public void run() {
+                            error("禅道连接失败：" + ex.getMessage() + "，请修改禅道地址/IP 后重试");
+                            openZenTaoConfigDialog("禅道连接配置", "测试连接",
+                                    "连接失败：" + ex.getMessage() + "，请检查或修改禅道地址/IP 后重试");
+                        }
+                    });
+                }
+            }
+        });
+    }
 
+    private void openBugDialog(final TestCase c, final ZenTaoSettings.State st) {
         final String today = new SimpleDateFormat("yyyyMMdd").format(new Date());
         final JTextField titleField = new JTextField("【" + c.id + "】" + c.title + " 执行未通过_" + today, 50);
         final JComboBox<String> sevBox = new JComboBox<String>(new String[]{"1 致命", "2 严重", "3 一般", "4 建议"});
@@ -1582,7 +1610,7 @@ public class TestCasePanel extends JPanel {
                     ApplicationManager.getApplication().invokeLater(new Runnable() {
                         @Override
                         public void run() {
-                            error("禅道自动连接失败：" + ex.getMessage());
+                            error("禅道自动连接失败：" + ex.getMessage() + "（IP 可能已变化，请点击「测试连接」修改禅道地址）");
                         }
                     });
                 }
@@ -1590,39 +1618,156 @@ public class TestCasePanel extends JPanel {
         });
     }
 
+    /** 点击「测试连接」时先弹出配置弹窗，预填当前 IP/账号，修改后再测试并保存。 */
     private void testConnection() {
+        openZenTaoConfigDialog("测试禅道连接", "测试连接", null);
+    }
+
+    /**
+     * 蓝白配色的禅道连接配置弹窗：地址/IP、账号、密码、产品ID、模块ID、默认严重程度/优先级。
+     * 测试成功后自动保存配置并关闭；失败时保留弹窗方便直接修改 IP 后重试。
+     */
+    private void openZenTaoConfigDialog(final String title, final String actionText, String initialError) {
         final ZenTaoSettings settings = ZenTaoSettings.getInstance();
-        if (settings == null || !settings.isConfigured()) {
-            info("禅道未配置，已为你打开配置页，请填写后再点「测试连接」");
-            openZenTaoConfig();
+        if (settings == null) {
+            error("无法读取禅道配置");
             return;
         }
         final ZenTaoSettings.State st = settings.getState();
-        ApplicationManager.getApplication().executeOnPooledThread(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    String url = st.url.trim();
-                    while (url.endsWith("/")) {
-                        url = url.substring(0, url.length() - 1);
-                    }
-                    final String token = ZenTaoClient.login(url, st.account, st.password);
-                    ApplicationManager.getApplication().invokeLater(new Runnable() {
-                        @Override
-                        public void run() {
-                            info("连接成功，已获取 token（长度 " + token.length() + "）");
-                        }
-                    });
-                } catch (final IOException ex) {
-                    ApplicationManager.getApplication().invokeLater(new Runnable() {
-                        @Override
-                        public void run() {
-                            error("连接失败：" + ex.getMessage());
-                        }
-                    });
-                }
+        final JTextField urlField = new JTextField(st.url == null ? "" : st.url, 42);
+        final JTextField accountField = new JTextField(st.account == null ? "" : st.account, 24);
+        final JPasswordField passwordField = new JPasswordField(st.password == null ? "" : st.password, 24);
+        final JTextField productField = new JTextField(st.productId == null ? "" : st.productId, 12);
+        final JTextField moduleField = new JTextField(st.moduleId == null ? "" : st.moduleId, 12);
+        styleWhiteField(urlField);
+        styleWhiteField(accountField);
+        styleWhiteField(passwordField);
+        styleWhiteField(productField);
+        styleWhiteField(moduleField);
+
+        final JComboBox<String> sevBox = new JComboBox<String>(new String[]{"1 致命", "2 严重", "3 一般", "4 建议"});
+        final JComboBox<String> priBox = new JComboBox<String>(new String[]{"1 最高", "2 高", "3 中", "4 低"});
+        styleWhiteCombo(sevBox);
+        styleWhiteCombo(priBox);
+        sevBox.setSelectedIndex(Math.max(0, Math.min(3, parseInt(st.defaultSeverity, 3) - 1)));
+        priBox.setSelectedIndex(Math.max(0, Math.min(3, parseInt(st.defaultPriority, 3) - 1)));
+
+        final JLabel statusLabel = new JLabel(initialError == null
+                ? "请确认或修改禅道地址（本机 IP），点击「" + actionText + "」验证连接"
+                : initialError);
+        statusLabel.setFont(new Font("Microsoft YaHei", Font.PLAIN, 12));
+        statusLabel.setForeground(initialError == null ? C_MUTED : new Color(0xC62828));
+
+        JPanel form = new JPanel(new GridLayout(0, 1, 4, 4));
+        form.setBackground(Color.WHITE);
+        form.add(formLabel("禅道地址（如 http://本机IP/zentao，换 IP 后在这里修改）"));
+        form.add(urlField);
+        JPanel accountRow = new JPanel(new GridLayout(1, 4, 8, 4));
+        accountRow.setBackground(Color.WHITE);
+        accountRow.add(formLabel("账号"));
+        accountRow.add(accountField);
+        accountRow.add(formLabel("密码"));
+        accountRow.add(passwordField);
+        form.add(accountRow);
+        JPanel productRow = new JPanel(new GridLayout(1, 4, 8, 4));
+        productRow.setBackground(Color.WHITE);
+        productRow.add(formLabel("产品ID"));
+        productRow.add(productField);
+        productRow.add(formLabel("模块ID（可留空）"));
+        productRow.add(moduleField);
+        form.add(productRow);
+        JPanel defaultRow = new JPanel(new GridLayout(1, 4, 8, 4));
+        defaultRow.setBackground(Color.WHITE);
+        defaultRow.add(formLabel("默认严重程度"));
+        defaultRow.add(sevBox);
+        defaultRow.add(formLabel("默认优先级"));
+        defaultRow.add(priBox);
+        form.add(defaultRow);
+        form.add(statusLabel);
+
+        JPanel body = new JPanel(new BorderLayout(8, 8));
+        body.setBackground(Color.WHITE);
+        body.setBorder(BorderFactory.createEmptyBorder(12, 14, 10, 14));
+        body.add(form, BorderLayout.NORTH);
+
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(C_ACCENT);
+        JLabel headerLabel = new JLabel(title);
+        headerLabel.setFont(new Font("Microsoft YaHei", Font.BOLD, 16));
+        headerLabel.setForeground(Color.WHITE);
+        headerLabel.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
+        header.add(headerLabel, BorderLayout.CENTER);
+
+        Window owner = SwingUtilities.getWindowAncestor(this);
+        final JDialog dialog = new JDialog(owner, title, Dialog.ModalityType.APPLICATION_MODAL);
+        dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        final JButton okBtn = primaryButton(actionText);
+        JButton cancelBtn = secondaryButton("取消");
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 8));
+        footer.setBackground(Color.WHITE);
+        footer.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(0xBFD7FF)));
+        footer.add(cancelBtn);
+        footer.add(okBtn);
+
+        JPanel root = new JPanel(new BorderLayout());
+        root.setBackground(Color.WHITE);
+        root.add(header, BorderLayout.NORTH);
+        root.add(body, BorderLayout.CENTER);
+        root.add(footer, BorderLayout.SOUTH);
+        dialog.setContentPane(root);
+        dialog.setSize(720, 360);
+        dialog.setMinimumSize(new Dimension(620, 320));
+        dialog.setLocationRelativeTo(this);
+
+        cancelBtn.addActionListener(e -> dialog.dispose());
+        okBtn.addActionListener(e -> {
+            final String url = urlField.getText().trim();
+            final String account = accountField.getText().trim();
+            final String password = new String(passwordField.getPassword()).trim();
+            final String productId = productField.getText().trim();
+            final String moduleId = moduleField.getText().trim();
+            if (url.length() == 0 || account.length() == 0 || password.length() == 0 || productId.length() == 0) {
+                statusLabel.setForeground(new Color(0xC62828));
+                statusLabel.setText("请填写禅道地址、账号、密码、产品ID");
+                return;
             }
+            okBtn.setEnabled(false);
+            statusLabel.setForeground(C_MUTED);
+            statusLabel.setText("正在连接 " + url + " …");
+            ApplicationManager.getApplication().executeOnPooledThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        final String token = ZenTaoClient.login(url, account, password);
+                        ApplicationManager.getApplication().invokeLater(new Runnable() {
+                            @Override
+                            public void run() {
+                                st.url = url;
+                                st.account = account;
+                                st.password = password;
+                                st.productId = productId;
+                                st.moduleId = moduleId;
+                                st.defaultSeverity = String.valueOf(parseComboNumber(sevBox.getSelectedItem(), 3));
+                                st.defaultPriority = String.valueOf(parseComboNumber(priBox.getSelectedItem(), 3));
+                                settings.save();
+                                dialog.dispose();
+                                info("禅道连接成功，配置已保存（token 长度 " + token.length() + "）");
+                            }
+                        });
+                    } catch (final IOException ex) {
+                        ApplicationManager.getApplication().invokeLater(new Runnable() {
+                            @Override
+                            public void run() {
+                                okBtn.setEnabled(true);
+                                statusLabel.setForeground(new Color(0xC62828));
+                                statusLabel.setText("连接失败：" + ex.getMessage() + "（请检查 IP/地址、账号密码、禅道是否启动）");
+                            }
+                        });
+                    }
+                }
+            });
         });
+        dialog.setVisible(true);
     }
 
     private String buildBugContent(TestCase c) {

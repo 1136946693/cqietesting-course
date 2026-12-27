@@ -72,21 +72,55 @@
 
 <p>关键差别：<b>不是靠模型“感觉”判断需求好坏，而是规则编号 + 行号证据 + 可复跑脚本</b>。同一份文档，谁跑都得到同一份问题清单。</p>
 
-<h2>二、一条命令跑通全流程</h2>
+<h2>二、命令怎么用（先看终端在哪，再选执行方式）</h2>
 
+<div class="warn">
+<b>所有脚本都要在套件根目录 <code>req-review-suite</code> 下执行。</b>
+命令里的 <code>skills\...</code>、<code>scripts\...</code>、<code>samples\...</code> 都是相对<strong>当前终端所在目录</strong>的路径，不是相对需求文档的位置。
+如果终端在 <code>D:\</code> 或用户目录，直接敲 <code>python skills\...</code> 会报
+<code>can't open file 'D:\skills\...': No such file or directory</code>，这不是脚本坏了，而是没进对目录。
+</div>
+
+<h3>情况 1：终端已经在 req-review-suite 根目录（推荐）</h3>
+<p>先确认当前目录下能看到 <code>skills</code>、<code>scripts</code>、<code>samples</code> 文件夹（可输入 <code>dir</code> 查看），再执行：</p>
 <pre><code># 第 1 步：评审需求（输出 HTML 报告、数据 JSON、修订版需求说明）
-python skills/requirement-review/scripts/requirement_review.py 医护基本信息需求细化文档.md
+python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"
 
 # 第 2 步：用修订版生成用例（输出 testcases.json 与 testcases.md）
-python skills/testcase-generation/scripts/generate_testcases.py \
-       评审结果/医护基本信息需求细化文档-评审修订版.md
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"
 
 # 第 3 步：PyCharm 打开 *.testcases.json，右侧工具窗口标记执行结果
 # 第 4 步：未通过的用例点「提交禅道缺陷」，标题/步骤/预期自动带过去</code></pre>
 
+<h3>情况 2：终端不在套件根目录</h3>
+<p>先进入套件根目录，再按情况 1 执行：</p>
+<pre><code>cd 你的路径\req-review-suite
+python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"</code></pre>
+<p>或者不切换目录，脚本和文档都写完整路径（路径含中文或空格时必须加双引号）：</p>
+<pre><code>python "完整路径\req-review-suite\skills\requirement-review\scripts\requirement_review.py" "完整路径\req-review-suite\samples\医护基本信息需求细化文档-示例.md"</code></pre>
+
+<h3>情况 3：按需加参数执行</h3>
+<table>
+  <tr><th style="width:20%">参数</th><th style="width:34%">作用</th><th>什么时候用 / 示例</th></tr>
+  <tr><td>脚本后的第一个路径</td><td>要评审的需求文档 <code>.md</code>（必填）</td><td>只评审不换目录：<code>python skills\requirement-review\scripts\requirement_review.py "samples\医护基本信息需求细化文档-示例.md"</code></td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>把报告和修订版输出到指定目录；不写默认输出到需求文档同目录的 <code>评审结果\</code></td><td>想把结果统一放到别的目录：<code>...requirement_review.py "samples\xxx.md" --out-dir "reports\评审结果"</code></td></tr>
+  <tr><td><code>--no-revise</code></td><td>只生成评审报告，不生成修订版 <code>.md</code></td><td>只想看问题、暂不生成用例：<code>...requirement_review.py "samples\xxx.md" --no-revise</code></td></tr>
+  <tr><td><code>--with-data</code></td><td>额外输出评审数据 <code>.json</code>（默认不生成）</td><td>需要机器可读的问题清单时加</td></tr>
+  <tr><td><code>--manual manual.json</code></td><td>并入人工复核发现的问题</td><td>老师/学生人工发现语义矛盾，写进 manual.json 后重跑</td></tr>
+  <tr><td><code>--quiet</code></td><td>只打印一行结论，不打印逐项自校验</td><td>批量跑多个文档时加</td></tr>
+</table>
+<p>用例生成脚本 <code>generate_testcases.py</code> 的参数：</p>
+<table>
+  <tr><th style="width:20%">参数</th><th style="width:34%">作用</th><th>什么时候用 / 示例</th></tr>
+  <tr><td>脚本后的第一个路径</td><td>评审修订版 <code>*-评审修订版.md</code>（必填）</td><td><code>python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\xxx-评审修订版.md"</code></td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>用例输出目录；不写默认输出到修订版同目录的 <code>用例结果\</code></td><td><code>...generate_testcases.py "samples\评审结果\xxx-评审修订版.md" --out-dir "reports\用例结果"</code></td></tr>
+  <tr><td><code>--prefix &lt;前缀&gt;</code></td><td>用例编号前缀，默认取功能点编号中段（F-RV-01 → RV）</td><td>需要自定义编号前缀时加</td></tr>
+  <tr><td><code>--force</code></td><td>跳过「输入必须是评审修订版」检查（不推荐）</td><td>仅调试脚本时用，正常作业不要加</td></tr>
+</table>
 <div class="note">
-参数速记：<code>--out-dir</code> 换输出目录、<code>--manual manual.json</code> 并入人工复核结论、<code>--no-revise</code> 只出报告、<code>--quiet</code> 只打结论行。
-退出码：<code>0</code> 通过／有条件通过，<code>1</code> 退回修改，<code>3</code> 自校验失败。
+退出码：评审脚本 <code>0</code> 通过／有条件通过，<code>1</code> 退回修改，<code>3</code> 自校验失败；用例生成脚本 <code>0</code> 成功，<code>2</code> 输入不是修订版，<code>3</code> 质量门禁失败。
+路径含中文或空格时一律用双引号包住；Windows 用反斜杠 <code>\</code>，Linux/macOS 用斜杠 <code>/</code>。
+<br><b>前后对比：</b>只有评审结论为「退回修改」时才保存需求原文快照；整改后重新评审时，新报告会自动增加「与上次评审对比」章节，列出结论/总分/问题数变化、已解决/新增/仍存在的问题，并展示需求 md 的逐行修改差异。
 </div>
 
 <h2>三、需求评审：六维规则与门禁</h2>

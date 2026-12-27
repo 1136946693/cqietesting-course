@@ -126,7 +126,7 @@
 </div>
 
 <h2>三、<span class="step">1</span>需求评审：一条命令出报告</h2>
-<p>输入一份需求文档（<code>.md</code>），脚本自动找规则/定义不合理的地方，生成 HTML 报告、数据 JSON 和修订版需求说明。</p>
+<p>输入一份需求文档（<code>.md</code>），脚本自动找规则/定义不合理的地方并生成 HTML 评审报告；评审结论为「通过」或「有条件通过」时会<strong>自动生成修订版需求说明</strong>，可直接用于下一步生成用例。</p>
 
 <h3>命令</h3>
 <pre><code># 先用现成的好样例试一次
@@ -138,26 +138,25 @@ python skills\requirement-review\scripts\requirement_review.py "samples\随访�
 <h3>你会看到</h3>
 <pre><code>结论：通过   总分：97.8   阻断 0 / 严重 0 / 一般 2 / 建议 1
 报告：...\samples\评审结果\医护基本信息需求细化文档-示例-评审报告.html
-修订版：...\samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md
-数据：...\samples\评审结果\医护基本信息需求细化文档-示例-评审数据.json
 SC-01 通过 ... SC-12 通过
 自校验：通过</code></pre>
 
 <h3>产物在哪</h3>
-<p>默认输出到<strong>被评审文档所在目录下的 <code>评审结果\</code></strong>。也可以加 <code>--out-dir</code> 指定。</p>
+<p>默认输出到<strong>被评审文档所在目录下的 <code>评审结果\</code></strong>。也可以加 <code>--out-dir</code> 指定。评审结论为「通过」或「有条件通过」时自动生成修订版 md，无需额外参数。</p>
 <table>
-  <tr><th style="width:34%">产物</th><th>用途</th></tr>
+  <tr><th style="width:40%">产物</th><th>用途</th></tr>
   <tr><td><code>&lt;文档名&gt;-评审报告.html</code></td><td>双击打开：结论、六维评分、问题清单（带行号证据）、自校验结果</td></tr>
-  <tr><td><code>&lt;文档名&gt;-评审数据.json</code></td><td>机器可读的问题清单与统计</td></tr>
-  <tr><td><code>&lt;文档名&gt;-评审修订版.md</code></td><td>修订后的需求说明，下一步生成用例的输入</td></tr>
+  <tr><td><code>&lt;文档名&gt;-评审修订版.md</code></td><td>评审结论为「通过」或「有条件通过」时自动生成：修订后的需求说明，供下一步生成用例使用；结论为「退回修改」时不生成，须整改重评</td></tr>
+  <tr><td><code>&lt;文档名&gt;-评审数据.json</code></td><td>仅加 <code>--with-data</code> 时生成：机器可读的问题清单与统计</td></tr>
 </table>
 
 <h3>参数速查</h3>
 <table>
   <tr><th style="width:30%">参数</th><th>作用</th></tr>
-  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录</td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到需求文件同目录的 <code>评审结果\</code>）</td></tr>
+  <tr><td><code>--no-revise</code></td><td>只生成评审报告，不生成评审修订版 <code>.md</code></td></tr>
+  <tr><td><code>--with-data</code></td><td>同时输出评审数据 <code>.json</code>（默认不生成）</td></tr>
   <tr><td><code>--manual manual.json</code></td><td>并入人工复核发现的问题</td></tr>
-  <tr><td><code>--no-revise</code></td><td>只出报告，不生成修订版</td></tr>
   <tr><td><code>--quiet</code></td><td>只打印一行结论</td></tr>
 </table>
 
@@ -192,9 +191,13 @@ SC-01 通过 ... SC-12 通过
 ]</code></pre>
 
 <h2>四、<span class="step">2</span>生成测试用例</h2>
-<p><strong>输入必须是上一步生成的修订版需求</strong>（文件名或内容含「评审修订版」），否则脚本直接拒绝并返回退出码 2。</p>
+<p><strong>输入必须是评审修订版需求</strong>（文件名或内容含「评审修订版」），且修订版里的评审结论不能是「退回修改」，否则脚本直接拒绝并返回退出码 2。评审结论为「通过」或「有条件通过」时自动生成修订版；结论为「退回修改」的不生成，须先整改重评。</p>
 
-<pre><code>python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"</code></pre>
+<pre><code># 不指定输出目录：默认生成到修订版文档同目录的 用例结果\
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md"
+
+# 指定输出目录（目录不存在会自动创建）
+python skills\testcase-generation\scripts\generate_testcases.py "samples\评审结果\医护基本信息需求细化文档-示例-评审修订版.md" --out-dir "D:\reports\用例结果"</code></pre>
 
 <p>你会看到：<code>用例 46 条</code>、优先级分布、<code>TC-SC-01 ~ TC-SC-11 全部通过</code>、<code>质量门禁：通过</code>。</p>
 
@@ -209,9 +212,8 @@ SC-01 通过 ... SC-12 通过
 <h3>参数速查</h3>
 <table>
   <tr><th style="width:30%">参数</th><th>作用</th></tr>
-  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录</td></tr>
+  <tr><td><code>--out-dir &lt;目录&gt;</code></td><td>指定输出目录（不写默认输出到修订版文档同目录的 <code>用例结果\</code>）</td></tr>
   <tr><td><code>--prefix &lt;前缀&gt;</code></td><td>用例编号前缀，默认取功能点编号中段（F-RV-01 → RV）</td></tr>
-  <tr><td><code>--max &lt;数量&gt;</code></td><td>用例上限，默认 60</td></tr>
   <tr><td><code>--force</code></td><td>跳过「必须评审修订版」检查（不推荐）</td></tr>
 </table>
 
@@ -528,7 +530,7 @@ bash build.sh</code></pre>
 </table>
 
 <div class="warn">
-如果打开的是 <code>.testcases.md</code>，插件只能只读查看（看不到前置/步骤明细，也不能标记）。要执行请打开同名的 <code>.testcases.json</code>。
+如果打开的是 <code>.testcases.md</code>，同目录存在同名 <code>.testcases.json</code> 时插件会自动切换到 json（可执行、可提交缺陷）；若没有 json，则按只读方式解析 md 中的前置条件、测试步骤、预期结果和追溯需求，仅用于查看和提交缺陷，不能标记执行状态。
 </div>
 
 <h2>七、<span class="step">5</span>生成汇总报告与防抄袭校验</h2>
@@ -574,7 +576,7 @@ python scripts\verify_execution.py --root ..\..\students --out 执行成果校�
 <p>两个入口都可以：点工具窗口顶部的 <strong>「禅道配置」</strong> 按钮（最方便）；或 <code>File → Settings → 测试用例执行与禅道</code>（见图 3）。点「提交禅道缺陷」或「测试连接」时如果还没配置，也会自动弹出这个配置页。</p>
 <table>
   <tr><th style="width:24%">字段</th><th style="width:30%">示例</th><th>说明</th></tr>
-  <tr><td>禅道地址</td><td><code>http://127.0.0.1:8080</code></td><td>不带 <code>/api.php</code>，结尾斜杠可省略</td></tr>
+  <tr><td>禅道地址</td><td><code>http://192.168.0.101/zentao</code></td><td>不带 <code>/api.php</code>，结尾斜杠可省略；误填 <code>/my.html</code> 等页面地址会自动截断</td></tr>
   <tr><td>登录账号</td><td>你的禅道账号</td><td>用于取 API token</td></tr>
   <tr><td>登录密码</td><td>—</td><td>明文保存在 IDE 配置目录，仅适合教学/内网</td></tr>
   <tr><td>产品ID</td><td><code>1</code></td><td>缺陷提到哪个产品</td></tr>
@@ -584,30 +586,32 @@ python scripts\verify_execution.py --root ..\..\students --out 执行成果校�
 </table>
 
 <h3>验证连接</h3>
-<p>在工具窗口点「测试连接」。提示 <code>连接成功，已获取 token</code> 即可；失败会弹出具体原因。</p>
+<p>面板启动时会自动测试一次连接并提示结果；也可以随时点「测试连接」。提示 <code>连接成功，已获取 token</code> 即可；失败会弹出具体原因。</p>
 
 <h3>提交缺陷</h3>
 <ol>
   <li>选中状态为「未通过」的用例，点「提交禅道缺陷」</li>
-  <li>弹窗里确认标题（默认 <code>【用例编号】用例标题 执行未通过</code>）、严重程度、优先级</li>
+  <li>弹窗里会显示自动生成的<strong>缺陷标题</strong>（格式 <code>【用例编号】用例标题 执行未通过_年月日</code>，如 <code>_20261227</code>）和<strong>缺陷内容</strong>（含前置条件、复现步骤、预期结果、实际结果），都可以直接修改</li>
+  <li>严重程度、优先级可调整；附件是可选的，可点「选择截图/视频…」或直接在路径框粘贴文件路径（多个用分号分隔），支持 png/jpg/jpeg/gif/bmp 截图和 mp4/mov/avi 视频，单个不超过 50MB；不传附件只填文字描述也能正常提交</li>
   <li>确定后自动提交，缺陷编号写回用例的「缺陷编号」列</li>
 </ol>
 <p>缺陷内容会自动带上：用例编号、标题、优先级、类型、追溯需求、<strong>前置条件、复现步骤、预期结果、实际结果</strong>。</p>
 
 <h3>接口调用链（了解即可）</h3>
 <pre><code>POST {地址}/api.php/v1/tokens                       body: {"account":"...","password":"..."}  → 取 token
+POST {地址}/api.php/v1/files?uid={uid}              Header: Token: &lt;token&gt;，multipart 字段 imgFile（有附件时）
 POST {地址}/api.php/v1/products/{产品ID}/bugs        Header: Token: &lt;token&gt;
-                                                     body: title / severity / pri / type / steps / product / module
+                                                     body: title / severity / pri / type / steps / product / module / openedBuild / uid
                                                      → 响应里的 id 写回用例 bugId</code></pre>
 
 <h2>九、命令速查（一页搞定）</h2>
 <pre><code># 进入套件目录（相对仓库根目录 test-case-pj）
 cd cqietesting-course\req-review-suite
 
-# 1) 评审需求（报告 + 数据 + 修订版）
+# 1) 评审需求（通过或有条件通过时自动生成修订版供用例生成；加 --no-revise 可只出报告）
 python skills\requirement-review\scripts\requirement_review.py "你的需求文档.md"
 
-# 2) 用修订版生成用例（*.testcases.json + *.testcases.md）
+# 2) 用修订版生成用例（默认输出到修订版同目录的 用例结果\；可用 --out-dir 指定目录）
 python skills\testcase-generation\scripts\generate_testcases.py "评审结果\你的需求文档-评审修订版.md"
 
 # 3) 教师端校验学生执行成果（防抄袭）
@@ -626,7 +630,7 @@ start "" "docs\需求评审到用例执行.html"</code></pre>
   <tr><td>终端中文乱码</td><td>执行 <code>chcp 65001</code> 切到 UTF-8；脚本本身已设置 UTF-8 输出</td></tr>
   <tr><td>提示「找不到文档」</td><td>路径含空格或中文时用双引号包住；确认当前目录是套件根目录</td></tr>
   <tr><td>退出码 1</td><td>评审结论是「退回修改」，正常；打开报告看阻断/严重项，改完再评</td></tr>
-  <tr><td>退出码 2</td><td>用例生成的输入不是评审修订版，回到第 1 步生成修订版</td></tr>
+  <tr><td>退出码 2</td><td>用例生成的输入不是评审修订版，或修订版评审结论为「退回修改」；回到第 1 步去掉 <code>--no-revise</code> 重新评审生成修订版，退回修改的先整改并重评</td></tr>
   <tr><td>退出码 3</td><td>自校验或质量门禁失败，看控制台失败项（SC-xx / TC-SC-xx）</td></tr>
   <tr><td>点「通过」没反应，提示先填学号</td><td>工具栏「学号」为空，先填自己的学号再标记（执行凭证必须带学号）</td></tr>
   <tr><td>详情区显示「执行凭证：缺失」</td><td>用例是旧版插件或手工写入的，重新用当前插件点一次「通过 / 未通过 / 跳过」即可生成凭证</td></tr>
@@ -638,7 +642,7 @@ start "" "docs\需求评审到用例执行.html"</code></pre>
   <tr><td>构建插件报「找不到 PyCharm lib」</td><td>设置 <code>PYCHARM_LIB</code> 指向 PyCharm 安装目录的 <code>lib</code></td></tr>
   <tr><td>插件 jar 要不要解压</td><td>不要解压。直接 <code>Install Plugin from Disk…</code> 选 <code>pycharm-testcase-runner.jar</code>；解压后反而装不上</td></tr>
   <tr><td>插件装不上 / 提示不兼容</td><td>插件按 PyCharm 2021.2.x（since-build 212）编译；其他版本改 <code>plugin.xml</code> 的 <code>until-build</code> 后重编</td></tr>
-  <tr><td>工具窗口里不能标记</td><td>打开的是 <code>.testcases.md</code>（只读兜底）；改开 <code>.testcases.json</code></td></tr>
+  <tr><td>工具窗口里不能标记</td><td>打开的是 <code>.testcases.md</code> 且同目录没有同名 <code>.testcases.json</code>（只读兜底）；重新生成用例或改开 <code>.testcases.json</code></td></tr>
   <tr><td>提交禅道失败</td><td>先点「测试连接」：401 查账号密码，404 查地址与产品ID，超时查网络/防火墙</td></tr>
 </table>
 

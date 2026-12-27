@@ -56,8 +56,8 @@ public class TestCaseDocument {
     }
 
     /**
-     * Markdown 兜底：只解析用例清单表，得到编号/标题/优先级/执行状态等基本字段。
-     * 明细中的前置条件与步骤不解析，因此标记为只读，避免回写时丢失内容。
+     * Markdown 兜底：解析清单表得到基本字段，并解析每条用例明细中的前置条件、测试步骤、预期结果、追溯需求。
+     * 仍为只读模式（不回写），执行与提交请使用同名 .testcases.json。
      */
     private static TestCaseDocument loadMarkdown(File f) throws IOException {
         TestCaseDocument doc = new TestCaseDocument();
@@ -127,9 +127,116 @@ public class TestCaseDocument {
             }
             doc.cases.add(c);
         }
-        doc.parseNote = "Markdown 只读模式：仅读取清单表，前置条件与步骤未解析；"
-                + "如需执行与回写状态，请打开同名的 .testcases.json 文件。";
+
+        Map<String, TestCase> byId = new LinkedHashMap<String, TestCase>();
+        for (TestCase c : doc.cases) {
+            byId.put(c.id, c);
+        }
+        TestCase cur = null;
+        String section = null;
+        for (String raw : lines) {
+            String line = raw.trim();
+            if (line.startsWith("### ")) {
+                String rest = line.substring(4).trim();
+                String id = rest.split("\\s+")[0];
+                cur = byId.get(id);
+                section = null;
+                continue;
+            }
+            if (line.startsWith("## ") || line.startsWith("# ")) {
+                cur = null;
+                section = null;
+                continue;
+            }
+            if (cur == null || line.length() == 0) {
+                continue;
+            }
+            if (line.startsWith("- 优先级")) {
+                for (String p : line.split("｜|\\|")) {
+                    String part = p.trim();
+                    if (part.startsWith("- 优先级")) {
+                        String v = valueAfterColon(part);
+                        if (v.length() > 0) {
+                            cur.priority = v;
+                        }
+                    } else if (part.startsWith("类型")) {
+                        String v = valueAfterColon(part);
+                        if (v.length() > 0) {
+                            cur.type = v;
+                        }
+                    } else if (part.startsWith("追溯")) {
+                        String v = valueAfterColon(part);
+                        if (v.length() > 0 && !"—".equals(v) && !"-".equals(v)) {
+                            cur.trace = v;
+                        }
+                    }
+                }
+                section = null;
+                continue;
+            }
+            if (line.startsWith("- 前置条件")) {
+                section = "precondition";
+                continue;
+            }
+            if (line.startsWith("- 测试步骤") || line.startsWith("- 复现步骤")) {
+                section = "steps";
+                continue;
+            }
+            if (line.startsWith("- 预期结果")) {
+                section = "expected";
+                continue;
+            }
+            if (line.startsWith("- 执行情况")) {
+                String[] parts = line.split("｜");
+                for (String p : parts) {
+                    String part = p.trim();
+                    if (part.startsWith("- ")) {
+                        part = part.substring(2).trim();
+                    }
+                    String v = valueAfterColon(part);
+                    if (part.startsWith("执行情况") && v.length() > 0 && !"—".equals(v)) {
+                        cur.status = v;
+                    } else if (part.startsWith("执行结果") && v.length() > 0 && !"—".equals(v)) {
+                        cur.actual = v;
+                    } else if (part.startsWith("缺陷") && v.length() > 0 && !"—".equals(v)) {
+                        cur.bugId = v;
+                    }
+                }
+                section = null;
+                continue;
+            }
+            if (line.startsWith("- ") && line.contains("：")) {
+                section = null;
+                continue;
+            }
+            if (section != null) {
+                String item = line.replaceFirst("^\\d+[.、]\\s*", "").replaceFirst("^-\\s*", "").trim();
+                if (item.length() == 0) {
+                    continue;
+                }
+                if ("precondition".equals(section)) {
+                    cur.precondition.add(item);
+                } else if ("steps".equals(section)) {
+                    cur.steps.add(item);
+                } else if ("expected".equals(section)) {
+                    cur.expected.add(item);
+                }
+            }
+        }
+        doc.parseNote = "Markdown 只读模式：已解析清单表与前置条件、步骤、预期、追溯；"
+                + "如需标记执行与写回，请打开同名的 .testcases.json 文件。";
         return doc;
+    }
+
+    private static String valueAfterColon(String s) {
+        int i = s.indexOf('：');
+        if (i < 0) {
+            i = s.indexOf(':');
+        }
+        if (i < 0 || i + 1 >= s.length()) {
+            return "";
+        }
+        return s.substring(i + 1).trim();
     }
 
     private static String pick(List<String> cells, int idx) {

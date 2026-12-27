@@ -180,15 +180,25 @@ def build_cases(data, module, prefix):
         if title in titles:
             return
         titles.add(title)
+        pre_list = [p for p in pre if p]
+        step_list = [s for s in steps if s]
+        exp_list = [e for e in exp if e]
+        if not pre_list:
+            pre_list = ["已登录系统，具备「%s」相关操作权限" % module]
+        if len(step_list) < 2:
+            step_list = step_list + ["按需求描述执行「%s」相关操作" % title,
+                                     "核对页面结果、提示信息与数据"]
+        if not exp_list:
+            exp_list = ["操作成功，结果与需求描述一致，无报错"]
         cases.append({
             "id": "",
             "title": title,
             "module": module,
             "priority": prio if prio in VALID_PRIO else "P1",
             "type": typ if typ in VALID_TYPE else "功能",
-            "precondition": [p for p in pre if p],
-            "steps": [s for s in steps if s],
-            "expected": [e for e in exp if e],
+            "precondition": pre_list,
+            "steps": step_list,
+            "expected": exp_list,
             "trace": trace or "未标注",
             "status": STATUS_INIT,
             "actual": "",
@@ -460,9 +470,9 @@ def main(argv=None):
     setup_stdout()
     ap = argparse.ArgumentParser(description="企业级测试用例生成器")
     ap.add_argument("doc", help="需求评审修订版 .md")
-    ap.add_argument("--out-dir", dest="out_dir", default=None)
+    ap.add_argument("--out-dir", dest="out_dir", default=None,
+                    help="输出目录（默认：输入文档同目录的 用例结果/）")
     ap.add_argument("--prefix", default=None, help="用例编号前缀，默认取功能点编号中段")
-    ap.add_argument("--max", type=int, default=60, help="用例上限，默认 60")
     ap.add_argument("--force", action="store_true", help="跳过评审修订版检查（不推荐）")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
@@ -482,6 +492,13 @@ def main(argv=None):
         print("请先运行 requirement-review 生成修订版，再生成用例；确需跳过的用 --force。")
         return 2
 
+    if not args.force:
+        m = re.search(r"\|\s*结论\s*\|\s*([^|\n]+)\|", doc_text)
+        if m and "退回修改" in m.group(1):
+            print("修订版评审结论为「退回修改」，不能作为用例生成输入：%s" % doc_name)
+            print("请先按评审报告整改需求并重新评审（通过或有条件通过）后再生成用例。")
+            return 2
+
     module = detect_module(lines, doc_name)
     project = detect_project(lines)
     data = collect(doc_text)
@@ -496,10 +513,6 @@ def main(argv=None):
         prefix = re.sub(r"[^A-Za-z0-9]", "", prefix).upper() or "GEN"
 
     cases = build_cases(data, module, prefix)
-    if len(cases) > args.max:
-        cases = cases[:args.max]
-        for i, c in enumerate(cases):
-            c["id"] = "TC-%s-%03d" % (prefix, i + 1)
 
     today = datetime.date.today().isoformat()
     meta = {

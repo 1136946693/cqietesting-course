@@ -45,15 +45,16 @@
 <ol>
   <li>把课程仓库拉取到本地（路径用纯英文，不要放中文或带空格的目录）。</li>
   <li>进入 <code>cqietesting-course\CHANDAO</code> 目录，双击 <strong><code>生成禅道访问地址.bat</code></strong>。</li>
-  <li>脚本会自动启动本机的 Apache 和 MySQL（已启动则跳过），并显示一行地址，例如：</li>
+  <li>脚本会按当前目录自动生成 Apache / PHP / MySQL 的配置文件（仓库里只存模板 <code>config-templates</code>，不写死任何绝对路径），首次运行会自动解压本地数据库（约几秒钟），然后启动本机的 Apache 和 MySQL（已启动则跳过），并显示一行地址，例如：</li>
 </ol>
 <pre><code>禅道访问地址：http://192.168.0.101/zentao/</code></pre>
-<p>这个地址里的 IP 就是你<strong>自己电脑的 IP</strong>，同时已写入 <code>zentao-url.txt</code> 并复制到剪贴板。</p>
+<p>这个地址里的 IP 就是你<strong>自己电脑的 IP</strong>，同时已写入 <code>zentao-url.txt</code> 并复制到剪贴板。本机也可以用 <code>http://localhost/zentao/</code> 打开。</p>
 
 <div class="danger">
   <strong>注意：</strong>
   <ul>
-    <li>不要修改或重命名 <code>CHANDAO\xampp</code> 文件夹；不要移动目录结构。</li>
+    <li>不要修改或重命名 <code>CHANDAO\xampp</code> 与 <code>CHANDAO\config-templates</code> 文件夹；不要移动目录结构。</li>
+    <li>首次双击会解压数据库（<code>xampp\mysql\data</code>），请等窗口提示启动完成再关闭；之后每次启动只需几秒。</li>
     <li>不要把整个 CHANDAO 目录在运行时复制给别人。</li>
     <li>80 / 3306 端口被其他程序占用时 Apache 或 MySQL 会启动失败，先关掉占用程序再双击 bat。</li>
   </ul>
@@ -97,7 +98,9 @@
 <h2>五、常见问题</h2>
 <table>
   <tr><th style="width:34%">现象</th><th>原因与处理</th></tr>
-  <tr><td>bat 提示 80 或 3306 端口未监听</td><td>端口被占用或服务未启动；关掉占用程序后重新双击 bat</td></tr>
+  <tr><td>bat 提示 80 或 3306 端口未监听</td><td>端口被占用或服务未启动；关掉占用程序后重新双击 bat；仍失败请看 <code>xampp\apache\logs</code> 或 <code>xampp\mysql\mysql_error</code> 末尾报错</td></tr>
+  <tr><td>bat 提示缺少配置模板 / 运行文件不完整</td><td>仓库没拉全（缺少 <code>config-templates</code> 或 <code>xampp</code> 子目录），重新 <code>git pull</code> 完整拉取</td></tr>
+  <tr><td>bat 提示数据库解压失败</td><td>确认磁盘剩余空间 ≥ 1GB，路径为纯英文、无空格；删除未解压完的 <code>xampp\mysql\data</code> 后重试</td></tr>
   <tr><td>浏览器打不开 / 404</td><td>地址要带 <code>/zentao/</code>；等几秒后刷新</td></tr>
   <tr><td>插件测试连接 401</td><td>账号或密码错；浏览器先确认能用学号 + <code>Zentao2026</code> 登录</td></tr>
   <tr><td>插件测试连接 404</td><td>禅道地址或产品ID 错；地址结尾不要带 <code>/api.php</code>，产品ID 填 <code>1</code></td></tr>

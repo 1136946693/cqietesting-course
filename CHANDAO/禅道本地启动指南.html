@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禅道本地启动指南</title>
+<style>
+  :root{
+    --bg:#f3f5fa;
+    --card:#ffffff;
+    --ink:#1b2233;
+    --sub:#5d6678;
+    --line:#e4e8f1;
+    --accent:#2563eb;
+    --accent-soft:#edf3ff;
+    --warn:#b45309;
+    --warn-soft:#fffaf0;
+    --warn-line:#f6c87a;
+    --code:#f1f4fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:36px 20px 64px}
+
+  /* 头部 */
+  .hero{
+    background:linear-gradient(160deg,#ffffff 0%,#eef4ff 100%);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px 30px 28px;
+    margin-bottom:28px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.06em;
+    color:var(--accent);
+    background:var(--accent-soft);
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  h1{font-size:30px;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
+  .lead{font-size:15px;color:var(--sub)}
+
+  /* 步骤卡片 */
+  .steps{display:flex;flex-direction:column;gap:14px;margin-bottom:30px}
+  .step{
+    display:flex;
+    gap:18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+  }
+  .num{
+    flex:0 0 34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-weight:700;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .step.focus{
+    border-color:#b7cdfb;
+    box-shadow:0 6px 22px rgba(37,99,235,.09);
+  }
+  .step-body{flex:1;min-width:0}
+  .step h2{font-size:17px;margin-bottom:4px}
+  .step p{font-size:14px;color:var(--sub)}
+  .step p + p{margin-top:6px}
+  code{
+    font-family:Consolas,"SFMono-Regular","Courier New",monospace;
+    font-size:13px;
+    background:var(--code);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:1px 6px;
+    color:#2c3a57;
+  }
+  .cmd{
+    display:block;
+    margin-top:10px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:13px;
+    background:#1e2536;
+    color:#e8eefc;
+    border-radius:9px;
+    padding:11px 14px;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  .cmd::before{content:"› ";color:#7ea2ff}
+  .hint{
+    display:inline-block;
+    font-size:13px;
+    color:#3563c9;
+    background:var(--accent-soft);
+    border-radius:7px;
+    padding:5px 10px;
+    margin-top:10px;
+  }
+
+  /* 终端示意 */
+  .term-label{font-size:13px;color:var(--sub);margin:0 0 8px 4px}
+  .term{
+    background:#161c2b;
+    border-radius:14px;
+    padding:18px 20px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:13px;
+    line-height:1.75;
+    color:#cfd8ea;
+    margin-bottom:30px;
+    overflow-x:auto;
+  }
+  .term .ok{color:#6ee7b7}
+  .term .hl{color:#9db9ff}
+  .term .dim{color:#8792aa}
+
+  /* 注意便签 */
+  .notes{
+    background:var(--warn-soft);
+    border:1px solid #f3e2c3;
+    border-left:5px solid var(--warn-line);
+    border-radius:12px;
+    padding:18px 22px;
+    margin-bottom:30px;
+  }
+  .notes h3{font-size:15px;color:var(--warn);margin-bottom:8px}
+  .notes ul{list-style:none}
+  .notes li{
+    font-size:14px;
+    color:#6b4a16;
+    padding:3px 0 3px 18px;
+    position:relative;
+  }
+  .notes li::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:12px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--warn-line);
+  }
+
+  /* 故障速查 */
+  .faq h3{font-size:16px;margin-bottom:12px}
+  .faq-list{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .faq-row{
+    display:flex;
+    gap:16px;
+    padding:13px 20px;
+    font-size:14px;
+    border-top:1px solid var(--line);
+  }
+  .faq-row:first-child{border-top:none}
+  .faq-q{flex:0 0 44%;color:var(--sub)}
+  .faq-a{flex:1;color:var(--ink)}
+
+  footer{
+    margin-top:34px;
+    font-size:12.5px;
+    color:#8a93a6;
+    text-align:center;
+  }
+
+  @media (max-width:560px){
+    .step{flex-direction:column;gap:10px}
+    .num{flex:0 0 30px;width:30px;height:30px;font-size:14px}
+    h1{font-size:24px}
+    .faq-row{flex-direction:column;gap:4px}
+    .faq-q{flex:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="tag">本地部署 · 4 步完成</span>
+    <h1>禅道本地启动指南</h1>
+    <p class="lead">把课程仓库拉下来，双击一个脚本，就能在自己电脑上打开禅道。</p>
+  </header>
+
+  <section class="steps">
+
+    <article class="step">
+      <div class="num">1</div>
+      <div class="step-body">
+        <h2>拉取最新代码</h2>
+        <p>在课程仓库根目录执行命令，把 <code>CHANDAO</code> 更新到最新。</p>
+        <span class="cmd">git pull</span>
+        <span class="hint">看到 <code>CHANDAO/config-templates</code> 文件夹就说明更新成功了</span>
+      </div>
+    </article>
+
+    <article class="step focus">
+      <div class="num">2</div>
+      <div class="step-body">
+        <h2>重启电脑</h2>
+        <p>只要之前运行过旧版脚本，就必须重启一次。否则上次遗留的 Apache / MySQL 会继续占着端口，新脚本看到端口已被占用，就不会再启动它，项目也就无法正常打开。</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="num">3</div>
+      <div class="step-body">
+        <h2>双击 生成禅道访问地址.bat</h2>
+        <p>进入 <code>CHANDAO</code> 文件夹，双击这个脚本。</p>
+        <p>首次运行会解压本地数据库，大约等 10～60 秒；之后每次启动只要几秒。</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="num">4</div>
+      <div class="step-body">
+        <h2>打开地址并登录</h2>
+        <p>窗口里显示的那行 <code>禅道访问地址</code> 就是你要打开的网址，复制到浏览器即可。</p>
+        <p>登录账号：<strong>你的学号</strong>　　密码：<code>Zentao2026</code></p>
+      </div>
+    </article>
+
+  </section>
+
+  <p class="term-label">完成后脚本窗口会显示这样一行 ↓</p>
+  <div class="term">
+    <div class="dim">[初始化] 首次运行，正在解压本地数据库，请稍候...</div>
+    <div class="dim">[启动] 正在等待 Apache 与 MySQL 就绪...</div>
+    <div>==============================================</div>
+    <div class="hl">  禅道访问地址：http://192.168.0.104/zentao/</div>
+    <div class="hl">  本机访问也可用：http://localhost/zentao/</div>
+    <div>==============================================</div>
+    <div class="ok">  ▶ 地址已复制到剪贴板，并写入 zentao-url.txt</div>
+  </div>
+
+  <section class="notes">
+    <h3>三个必须注意的地方</h3>
+    <ul>
+      <li>仓库放在<strong>纯英文、不含空格</strong>的路径，例如 <code>D:\cqietesting-course</code>；路径带中文或空格 Apache 起不来。</li>
+      <li>电脑的 <strong>80 和 3306 端口</strong>不能被其他程序占用（IIS、迅雷、其他 MySQL 等），被占用时脚本会提示并退出。</li>
+      <li>首次启动如弹出 Windows 防火墙提示，请点<strong>允许访问</strong>，手机或同网段其他电脑才能访问。</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h3>故障速查</h3>
+    <div class="faq-list">
+      <div class="faq-row">
+        <div class="faq-q">脚本说端口未监听</div>
+        <div class="faq-a">关掉占用 80 / 3306 的程序，重启电脑后再双击脚本</div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">浏览器打不开</div>
+        <div class="faq-a">用窗口里显示的完整地址（带端口），不要手敲、不要漏掉结尾的 <code>/</code></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">提示运行文件不完整</div>
+        <div class="faq-a">仓库没拉全，回到第 1 步重新拉取</div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">启动窗口能不能关</div>
+        <div class="faq-a">不要关，关了之后再重新双击脚本即可</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>禅道本地启动指南 · 有问题把脚本最后几行提示截图发给老师</footer>
+
+</div>
+</body>
+</html>

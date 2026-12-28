@@ -6,7 +6,7 @@ set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
 set "FWD=%ROOT:\=/%"
 
-rem ---------- 1. ²»ÊÇ D:\CHANDAO Ê±£¬°ÑÅäÖÃÂ·¾¶¸Ä³Éµ±Ç°Ä¿Â¼ ----------
+rem ---------- 1. ä¸æ˜¯ D:\CHANDAO æ—¶ï¼ŒæŠŠé…ç½®è·¯å¾„æ”¹æˆå½“å‰ç›®å½• ----------
 if /i not "%FWD%"=="D:/CHANDAO" (
   for %%F in ("%ROOT%\xampp\apache\conf\httpd.conf" "%ROOT%\xampp\mysql\my.ini" "%ROOT%\xampp\php\php.ini") do (
     if exist "%%~F" (
@@ -15,7 +15,7 @@ if /i not "%FWD%"=="D:/CHANDAO" (
   )
 )
 
-rem ---------- 2. Ã»Æô¶¯¾ÍÆô¶¯ Apache / MySQL ----------
+rem ---------- 2. æ²¡å¯åŠ¨å°±å¯åŠ¨ Apache / MySQL ----------
 netstat -an 2>nul | findstr /c:":80 " | findstr /c:"LISTENING" >nul
 if errorlevel 1 (
   if exist "%ROOT%\xampp\apache\bin\httpd.exe" start "" /min "%ROOT%\xampp\apache\bin\httpd.exe"
@@ -26,41 +26,43 @@ if errorlevel 1 (
 )
 ping -n 5 127.0.0.1 >nul
 
-rem ---------- 3. ¼ì²â±¾»ú IP£¨ÓÅÏÈÈÈµãÍø¶Î 192.168.137.x£© ----------
+rem ---------- 3. Detect local IP (skip virtual adapters) ----------
 set "IP="
-set "HOTIP="
-for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /c:"IPv4"') do (
-  set "T=%%a"
-  set "T=!T: =!"
-  if not "!T!"=="" (
-    if not "!T:~0,4!"=="127." (
-      if not "!T:~0,8!"=="169.254." (
-        if not defined IP set "IP=!T!"
-        if "!T:~0,12!"=="192.168.137." set "HOTIP=!T!"
+powershell -NoProfile -Command "Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notmatch '^127\.' -and $_.IPAddress -notmatch '^169\.254\.' -and $_.InterfaceAlias -notmatch 'VMware|VirtualBox|vEthernet|Loopback|TAP|VPN' } | Select-Object -First 1 -ExpandProperty IPAddress" > "%ROOT%\_ip.tmp" 2>nul
+if exist "%ROOT%\_ip.tmp" set /p IP=<"%ROOT%\_ip.tmp"
+del "%ROOT%\_ip.tmp" >nul 2>nul
+if not defined IP (
+  for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /c:"IPv4"') do (
+    set "T=%%a"
+    set "T=!T: =!"
+    if not "!T!"=="" (
+      if not "!T:~0,4!"=="127." (
+        if not "!T:~0,8!"=="169.254." (
+          if not defined IP set "IP=!T!"
+        )
       )
     )
   )
 )
-if defined HOTIP set "IP=%HOTIP%"
 
 if not defined IP (
-  echo Î´ÕÒµ½¿ÉÓÃµÄ±¾»ú IP£¬Çë¼ì²éÍøÂçÁ¬½Ó¡£
+  echo æœªæ‰¾åˆ°å¯ç”¨çš„æœ¬æœº IPï¼Œè¯·æ£€æŸ¥ç½‘ç»œè¿æ¥ã€‚
   pause
   exit /b 1
 )
 
 set "URL=http://%IP%/zentao/"
 
-rem ---------- 4. Êä³öµØÖ· ----------
+rem ---------- 4. è¾“å‡ºåœ°å€ ----------
 > "%ROOT%\zentao-url.txt" echo %URL%
 (echo %URL%) | clip >nul 2>nul
 
 echo.
-echo  ìøµÀ·ÃÎÊµØÖ·£º%URL%
+echo  ç¦…é“è®¿é—®åœ°å€ï¼š%URL%
 echo.
 netstat -an 2>nul | findstr /c:":80 " | findstr /c:"LISTENING" >nul
-if errorlevel 1 echo [ÌáÊ¾] 80 ¶Ë¿ÚÎ´¼àÌı£¬Apache Î´Æô¶¯³É¹¦¡£
+if errorlevel 1 echo [æç¤º] 80 ç«¯å£æœªç›‘å¬ï¼ŒApache æœªå¯åŠ¨æˆåŠŸã€‚
 netstat -an 2>nul | findstr /c:":3306 " | findstr /c:"LISTENING" >nul
-if errorlevel 1 echo [ÌáÊ¾] 3306 ¶Ë¿ÚÎ´¼àÌı£¬MySQL Î´Æô¶¯³É¹¦¡£
+if errorlevel 1 echo [æç¤º] 3306 ç«¯å£æœªç›‘å¬ï¼ŒMySQL æœªå¯åŠ¨æˆåŠŸã€‚
 echo.
 pause

@@ -37,7 +37,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllTex
 if errorlevel 1 goto :CFGFAIL
 
 rem ---------- 2. 准备运行时目录 ----------
-for %%D in ("%ROOT%\xampp\apache\logs" "%ROOT%\xampp\php\logs" "%ROOT%\xampp\tmp" "%ROOT%\xampp\htdocs" "%ROOT%\xampp\zentao\tmp" "%ROOT%\xampp\zentao\www\data\upload" "%ROOT%\xampp\zentao\www\data\image" "%ROOT%\xampp\zentao\www\data\course") do (
+for %%D in ("%ROOT%\xampp\apache\conf\sites" "%ROOT%\xampp\apache\logs" "%ROOT%\xampp\php\logs" "%ROOT%\xampp\tmp" "%ROOT%\xampp\htdocs" "%ROOT%\xampp\zentao\tmp" "%ROOT%\xampp\zentao\www\data\upload" "%ROOT%\xampp\zentao\www\data\image" "%ROOT%\xampp\zentao\www\data\course") do (
   if not exist "%%~D" mkdir "%%~D" >nul 2>nul
 )
 

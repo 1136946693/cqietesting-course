@@ -1,0 +1,45 @@
+{
+ "verifiedAt": "2026-12-29T11:58:47+08:00",
+ "source": "local ZenTao MariaDB zentao.zt_bug (read-only)",
+ "records": [
+  {
+   "id": "5",
+   "product": "1",
+   "title": "患者管理列表为空，并提示“请求失败，请联系管理员！”",
+   "severity": "3",
+   "pri": "3",
+   "type": "codeerror",
+   "status": "active",
+   "subStatus": "",
+   "openedBy": "249970931",
+   "openedDate": "2026-12-29 09:47:19",
+   "assignedTo": ""
+  },
+  {
+   "id": "6",
+   "product": "1",
+   "title": "护士管理列表为空，已有护士档案不显示",
+   "severity": "3",
+   "pri": "3",
+   "type": "codeerror",
+   "status": "active",
+   "subStatus": "",
+   "openedBy": "249970931",
+   "openedDate": "2026-12-29 09:47:20",
+   "assignedTo": ""
+  },
+  {
+   "id": "7",
+   "product": "1",
+   "title": "家属管理筛选和分页不生效",
+   "severity": "3",
+   "pri": "3",
+   "type": "codeerror",
+   "status": "active",
+   "subStatus": "",
+   "openedBy": "249970931",
+   "openedDate": "2026-12-29 09:47:21",
+   "assignedTo": ""
+  }
+ ]
+}

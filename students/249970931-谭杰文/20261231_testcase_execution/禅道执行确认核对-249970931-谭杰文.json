@@ -1,0 +1,80 @@
+{
+ "verifiedAt": "2026-12-29T11:17:44+08:00",
+ "zentao": "http://127.0.0.1/zentao/",
+ "api": "POST /api.php/v1/testcases/{id}/results (official ZenTao 18.0 testresults entry -> testtask->runCase / createResult)",
+ "productId": 1,
+ "importedCases": 1188,
+ "executionResultCounts": {
+  "pass": 15,
+  "fail": 3,
+  "blocked": 1170
+ },
+ "resultMeaning": {
+  "pass": "通过（15条真正核验通过）",
+  "fail": "失败（3条真正核验未通过，均已关联禅道缺陷）",
+  "blocked": "阻塞（对应本地签名记录中的“跳过”1170条；测试用例不可执行/前置阻塞/数据不足，不是产品失败）"
+ },
+ "runner": "249970931",
+ "lastRunnerName": "谭杰文",
+ "resultTimeRangeUTC8": [
+  "2026-12-29 11:10:12",
+  "2026-12-29 11:16:50"
+ ],
+ "ztTestCaseRowsUpdated": 1188,
+ "zt_testresultRows": 1188,
+ "ztActionRunRows": 1188,
+ "stepLevel": {
+  "firstStep": "pass/fail/blocked = caseResult，并写入完整实际结果（含证据）",
+  "remainingSteps": "pass用例=符合预期；fail用例=未继续判定(n/a)；blocked用例=未执行(n/a)"
+ },
+ "failCaseLinks": [
+  {
+   "zentaoCaseId": 43,
+   "title": "组织管理 → 患者管理列表查询-默认列表加载",
+   "sourceFile": "01-系统管理/患者管理需求细化文档-249970931-谭杰文-评审修订版.testcases.json",
+   "sourceCaseId": "TC-RV-002",
+   "bugId": "5"
+  },
+  {
+   "zentaoCaseId": 243,
+   "title": "组织管理域：医护管理列表查询-默认列表加载",
+   "sourceFile": "02-组织管理/医护管理需求细化文档-249970931-谭杰文-评审修订版.testcases.json",
+   "sourceCaseId": "TC-RV-002",
+   "bugId": "6"
+  },
+  {
+   "zentaoCaseId": 387,
+   "title": "组织管理—家属管理；左侧导航“组织管理 → 家属管理”，与护士管理、患者管理并列列表查询-组合筛选",
+   "sourceFile": "02-组织管理/家属管理需求细化文档-249970931-谭杰文-评审修订版.testcases.json",
+   "sourceCaseId": "TC-RV-003",
+   "bugId": "7"
+  }
+ ],
+ "passCaseIds": [
+  131,
+  132,
+  282,
+  283,
+  386,
+  654,
+  655,
+  743,
+  744,
+  852,
+  853,
+  937,
+  1071,
+  1072,
+  1112
+ ],
+ "bugLinksFromZentaoAPI": {
+  "5": 43,
+  "6": 243,
+  "7": 387
+ },
+ "notes": [
+  "未创建测试单，记录为用例直接执行结果(zt_testresult.run=0)。",
+  "全部记录由导入后的学生账号249970931通过禅道Token提交执行结果API产生；每条case均得到1条testresult。",
+  "三个失败用例已在zt_bug.case关联既有缺陷#5/#6/#7，禅道API testcases/{id}的toBugs已返回对应缺陷。"
+ ]
+}

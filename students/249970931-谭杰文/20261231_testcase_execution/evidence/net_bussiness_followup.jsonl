@@ -1,0 +1,1 @@
+﻿{"url":"http://127.0.0.1:8091/api/recordFollowUp/queryBasicRecordByPage","method":"POST","postData":"{\"currentPage\":1,\"pageSize\":10}","status":200,"body":"{\"success\":true,\"code\":\"SUCCESS\",\"message\":\"成功\",\"total\":0,\"data\":{\"page\":1,\"totalCount\":0,\"pageSize\":10,\"list\":[]}}","responseUrl":"http://127.0.0.1:8091/api/recordFollowUp/queryBasicRecordByPage"}

@@ -30,10 +30,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "28bd60be53e6053b9cbfbca3976fead9",
       "bugId": ""
     },
     {
@@ -57,10 +60,13 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "e798312331f7e0bff798fe0be165e680",
       "bugId": ""
     },
     {
@@ -84,10 +90,13 @@
         "列表条数不变"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "ad1b6ff2b6cb79e2592f010e8b95615e",
       "bugId": ""
     },
     {
@@ -111,10 +120,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "005043f0b0e6b1c8e2203b258f2c1c06",
       "bugId": ""
     },
     {
@@ -138,10 +150,13 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "62424a4216dc9a47550dd2e25d6eb2f1",
       "bugId": ""
     },
     {
@@ -165,10 +180,13 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "543ece50aee379ad38f97bdc32262007",
       "bugId": ""
     },
     {
@@ -193,10 +211,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "3c6be4dbc9256057adfd296dd942113b",
       "bugId": ""
     },
     {
@@ -220,10 +241,13 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "b2edeb431751452457bec114801cd6fa",
       "bugId": ""
     },
     {
@@ -247,10 +271,13 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "60da021a9931b5e1690cafd49ea14765",
       "bugId": ""
     },
     {
@@ -274,10 +301,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "637ec27c7d844a2e4caa90151c37d3c3",
       "bugId": ""
     },
     {
@@ -302,10 +332,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "bd718aba26665caaeab58a7a47e44f36",
       "bugId": ""
     },
     {
@@ -329,10 +362,13 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "5a838f9a356efd48db7cfbfcc4abffa0",
       "bugId": ""
     },
     {
@@ -356,10 +392,13 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "6058cf7ebd023d75aaa12b8baf32651f",
       "bugId": ""
     },
     {
@@ -383,10 +422,13 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "8edda47d1bdd64db9fdad90dafaabde3",
       "bugId": ""
     },
     {
@@ -411,10 +453,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "fd29cf6aba4267e77107cb73c0afcc22",
       "bugId": ""
     },
     {
@@ -438,10 +483,13 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "6c212b867f606c0de9c5c0785cbfa877",
       "bugId": ""
     },
     {
@@ -465,10 +513,13 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "c8afe2695adf658c18a278a0c1bd6e4b",
       "bugId": ""
     },
     {
@@ -491,10 +542,13 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "a4b758160eaa4125aafa239bb587e493",
       "bugId": ""
     },
     {
@@ -519,10 +573,13 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "914dbd328a159b320e3c8ea36da8a2b3",
       "bugId": ""
     },
     {
@@ -546,10 +603,13 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "a40ded38b6d2e40c0968f83d5a5efda0",
       "bugId": ""
     },
     {
@@ -573,10 +633,13 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "3e70a58d0fdbe323af26d1e7538f7c73",
       "bugId": ""
     },
     {
@@ -600,10 +663,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "ded565702eea4938dad8c820f1fef08a",
       "bugId": ""
     },
     {
@@ -627,10 +693,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "e13c8a39e0ec5b00c3bd9eba7945329d",
       "bugId": ""
     },
     {
@@ -654,10 +723,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "217ff3e954ddae607e548d0f02bc849b",
       "bugId": ""
     },
     {
@@ -681,10 +753,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "6de80a74b4c5b6b508aaa9fed186f5c9",
       "bugId": ""
     },
     {
@@ -708,10 +783,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "2b916f816fe63e47680cf800847ec6df",
       "bugId": ""
     },
     {
@@ -735,10 +813,13 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "e089aafc5187f41e673998098a334560",
       "bugId": ""
     },
     {
@@ -761,10 +842,13 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "59afa17cc27c6427644cb32f196e1239",
       "bugId": ""
     },
     {
@@ -787,10 +871,13 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "27cf3f6a20d04e1fa74a3a3f3018443f",
       "bugId": ""
     },
     {
@@ -812,10 +899,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "721bb54c9fcf3d71e94444f23f1aac54",
       "bugId": ""
     },
     {
@@ -837,10 +927,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "8e842dccbeaea2f0a3333a25a5f29b4b",
       "bugId": ""
     },
     {
@@ -862,10 +955,13 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "1df7b42dbba98b3e3ec07d14b4bd43de",
       "bugId": ""
     },
     {
@@ -886,10 +982,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "6b177b2713ed0d7e397e2d31d32f729e",
       "bugId": ""
     },
     {
@@ -910,10 +1009,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "ce53c20b281c2696ec17ec949c8125f7",
       "bugId": ""
     },
     {
@@ -934,10 +1036,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "a8cbf453430000280a7c65f76c578f0c",
       "bugId": ""
     },
     {
@@ -958,10 +1063,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "0b487e50368afaf1b0988bcde24309b1",
       "bugId": ""
     },
     {
@@ -982,10 +1090,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "27a0b0a7136c5581c5159f5de87df19c",
       "bugId": ""
     },
     {
@@ -1006,10 +1117,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "3006da3a44d5f82b6d31932981a48faa",
       "bugId": ""
     },
     {
@@ -1030,10 +1144,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "c0a9b7e269f407d755aa734c59e69898",
       "bugId": ""
     },
     {
@@ -1054,10 +1171,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "f95ddff25506c39a6c7e32f49df2fab9",
       "bugId": ""
     },
     {
@@ -1078,10 +1198,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "2910fd573cb3d33723a70695198314d1",
       "bugId": ""
     },
     {
@@ -1102,10 +1225,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "5013452198e97d8aff0caf24218e13cf",
       "bugId": ""
     },
     {
@@ -1126,10 +1252,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-06",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "84cb7fefa5c79d3b56ea4ae256133365",
       "bugId": ""
     },
     {
@@ -1150,10 +1279,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-07",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "082b43e855aeae64e94afc8ca4525388",
       "bugId": ""
     },
     {
@@ -1174,10 +1306,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-08",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "a5c6becd8c7928f38dba1b461b433fa2",
       "bugId": ""
     },
     {
@@ -1198,10 +1333,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-09",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "65aa880656dc5e4ebb97865c44849c82",
       "bugId": ""
     },
     {
@@ -1222,10 +1360,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-10",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "2dd8419129e8b14006114b0132eb7145",
       "bugId": ""
     },
     {
@@ -1246,10 +1387,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-11",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "c54bd7303d2de2beed35c19bd2d35277",
       "bugId": ""
     },
     {
@@ -1270,10 +1414,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-12",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "5c1ea4e5384ba8f372b5d1d8cc748c5e",
       "bugId": ""
     },
     {
@@ -1294,10 +1441,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-13",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "cf99046530708294e65307293dc4f0de",
       "bugId": ""
     },
     {
@@ -1318,10 +1468,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-14",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "5ce1feedddd8ed383106f2bf541f4fa7",
       "bugId": ""
     },
     {
@@ -1342,10 +1495,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "TC-SURG-15",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "5b618576ee80dc86c0ea1eb7f5ad9edd",
       "bugId": ""
     },
     {
@@ -1366,10 +1522,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "UC-ORG-08 手术信息管理",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "173b1ac1401af06f63c2cae858f175c1",
       "bugId": ""
     },
     {
@@ -1390,10 +1549,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "UC-FOL-06 录入手术信息",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "89eafa28bac42b60475e0c40b4de9c75",
       "bugId": ""
     },
     {
@@ -1414,10 +1576,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "UC-FOL-05/07/08/09（计划前置/宣教/记录/问卷）",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "cd82f0423bbd15d798d52b3abd4c1427",
       "bugId": ""
     },
     {
@@ -1438,10 +1603,13 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "FR编号",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "0108e11f7b41e272a77e63826b6cfaf6",
       "bugId": ""
     },
     {
@@ -1463,10 +1631,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "b87d1c59c9da3607bbc19a935e1883e7",
       "bugId": ""
     },
     {
@@ -1488,10 +1659,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "86ad85e0a09fa3be5cc2ffb336bf4dff",
       "bugId": ""
     },
     {
@@ -1513,10 +1687,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "5dc9370f0944357bbd1d9ada5463d706",
       "bugId": ""
     },
     {
@@ -1538,10 +1715,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "799637ca4c461472bd03012b4a861422",
       "bugId": ""
     },
     {
@@ -1563,10 +1743,13 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
-      "actual": "",
-      "executor": "",
-      "executedAt": "",
+      "status": "跳过",
+      "actual": "跳过（用例缺陷/不可执行，不计为产品未通过）：当前部署的PC管理端没有独立的“手术信息管理”菜单/列表页面，只有 /api/medicalInformation/getOperationInfo、inputMedicalInfo、updateMedicalInfo 接口且依赖已建档并绑定的患者；用例只给出“进入手术信息管理与录入手术信息页面”及列表查询泛化步骤，未给出可操作入口、患者与手术字段数据，无法按步骤执行。",
+      "executor": "谭杰文",
+      "studentId": "249970931",
+      "executedAt": "2026-12-29 09:50:54",
+      "deviceId": "2930-D900-7157-73B4",
+      "signature": "cdf7861f47be9496b6f9660539271557",
       "bugId": ""
     }
   ],

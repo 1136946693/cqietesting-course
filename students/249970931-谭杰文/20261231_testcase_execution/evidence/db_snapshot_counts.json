@@ -1,0 +1,24 @@
+{
+ "database": "stoma (MariaDB on 127.0.0.1:3307, xampp)",
+ "exactCounts": {
+  "base_user_info": 1,
+  "base_nurse_info": 7,
+  "base_patient_info": 24,
+  "base_nurse_patient": 24,
+  "medical_information": 7,
+  "medical_authorized_hospital": 2,
+  "medical_department": 2,
+  "base_dependents_info": 1,
+  "record_template": 7,
+  "record_problem": 91,
+  "record_follow_up": 0,
+  "active_info": 1,
+  "essay_knowledge_push": 4,
+  "data_dictionary": 93,
+  "chat_consultation_record": 19
+ },
+ "referentialCheck": {
+  "base_nurse_info_user_ids": "105,107,122,123,137,163,164",
+  "base_user_info_ids": "1"
+ }
+}

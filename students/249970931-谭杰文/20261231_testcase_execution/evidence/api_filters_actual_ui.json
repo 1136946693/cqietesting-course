@@ -1,0 +1,1060 @@
+[
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "userName": null,
+   "hospitalName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": "1",
+     "openId": null,
+     "userName": "admin",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "phoneNumber": "15088889999",
+     "role": "005888",
+     "roleName": "管理员",
+     "status": true,
+     "headUrl": "upload/header1.jpg"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "userName": "admin",
+   "hospitalName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": "1",
+     "openId": null,
+     "userName": "admin",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "phoneNumber": "15088889999",
+     "role": "005888",
+     "roleName": "管理员",
+     "status": true,
+     "headUrl": "upload/header1.jpg"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "userName": "不存在",
+   "hospitalName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "userName": null,
+   "hospitalName": "第一"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": "1",
+     "openId": null,
+     "userName": "admin",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "phoneNumber": "15088889999",
+     "role": "005888",
+     "roleName": "管理员",
+     "status": true,
+     "headUrl": "upload/header1.jpg"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "userName": null,
+   "hospitalName": "不存在"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "userName": "admin",
+   "hospitalName": "第一"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": "1",
+     "openId": null,
+     "userName": "admin",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "phoneNumber": "15088889999",
+     "role": "005888",
+     "roleName": "管理员",
+     "status": true,
+     "headUrl": "upload/header1.jpg"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "userName": "不存在",
+   "hospitalName": "不存在"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseUserInfo/page",
+  "payload": {
+   "currentPage": 2,
+   "pageSize": 1,
+   "userName": null,
+   "hospitalName": "第一"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": "1",
+     "openId": null,
+     "userName": "admin",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "phoneNumber": "15088889999",
+     "role": "005888",
+     "roleName": "管理员",
+     "status": true,
+     "headUrl": "upload/header1.jpg"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": null,
+   "phoneNumber": null,
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": [
+    {
+     "id": "1",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第一医院",
+     "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+     "phoneNumber": "023-68811360",
+     "address": "重庆市渝中区袁家岗友谊路1号",
+     "authorized": 1,
+     "link": "http://www.cq12320.cn/",
+     "authorizedBeginTime": "2024-02-22 12:00:00",
+     "authorizedEndTime": "2069-02-22 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-02-22 15:24:31"
+    },
+    {
+     "id": "2",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第二人民医院",
+     "logoUrl": "upload/c3e0334558fb444882d05ebe4482e30a.png",
+     "phoneNumber": "023-63693138",
+     "address": "重庆市渝中区临江路74号",
+     "authorized": 2,
+     "link": "https://www.sahcqmu.com/",
+     "authorizedBeginTime": "2024-07-01 12:00:00",
+     "authorizedEndTime": "2024-07-31 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-07-15 14:24:09"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": "第一",
+   "phoneNumber": null,
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": [
+    {
+     "id": "1",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第一医院",
+     "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+     "phoneNumber": "023-68811360",
+     "address": "重庆市渝中区袁家岗友谊路1号",
+     "authorized": 1,
+     "link": "http://www.cq12320.cn/",
+     "authorizedBeginTime": "2024-02-22 12:00:00",
+     "authorizedEndTime": "2069-02-22 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-02-22 15:24:31"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": "不存在",
+   "phoneNumber": null,
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": null,
+   "phoneNumber": "023-68811360",
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": [
+    {
+     "id": "1",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第一医院",
+     "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+     "phoneNumber": "023-68811360",
+     "address": "重庆市渝中区袁家岗友谊路1号",
+     "authorized": 1,
+     "link": "http://www.cq12320.cn/",
+     "authorizedBeginTime": "2024-02-22 12:00:00",
+     "authorizedEndTime": "2069-02-22 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-02-22 15:24:31"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": null,
+   "phoneNumber": "000",
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": "第一",
+   "phoneNumber": "023-68811360",
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": [
+    {
+     "id": "1",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第一医院",
+     "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+     "phoneNumber": "023-68811360",
+     "address": "重庆市渝中区袁家岗友谊路1号",
+     "authorized": 1,
+     "link": "http://www.cq12320.cn/",
+     "authorizedBeginTime": "2024-02-22 12:00:00",
+     "authorizedEndTime": "2069-02-22 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-02-22 15:24:31"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": "第一",
+   "phoneNumber": "000",
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/list",
+  "payload": {
+   "name": "不存在",
+   "phoneNumber": "不同时存在",
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": null,
+   "phoneNumber": null,
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 2,
+   "data": [
+    {
+     "id": "1",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第一医院",
+     "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+     "phoneNumber": "023-68811360",
+     "address": "重庆市渝中区袁家岗友谊路1号",
+     "authorized": 1,
+     "link": "http://www.cq12320.cn/",
+     "authorizedBeginTime": "2024-02-22 12:00:00",
+     "authorizedEndTime": "2069-02-22 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-02-22 15:24:31"
+    },
+    {
+     "id": "2",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第二人民医院",
+     "logoUrl": "upload/c3e0334558fb444882d05ebe4482e30a.png",
+     "phoneNumber": "023-63693138",
+     "address": "重庆市渝中区临江路74号",
+     "authorized": 2,
+     "link": "https://www.sahcqmu.com/",
+     "authorizedBeginTime": "2024-07-01 12:00:00",
+     "authorizedEndTime": "2024-07-31 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-07-15 14:24:09"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "不存在",
+   "phoneNumber": null,
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": false,
+   "code": "UNKNOWN_ERROR",
+   "message": "参数错误：未知异常，请联系客服"
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "第一",
+   "phoneNumber": "023-68811360",
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": "1",
+     "parentId": "0",
+     "sort": 0,
+     "parentName": null,
+     "code": "000-001",
+     "name": "重庆医科大学附属第一医院",
+     "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+     "phoneNumber": "023-68811360",
+     "address": "重庆市渝中区袁家岗友谊路1号",
+     "authorized": 1,
+     "link": "http://www.cq12320.cn/",
+     "authorizedBeginTime": "2024-02-22 12:00:00",
+     "authorizedEndTime": "2069-02-22 12:00:00",
+     "authorizedPerson": "admin",
+     "createTime": "2024-02-22 15:24:31"
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalAuthorizedHospital/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "第一",
+   "phoneNumber": "000",
+   "createBeginTime": null,
+   "createEndTime": null
+  },
+  "status": 200,
+  "response": {
+   "success": false,
+   "code": "UNKNOWN_ERROR",
+   "message": "参数错误：未知异常，请联系客服"
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalDepartment/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": null,
+   "hospitalId": null,
+   "hospitalName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 2,
+   "data": [
+    {
+     "id": 12,
+     "name": "胃肠外科",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "nurseId": null,
+     "nurseName": null
+    },
+    {
+     "id": 13,
+     "name": "ewqdwd2321312",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "nurseId": null,
+     "nurseName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalDepartment/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "胃肠",
+   "hospitalId": null,
+   "hospitalName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": 12,
+     "name": "胃肠外科",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "nurseId": null,
+     "nurseName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalDepartment/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "不存在",
+   "hospitalId": null,
+   "hospitalName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalDepartment/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": null,
+   "hospitalId": null,
+   "hospitalName": "第一"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 2,
+   "data": [
+    {
+     "id": 12,
+     "name": "胃肠外科",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "nurseId": null,
+     "nurseName": null
+    },
+    {
+     "id": 13,
+     "name": "ewqdwd2321312",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "nurseId": null,
+     "nurseName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalDepartment/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "胃肠",
+   "hospitalId": null,
+   "hospitalName": "第一"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "id": 12,
+     "name": "胃肠外科",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "nurseId": null,
+     "nurseName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalDepartment/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "不存在",
+   "hospitalId": null,
+   "hospitalName": "不存在"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/medicalDepartment/page",
+  "payload": {
+   "currentPage": 2,
+   "pageSize": 1,
+   "name": null,
+   "hospitalId": null,
+   "hospitalName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 2,
+   "data": [
+    {
+     "id": 13,
+     "name": "ewqdwd2321312",
+     "hospitalId": 1,
+     "hospitalName": "重庆医科大学附属第一医院",
+     "nurseId": null,
+     "nurseName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseDependentsInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "patientName": null,
+   "name": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "currentPage": null,
+     "pageSize": null,
+     "id": 3,
+     "phoneNumber": "15088889990",
+     "name": "付1",
+     "relation": "配偶",
+     "patientId": 109,
+     "patientName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseDependentsInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "patientName": null,
+   "name": "付"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "currentPage": null,
+     "pageSize": null,
+     "id": 3,
+     "phoneNumber": "15088889990",
+     "name": "付1",
+     "relation": "配偶",
+     "patientId": 109,
+     "patientName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseDependentsInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "patientName": null,
+   "name": "不存在"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "currentPage": null,
+     "pageSize": null,
+     "id": 3,
+     "phoneNumber": "15088889990",
+     "name": "付1",
+     "relation": "配偶",
+     "patientId": 109,
+     "patientName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseDependentsInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "patientName": "不存在",
+   "name": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "currentPage": null,
+     "pageSize": null,
+     "id": 3,
+     "phoneNumber": "15088889990",
+     "name": "付1",
+     "relation": "配偶",
+     "patientId": 109,
+     "patientName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseDependentsInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "patientName": "不存在",
+   "name": "不存在"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "currentPage": null,
+     "pageSize": null,
+     "id": 3,
+     "phoneNumber": "15088889990",
+     "name": "付1",
+     "relation": "配偶",
+     "patientId": 109,
+     "patientName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseDependentsInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "patientName": "付",
+   "name": "付1"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "currentPage": null,
+     "pageSize": null,
+     "id": 3,
+     "phoneNumber": "15088889990",
+     "name": "付1",
+     "relation": "配偶",
+     "patientId": 109,
+     "patientName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseDependentsInfo/page",
+  "payload": {
+   "currentPage": 2,
+   "pageSize": 10,
+   "patientName": null,
+   "name": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "data": [
+    {
+     "currentPage": null,
+     "pageSize": null,
+     "id": 3,
+     "phoneNumber": "15088889990",
+     "name": "付1",
+     "relation": "配偶",
+     "patientId": 109,
+     "patientName": null
+    }
+   ]
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseNurseInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": null,
+   "departmentName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseNurseInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "Nurse",
+   "departmentName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseNurseInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": "不存在",
+   "departmentName": null
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseNurseInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": null,
+   "departmentName": "胃肠"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ },
+ {
+  "path": "/baseNurseInfo/page",
+  "payload": {
+   "currentPage": 1,
+   "pageSize": 10,
+   "name": null,
+   "departmentName": "不存在"
+  },
+  "status": 200,
+  "response": {
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "data": []
+  },
+  "note": ""
+ }
+]

@@ -1,0 +1,1614 @@
+{
+ "generatedAt": "2026-12-29T11:10:51+08:00",
+ "application": "患者术后随访管理系统 / visit_system",
+ "baseUrl": "http://127.0.0.1:8080 (via nginx http://127.0.0.1:8091/api)",
+ "loginAccount": "admin（手机号 15088889999）",
+ "note": "所有检查为真实的只读 HTTP 请求（POST 查询接口）与只读 SQL 统计；原始页面请求与响应另见 net_*.jsonl。",
+ "checks": [
+  {
+   "group": "login",
+   "description": "admin登录成功",
+   "method": "POST",
+   "path": "/baseUserInfo/login",
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "dataSummary": {
+    "userId": 1,
+    "role": "005888"
+   }
+  },
+  {
+   "group": "用户管理",
+   "description": "默认列表加载(第1页,每页10)",
+   "method": "POST",
+   "path": "/baseUserInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "userName": null,
+    "hospitalName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "openId": null,
+      "userName": "admin",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "phoneNumber": "15088889999",
+      "role": "005888",
+      "roleName": "管理员",
+      "status": true,
+      "headUrl": "upload/header1.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "group": "用户管理",
+   "description": "组合筛选 userName=admin + hospitalName=第一",
+   "method": "POST",
+   "path": "/baseUserInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "userName": "admin",
+    "hospitalName": "第一"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "openId": null,
+      "userName": "admin",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "phoneNumber": "15088889999",
+      "role": "005888",
+      "roleName": "管理员",
+      "status": true,
+      "headUrl": "upload/header1.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "group": "用户管理",
+   "description": "组合筛选 userName=admin + hospitalName=第二",
+   "method": "POST",
+   "path": "/baseUserInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "userName": "admin",
+    "hospitalName": "第二"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "用户管理",
+   "description": "组合筛选 userName=不存在 + hospitalName=不存在",
+   "method": "POST",
+   "path": "/baseUserInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "userName": "不存在",
+    "hospitalName": "不存在"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "用户管理",
+   "description": "单独 userName=admin",
+   "method": "POST",
+   "path": "/baseUserInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "userName": "admin",
+    "hospitalName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "openId": null,
+      "userName": "admin",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "phoneNumber": "15088889999",
+      "role": "005888",
+      "roleName": "管理员",
+      "status": true,
+      "headUrl": "upload/header1.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "group": "用户管理",
+   "description": "单独 hospitalName=第一",
+   "method": "POST",
+   "path": "/baseUserInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "userName": null,
+    "hospitalName": "第一"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "openId": null,
+      "userName": "admin",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "phoneNumber": "15088889999",
+      "role": "005888",
+      "roleName": "管理员",
+      "status": true,
+      "headUrl": "upload/header1.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "group": "用户管理",
+   "description": "补充探测 第2页 pageSize=1（仍返回admin，分页偏移疑似未生效）",
+   "method": "POST",
+   "path": "/baseUserInfo/page",
+   "request": {
+    "currentPage": 2,
+    "pageSize": 1,
+    "userName": null,
+    "hospitalName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "openId": null,
+      "userName": "admin",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "phoneNumber": "15088889999",
+      "role": "005888",
+      "roleName": "管理员",
+      "status": true,
+      "headUrl": "upload/header1.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "group": "医院管理",
+   "description": "默认列表",
+   "method": "POST",
+   "path": "/medicalAuthorizedHospital/list",
+   "request": {
+    "name": null,
+    "phoneNumber": null,
+    "createBeginTime": null,
+    "createEndTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 2,
+    "items": [
+     {
+      "id": "1",
+      "parentId": "0",
+      "sort": 0,
+      "parentName": null,
+      "code": "000-001",
+      "name": "重庆医科大学附属第一医院",
+      "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+      "phoneNumber": "023-68811360",
+      "address": "重庆市渝中区袁家岗友谊路1号",
+      "authorized": 1,
+      "link": "http://www.cq12320.cn/",
+      "authorizedBeginTime": "2024-02-22 12:00:00",
+      "authorizedEndTime": "2069-02-22 12:00:00",
+      "authorizedPerson": "admin",
+      "createTime": "2024-02-22 15:24:31"
+     },
+     {
+      "id": "2",
+      "parentId": "0",
+      "sort": 0,
+      "parentName": null,
+      "code": "000-001",
+      "name": "重庆医科大学附属第二人民医院",
+      "logoUrl": "upload/c3e0334558fb444882d05ebe4482e30a.png",
+      "phoneNumber": "023-63693138",
+      "address": "重庆市渝中区临江路74号",
+      "authorized": 2,
+      "link": "https://www.sahcqmu.com/",
+      "authorizedBeginTime": "2024-07-01 12:00:00",
+      "authorizedEndTime": "2024-07-31 12:00:00",
+      "authorizedPerson": "admin",
+      "createTime": "2024-07-15 14:24:09"
+     }
+    ]
+   }
+  },
+  {
+   "group": "医院管理",
+   "description": "单独 name=第一",
+   "method": "POST",
+   "path": "/medicalAuthorizedHospital/list",
+   "request": {
+    "name": "第一",
+    "phoneNumber": null,
+    "createBeginTime": null,
+    "createEndTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "parentId": "0",
+      "sort": 0,
+      "parentName": null,
+      "code": "000-001",
+      "name": "重庆医科大学附属第一医院",
+      "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+      "phoneNumber": "023-68811360",
+      "address": "重庆市渝中区袁家岗友谊路1号",
+      "authorized": 1,
+      "link": "http://www.cq12320.cn/",
+      "authorizedBeginTime": "2024-02-22 12:00:00",
+      "authorizedEndTime": "2069-02-22 12:00:00",
+      "authorizedPerson": "admin",
+      "createTime": "2024-02-22 15:24:31"
+     }
+    ]
+   }
+  },
+  {
+   "group": "医院管理",
+   "description": "单独 phoneNumber=023-68811360",
+   "method": "POST",
+   "path": "/medicalAuthorizedHospital/list",
+   "request": {
+    "name": null,
+    "phoneNumber": "023-68811360",
+    "createBeginTime": null,
+    "createEndTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "parentId": "0",
+      "sort": 0,
+      "parentName": null,
+      "code": "000-001",
+      "name": "重庆医科大学附属第一医院",
+      "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+      "phoneNumber": "023-68811360",
+      "address": "重庆市渝中区袁家岗友谊路1号",
+      "authorized": 1,
+      "link": "http://www.cq12320.cn/",
+      "authorizedBeginTime": "2024-02-22 12:00:00",
+      "authorizedEndTime": "2069-02-22 12:00:00",
+      "authorizedPerson": "admin",
+      "createTime": "2024-02-22 15:24:31"
+     }
+    ]
+   }
+  },
+  {
+   "group": "医院管理",
+   "description": "组合筛选 name=第一 + phoneNumber=023-68811360",
+   "method": "POST",
+   "path": "/medicalAuthorizedHospital/list",
+   "request": {
+    "name": "第一",
+    "phoneNumber": "023-68811360",
+    "createBeginTime": null,
+    "createEndTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": "1",
+      "parentId": "0",
+      "sort": 0,
+      "parentName": null,
+      "code": "000-001",
+      "name": "重庆医科大学附属第一医院",
+      "logoUrl": "upload/bf2f333f9cae4b989e9d55bbcf5d4a8d.png",
+      "phoneNumber": "023-68811360",
+      "address": "重庆市渝中区袁家岗友谊路1号",
+      "authorized": 1,
+      "link": "http://www.cq12320.cn/",
+      "authorizedBeginTime": "2024-02-22 12:00:00",
+      "authorizedEndTime": "2069-02-22 12:00:00",
+      "authorizedPerson": "admin",
+      "createTime": "2024-02-22 15:24:31"
+     }
+    ]
+   }
+  },
+  {
+   "group": "医院管理",
+   "description": "组合筛选 name=第一 + phoneNumber=000（无匹配）",
+   "method": "POST",
+   "path": "/medicalAuthorizedHospital/list",
+   "request": {
+    "name": "第一",
+    "phoneNumber": "000",
+    "createBeginTime": null,
+    "createEndTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "医院管理",
+   "description": "组合筛选 name=不存在 + phoneNumber=不同时存在（无匹配）",
+   "method": "POST",
+   "path": "/medicalAuthorizedHospital/list",
+   "request": {
+    "name": "不存在",
+    "phoneNumber": "不同时存在",
+    "createBeginTime": null,
+    "createEndTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "医院管理",
+   "description": "name=不存在 仅按名称无匹配",
+   "method": "POST",
+   "path": "/medicalAuthorizedHospital/list",
+   "request": {
+    "name": "不存在",
+    "phoneNumber": null,
+    "createBeginTime": null,
+    "createEndTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "科室管理",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/medicalDepartment/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": null,
+    "hospitalId": null,
+    "hospitalName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 2,
+   "dataSummary": {
+    "_listLength": 2,
+    "items": [
+     {
+      "id": 12,
+      "name": "胃肠外科",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "nurseId": null,
+      "nurseName": null
+     },
+     {
+      "id": 13,
+      "name": "ewqdwd2321312",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "nurseId": null,
+      "nurseName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "科室管理",
+   "description": "单独 name=胃肠",
+   "method": "POST",
+   "path": "/medicalDepartment/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": "胃肠",
+    "hospitalId": null,
+    "hospitalName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": 12,
+      "name": "胃肠外科",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "nurseId": null,
+      "nurseName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "科室管理",
+   "description": "单独 hospitalName=第一",
+   "method": "POST",
+   "path": "/medicalDepartment/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": null,
+    "hospitalId": null,
+    "hospitalName": "第一"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 2,
+   "dataSummary": {
+    "_listLength": 2,
+    "items": [
+     {
+      "id": 12,
+      "name": "胃肠外科",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "nurseId": null,
+      "nurseName": null
+     },
+     {
+      "id": 13,
+      "name": "ewqdwd2321312",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "nurseId": null,
+      "nurseName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "科室管理",
+   "description": "组合筛选 name=胃肠 + hospitalName=第一",
+   "method": "POST",
+   "path": "/medicalDepartment/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": "胃肠",
+    "hospitalId": null,
+    "hospitalName": "第一"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "id": 12,
+      "name": "胃肠外科",
+      "hospitalId": 1,
+      "hospitalName": "重庆医科大学附属第一医院",
+      "nurseId": null,
+      "nurseName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "科室管理",
+   "description": "组合筛选 name=胃肠 + hospitalName=第二（无匹配）",
+   "method": "POST",
+   "path": "/medicalDepartment/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": "胃肠",
+    "hospitalId": null,
+    "hospitalName": "第二"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "科室管理",
+   "description": "组合筛选 name=不存在 + hospitalName=不存在（无匹配）",
+   "method": "POST",
+   "path": "/medicalDepartment/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": "不存在",
+    "hospitalId": null,
+    "hospitalName": "不存在"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "家属管理",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/baseDependentsInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "patientName": null,
+    "name": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "currentPage": null,
+      "pageSize": null,
+      "id": 3,
+      "phoneNumber": "15088889990",
+      "name": "付1",
+      "relation": "配偶",
+      "patientId": 109,
+      "patientName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "家属管理",
+   "description": "组合筛选 name=不存在家属 + patientName=不存在患者",
+   "method": "POST",
+   "path": "/baseDependentsInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "patientName": "不存在患者",
+    "name": "不存在家属"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "currentPage": null,
+      "pageSize": null,
+      "id": 3,
+      "phoneNumber": "15088889990",
+      "name": "付1",
+      "relation": "配偶",
+      "patientId": 109,
+      "patientName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "家属管理",
+   "description": "单独 name=不存在",
+   "method": "POST",
+   "path": "/baseDependentsInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "patientName": null,
+    "name": "不存在"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "currentPage": null,
+      "pageSize": null,
+      "id": 3,
+      "phoneNumber": "15088889990",
+      "name": "付1",
+      "relation": "配偶",
+      "patientId": 109,
+      "patientName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "家属管理",
+   "description": "单独 patientName=不存在",
+   "method": "POST",
+   "path": "/baseDependentsInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "patientName": "不存在",
+    "name": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "currentPage": null,
+      "pageSize": null,
+      "id": 3,
+      "phoneNumber": "15088889990",
+      "name": "付1",
+      "relation": "配偶",
+      "patientId": 109,
+      "patientName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "家属管理",
+   "description": "第2页 currentPage=2,pageSize=10",
+   "method": "POST",
+   "path": "/baseDependentsInfo/page",
+   "request": {
+    "currentPage": 2,
+    "pageSize": 10,
+    "patientName": null,
+    "name": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 1,
+   "dataSummary": {
+    "_listLength": 1,
+    "items": [
+     {
+      "currentPage": null,
+      "pageSize": null,
+      "id": 3,
+      "phoneNumber": "15088889990",
+      "name": "付1",
+      "relation": "配偶",
+      "patientId": 109,
+      "patientName": null
+     }
+    ]
+   }
+  },
+  {
+   "group": "医护管理(护士管理)",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/baseNurseInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": null,
+    "departmentName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "医护管理(护士管理)",
+   "description": "按姓名 name=Nurse",
+   "method": "POST",
+   "path": "/baseNurseInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": "Nurse",
+    "departmentName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "医护管理(护士管理)",
+   "description": "按科室 departmentName=胃肠",
+   "method": "POST",
+   "path": "/baseNurseInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "name": null,
+    "departmentName": "胃肠"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "患者管理",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/basePatientInfo/page",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "patientName": null,
+    "nurseName": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "_listLength": 0,
+    "items": []
+   }
+  },
+  {
+   "group": "问卷管理",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/recordTemplate/queryTemplate",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 7,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1771866699482660864",
+      "title": "OAI-20量表",
+      "desc": "OAI-20量表",
+      "type": "003001",
+      "nurseName": "admin"
+     },
+     {
+      "id": "1773558628339548160",
+      "title": "结直肠癌幸存者社会疏离感测评量表",
+      "desc": "结直肠癌幸存者社会疏离感测评量表",
+      "type": "003001",
+      "nurseName": "admin"
+     }
+    ],
+    "_listLength": 7
+   }
+  },
+  {
+   "group": "问卷管理",
+   "description": "单独 title=OAI",
+   "method": "POST",
+   "path": "/recordTemplate/queryTemplate",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "OAI"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1771866699482660864",
+      "title": "OAI-20量表",
+      "desc": "OAI-20量表",
+      "type": "003001",
+      "nurseName": "admin"
+     }
+    ],
+    "_listLength": 1
+   }
+  },
+  {
+   "group": "问卷管理",
+   "description": "单独 type=003001（默认型）",
+   "method": "POST",
+   "path": "/recordTemplate/queryTemplate",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "type": "003001"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 7,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1771866699482660864",
+      "title": "OAI-20量表",
+      "desc": "OAI-20量表",
+      "type": "003001",
+      "nurseName": "admin"
+     },
+     {
+      "id": "1773558628339548160",
+      "title": "结直肠癌幸存者社会疏离感测评量表",
+      "desc": "结直肠癌幸存者社会疏离感测评量表",
+      "type": "003001",
+      "nurseName": "admin"
+     }
+    ],
+    "_listLength": 7
+   }
+  },
+  {
+   "group": "问卷管理",
+   "description": "组合筛选 title=OAI + type=003001",
+   "method": "POST",
+   "path": "/recordTemplate/queryTemplate",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "OAI",
+    "type": "003001"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1771866699482660864",
+      "title": "OAI-20量表",
+      "desc": "OAI-20量表",
+      "type": "003001",
+      "nurseName": "admin"
+     }
+    ],
+    "_listLength": 1
+   }
+  },
+  {
+   "group": "问卷管理",
+   "description": "组合筛选 title=OAI + type=003002（无匹配）",
+   "method": "POST",
+   "path": "/recordTemplate/queryTemplate",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "OAI",
+    "type": "003002"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "问卷管理",
+   "description": "组合筛选 title=不存在 + type=003001（无匹配）",
+   "method": "POST",
+   "path": "/recordTemplate/queryTemplate",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "不存在",
+    "type": "003001"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "问卷题目管理",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/recordProblem/queryBaseProblemByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 91,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1917864583406682112",
+      "description": "体重（kg）",
+      "questionType": "008002"
+     },
+     {
+      "id": "1917864420780933120",
+      "description": "年龄（岁）",
+      "questionType": "008002"
+     }
+    ],
+    "_listLength": 10
+   }
+  },
+  {
+   "group": "问卷题目管理",
+   "description": "单独 description=体重",
+   "method": "POST",
+   "path": "/recordProblem/queryBaseProblemByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "description": "体重"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1917864583406682112",
+      "description": "体重（kg）",
+      "questionType": "008002"
+     }
+    ],
+    "_listLength": 1
+   }
+  },
+  {
+   "group": "问卷题目管理",
+   "description": "单独 questionType=008002",
+   "method": "POST",
+   "path": "/recordProblem/queryBaseProblemByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "questionType": "008002"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 5,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1917864583406682112",
+      "description": "体重（kg）",
+      "questionType": "008002"
+     },
+     {
+      "id": "1917864420780933120",
+      "description": "年龄（岁）",
+      "questionType": "008002"
+     }
+    ],
+    "_listLength": 5
+   }
+  },
+  {
+   "group": "问卷题目管理",
+   "description": "组合筛选 description=体重 + questionType=008002",
+   "method": "POST",
+   "path": "/recordProblem/queryBaseProblemByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "description": "体重",
+    "questionType": "008002"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": "1917864583406682112",
+      "description": "体重（kg）",
+      "questionType": "008002"
+     }
+    ],
+    "_listLength": 1
+   }
+  },
+  {
+   "group": "问卷题目管理",
+   "description": "组合筛选 description=体重 + questionType=008001（无匹配）",
+   "method": "POST",
+   "path": "/recordProblem/queryBaseProblemByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "description": "体重",
+    "questionType": "008001"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "问卷题目管理",
+   "description": "组合筛选 description=不存在 + questionType=008002（无匹配）",
+   "method": "POST",
+   "path": "/recordProblem/queryBaseProblemByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "description": "不存在",
+    "questionType": "008002"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "随访记录",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/recordFollowUp/queryBasicRecordByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "公益活动(活动管理)",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/activeInfo/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": null,
+    "beginTime": null,
+    "endTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": 7,
+      "title": "“胃”您守护，健康“肠”伴——打造“五心”精品护理",
+      "publisherName": "admin",
+      "reading": 22,
+      "attention": 0,
+      "status": "000002",
+      "beginTime": "2024-07-01 00:00:00",
+      "endTime": "2024-07-31 00:00:00",
+      "personNumber": 100,
+      "createTime": null,
+      "fileurl": "upload/751034ca80e54afe81d736ce07ee8e7a.png",
+      "imageUploadResultDto": null
+     }
+    ],
+    "_listLength": 1
+   }
+  },
+  {
+   "group": "公益活动(活动管理)",
+   "description": "单独 title=胃",
+   "method": "POST",
+   "path": "/activeInfo/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "胃",
+    "beginTime": null,
+    "endTime": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": 7,
+      "title": "“胃”您守护，健康“肠”伴——打造“五心”精品护理",
+      "publisherName": "admin",
+      "reading": 22,
+      "attention": 0,
+      "status": "000002",
+      "beginTime": "2024-07-01 00:00:00",
+      "endTime": "2024-07-31 00:00:00",
+      "personNumber": 100,
+      "createTime": null,
+      "fileurl": "upload/751034ca80e54afe81d736ce07ee8e7a.png",
+      "imageUploadResultDto": null
+     }
+    ],
+    "_listLength": 1
+   }
+  },
+  {
+   "group": "公益活动(活动管理)",
+   "description": "组合筛选 title=胃 + beginTime=2024-07-01 00:00:00 + endTime=2024-07-31 00:00:00",
+   "method": "POST",
+   "path": "/activeInfo/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "胃",
+    "beginTime": "2024-07-01 00:00:00",
+    "endTime": "2024-07-31 00:00:00"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": 7,
+      "title": "“胃”您守护，健康“肠”伴——打造“五心”精品护理",
+      "publisherName": "admin",
+      "reading": 22,
+      "attention": 0,
+      "status": "000002",
+      "beginTime": "2024-07-01 00:00:00",
+      "endTime": "2024-07-31 00:00:00",
+      "personNumber": 100,
+      "createTime": null,
+      "fileurl": "upload/751034ca80e54afe81d736ce07ee8e7a.png",
+      "imageUploadResultDto": null
+     }
+    ],
+    "_listLength": 1
+   }
+  },
+  {
+   "group": "公益活动(活动管理)",
+   "description": "组合筛选 title=不存在 + 同日期范围（无匹配）",
+   "method": "POST",
+   "path": "/activeInfo/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "不存在",
+    "beginTime": "2024-07-01 00:00:00",
+    "endTime": "2024-07-31 00:00:00"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "公益活动(活动管理)",
+   "description": "组合筛选 title=胃 + 2030年日期范围（无匹配）",
+   "method": "POST",
+   "path": "/activeInfo/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "胃",
+    "beginTime": "2030-01-01 00:00:00",
+    "endTime": "2030-01-31 00:00:00"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "公益活动(活动管理)",
+   "description": "补充探测 title=胃 + endTime=2024-07-31 23:59:59（与活动结束时间00:00:00同一天却无结果，日期范围条件疑似写反）",
+   "method": "POST",
+   "path": "/activeInfo/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "胃",
+    "beginTime": "2024-07-01 00:00:00",
+    "endTime": "2024-07-31 23:59:59"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  },
+  {
+   "group": "宣教知识(护理知识)",
+   "description": "默认列表加载",
+   "method": "POST",
+   "path": "/knowledgePush/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": null
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 4,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": 2,
+      "title": "造口袋正确佩戴的方法和技巧：揭除﹣检查﹣戴",
+      "imageUrl": null,
+      "publisherName": "admin",
+      "reading": 37,
+      "attention": 0,
+      "status": "000002",
+      "createTime": "2024-07-17 12:15:41",
+      "fileurl": "upload/1a00cf71f72b403c99aa092012510f75.jpg"
+     },
+     {
+      "id": 3,
+      "title": "患者的皮肤护理",
+      "imageUrl": null,
+      "publisherName": "admin",
+      "reading": 23,
+      "attention": 0,
+      "status": "000002",
+      "createTime": "2024-07-17 12:16:20",
+      "fileurl": "upload/a8b405adc29c4f9cabceff9f43062c05.png"
+     }
+    ],
+    "_listLength": 4
+   }
+  },
+  {
+   "group": "宣教知识(护理知识)",
+   "description": "单独 title=护理",
+   "method": "POST",
+   "path": "/knowledgePush/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "护理"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 2,
+    "pageSize": 10,
+    "list": [
+     {
+      "id": 3,
+      "title": "患者的皮肤护理",
+      "imageUrl": null,
+      "publisherName": "admin",
+      "reading": 23,
+      "attention": 0,
+      "status": "000002",
+      "createTime": "2024-07-17 12:16:20",
+      "fileurl": "upload/a8b405adc29c4f9cabceff9f43062c05.png"
+     },
+     {
+      "id": 4,
+      "title": "肠造口患者须知-分类及护理",
+      "imageUrl": null,
+      "publisherName": "admin",
+      "reading": 22,
+      "attention": 0,
+      "status": "000002",
+      "createTime": "2024-07-17 15:17:42",
+      "fileurl": "upload/3d76f0bfc45d4c3198c0dc072348d5f6.jpg"
+     }
+    ],
+    "_listLength": 2
+   }
+  },
+  {
+   "group": "宣教知识(护理知识)",
+   "description": "title=不存在（无匹配）",
+   "method": "POST",
+   "path": "/knowledgePush/queryByPage",
+   "request": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "title": "不存在"
+   },
+   "http": 200,
+   "success": true,
+   "code": "SUCCESS",
+   "message": "成功",
+   "total": 0,
+   "dataSummary": {
+    "page": 1,
+    "totalCount": 0,
+    "pageSize": 10,
+    "list": [],
+    "_listLength": 0
+   }
+  }
+ ],
+ "database": {
+  "database": "stoma (MariaDB on 127.0.0.1:3307, xampp)",
+  "exactCounts": {
+   "base_user_info": 1,
+   "base_nurse_info": 7,
+   "base_patient_info": 24,
+   "base_nurse_patient": 24,
+   "medical_information": 7,
+   "medical_authorized_hospital": 2,
+   "medical_department": 2,
+   "base_dependents_info": 1,
+   "record_template": 7,
+   "record_problem": 91,
+   "record_follow_up": 0,
+   "active_info": 1,
+   "essay_knowledge_push": 4,
+   "data_dictionary": 93,
+   "chat_consultation_record": 19
+  },
+  "referentialCheck": {
+   "base_nurse_info_user_ids": "105,107,122,123,137,163,164",
+   "base_user_info_ids": "1"
+  }
+ }
+}

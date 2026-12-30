@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>测试用例执行说明与缺陷清单-249970931-谭杰文</title>
+<style>
+body{margin:0;padding:28px 22px 60px;background:#F6F8FA;color:#24292F;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;line-height:1.8}
+.wrap{max-width:1220px;margin:0 auto;background:#fff;padding:30px 38px 46px;border:1px solid #D0D7DE;border-radius:12px}
+h1{font-size:27px;margin:0 0 4px;color:#0B3B8C}h2{font-size:19px;margin:32px 0 10px;padding-left:11px;border-left:5px solid #2563EB}
+h3{font-size:16px;margin:20px 0 6px}.sub{color:#57606A;font-size:13px}.who{background:#E8F1FF;border:1px solid #BFD7FF;border-left:6px solid #2563EB;border-radius:8px;padding:10px 16px;margin:14px 0;font-size:16px;color:#1E3A8A}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.card{flex:1;min-width:110px;border:1px solid #D0D7DE;border-radius:9px;padding:9px 14px;background:#fff}
+.card .k{font-size:12px;color:#57606A}.card .v{font-size:25px;font-weight:bold}
+.note{background:#FFF8E6;border-left:5px solid #D97706;border-radius:8px;padding:11px 16px;margin:12px 0}.good{background:#F0FFF4;border-left:5px solid #2DA44E;padding:10px 16px;border-radius:8px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}th,td{border:1px solid #D0D7DE;padding:6px 8px;text-align:center;vertical-align:top}th{background:#F0F1F3}
+td:nth-child(1){text-align:left}.badge{display:inline-block;color:#fff;border-radius:11px;padding:1px 10px;font-size:12px;font-weight:bold}.pass{color:#2DA44E;font-weight:bold}.fail{color:#CF222E;font-weight:bold}.skip{color:#B45309;font-weight:bold}
+details summary{cursor:pointer;color:#2563EB;text-align:left}.actual{text-align:left;background:#F6F8FA;border:1px solid #E5E7EB;border-radius:6px;padding:8px 10px;margin-top:5px;white-space:pre-wrap;line-height:1.75}
+.bug{border:1px solid #D0D7DE;border-left:5px solid #CF222E;border-radius:9px;padding:12px 18px;margin:14px 0;background:#fff}.bug-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px}.bug-id{background:#CF222E;color:#fff;border-radius:6px;padding:1px 9px;font-weight:bold}.pill{font-size:12px;border:1px solid #D0D7DE;border-radius:10px;padding:1px 9px;color:#57606A}.meta{color:#57606A;font-size:12px;margin:6px 0}.num{text-align:right}a{color:#0969DA}.two{display:flex;gap:18px;flex-wrap:wrap}.two>div{flex:1;min-width:320px}.obs{color:#57606A;font-size:13px}code{background:#EEF1F4;border-radius:4px;padding:1px 5px}
+</style></head><body><div class="wrap">
+<h1>测试用例执行说明与缺陷清单</h1>
+<div class="sub">学生：谭杰文　学号：249970931　｜　被测项目：患者术后随访管理系统（D:\jmeter_result\visit_system）　｜　执行日期：2026-12-29　｜　报告生成：2026-12-29 11:58</div>
+<div class="who"><span>执行人：<b>谭杰文</b></span>　<span>学号：<b>249970931</b></span>　<span>使用账号：admin（应用测试账号 15088889999）</span>　<span>本地部署：项目 http://127.0.0.1:8091/ ；禅道 http://127.0.0.1/zentao/</span></div>
+
+<h2>一、结论先行</h2>
+<div class="cards">
+<div class="card"><div class="k">用例总数</div><div class="v">1188</div></div>
+<div class="card"><div class="k">通过</div><div class="v pass">15</div></div>
+<div class="card"><div class="k">未通过</div><div class="v fail">3</div></div>
+<div class="card"><div class="k">跳过（未判定）</div><div class="v skip">1170</div></div>
+<div class="card"><div class="k">未执行</div><div class="v">0</div></div>
+<div class="card"><div class="k">有效判定用例</div><div class="v">18</div></div>
+<div class="card"><div class="k">有效判定率</div><div class="v">1.5%</div></div>
+</div>
+<div class="note"><b>请务必先读：</b>1188 条用例文件全部已回写状态/实际结果/执行人/时间/设备指纹并签名，插件汇总的“完成率 100%”只表示<b>记录已填写完</b>，不代表 1188 条都被实际测试。经逐条审查，只有 18 条具备可复现的输入与可观察的预期并实际取得了通过/未通过结论（15 通过、3 未通过）；其余 1170 条按插件约定记为“跳过”，其中 <b>1166 条是生成的用例本身不可执行/不适合作出产品判定</b>（模板套话、占位符“[待确认]”“写明·通过”、验收条款/章节号、重复副本等，见第四节），另有 <b>4 条</b>属于被已确认缺陷阻塞或测试数据/步骤条件不足，不计为新的失败。把不可执行用例记成“通过”或“未通过”都会是虚假记录，因此没有这样做。</div>
+<div class="good"><b>已向本地禅道提交本轮确认的 3 个产品缺陷：</b>#5 患者管理默认列表加载失败；#6 护士管理默认列表为空；#7 家属管理组合筛选/分页未生效。三条均由学生本人账号 <code>249970931</code> 提交，状态 active，已回写并签名到对应未通过用例的 bugId。</div>
+
+<h2>二、实际判定的 18 条用例（通过 15 / 未通过 3）</h2>
+<p class="sub">账号：admin（15088889999）。接口经前端同源代理 http://127.0.0.1:8091/api/ → 后端 127.0.0.1:8080；默认页面与交互用无头 Chrome 真实登录操作并留截图/Network 请求，查询证据为对同一接口的真实只读 HTTP 请求及部署库只读 SQL 核对。点击“判定依据”可展开完整实际结果。</p>
+<table><tr><th style="width:19%">用例（文件简称 / 编号）</th><th>类型</th><th>优先级</th><th style="width:63%">判定依据（点击展开）</th><th>禅道缺陷</th></tr>
+<tr><td>01-系统管理/患者管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#CF222E">未通过</span></summary><div class='actual'>未通过。admin登录后进入「系统管理 → 患者管理」，页面默认列表显示“暂无数据”，右上角弹出红色错误“请求失败，请联系管理员！”。浏览器实际请求 POST /api/basePatientInfo/page，体 {currentPage:1,pageSize:10,patientName:null,nurseName:null}，HTTP 200，响应 success=true,code=SUCCESS,total=0,data=[]；而部署库 stoma 的 base_patient_info 表有24条患者档案。应默认展示第一页数据并显示总条数，实际报错且为空，判未通过。证据：evidence/01_patient_list_error.png、evidence/net_patient.jsonl。已提交禅道缺陷#5。</div></details></td><td>5</td></tr>
+<tr><td>01-系统管理/用户管理 / TC-RV-020</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「系统管理 → 用户管理」，不输入筛选条件时默认首屏显示1行：admin｜重庆医科大学附属第一医院｜15088889999｜管理员，底部分页显示“共1条”。页面实际请求 POST /api/baseUserInfo/page，体 {currentPage:1,pageSize:10,userName:null,hospitalName:null}，响应 success=true,total=1,data长度1，与数据库 base_user_info 仅1条admin一致。证据：evidence/ui_mamagement_users.png、evidence/net_mamagement_users.jsonl。</div></details></td><td>—</td></tr>
+<tr><td>01-系统管理/用户管理 / TC-RV-021</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。调用页面实际使用的 POST /api/baseUserInfo/page 做组合筛选：userName=admin 且 hospitalName=第一 → total=1（admin，第一医院）；userName=admin 且 hospitalName=第二 → total=0；userName=不存在 且 hospitalName=不存在 → total=0，success均为true、无报错。单独 userName=admin 返回1条、单独 hospitalName=第一 返回1条，清空其中一个条件后结果集不缩小；无匹配时返回空列表。证据：evidence/api_execution_evidence.json。</div></details></td><td>—</td></tr>
+<tr><td>02-组织管理/医护管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#CF222E">未通过</span></summary><div class='actual'>未通过。admin登录后进入实际对应入口「系统管理 → 护士管理」（需求称医护管理），列表数据区显示“暂无数据”。浏览器实际请求 POST /api/baseNurseInfo/page，体 {currentPage:1,pageSize:10,name:null,departmentName:null}，HTTP 200，响应 success=true,total=0,data=[]；而部署库 stoma 的 base_nurse_info 有7条护士档案（id 33/35/37/39/40/41/42，科室12），base_nurse_patient 有24条绑定关系，medical_information 有7条记录。base_user_info 仅admin一条，7条护士档案的 user_id 105/107/122/123/137/163/164 无对应用户账号。默认首屏未展示已有护士档案，判未通过。证据：evidence/02_nurse_list_empty.png、evidence/net_mamagement_nurse.jsonl。已提交禅道缺陷#6。</div></details></td><td>6</td></tr>
+<tr><td>02-组织管理/医院管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「系统管理 → 医院管理」，未筛选时页面显示2家医院：重庆医科大学附属第一医院、重庆医科大学附属第二人民医院，名称/联系方式/预约链接/创建日期等列有值。浏览器实际请求 POST /api/medicalAuthorizedHospital/list（条件均为空），响应 success=true,data长度2，与数据库 medical_authorized_hospital 2条一致。证据：evidence/ui_mamagement_hospital.png、evidence/net_mamagement_hospital.jsonl。</div></details></td><td>—</td></tr>
+<tr><td>02-组织管理/医院管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。调用页面实际使用的 POST /api/medicalAuthorizedHospital/list 做组合筛选：name=第一 且 phoneNumber=023-68811360 → 1条（重庆医科大学附属第一医院）；name=第一 且 phoneNumber=000 → 0条；name=不存在 且 phoneNumber=不同时存在 → 0条，success均为true、无报错。单独 name=第一 返回1条、单独 phoneNumber=023-68811360 返回1条；清空其中一个条件结果集不被缩小，无匹配时返回空列表。证据：evidence/api_execution_evidence.json。</div></details></td><td>—</td></tr>
+<tr><td>02-组织管理/家属管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「系统管理 → 家属管理」，不输入条件时首屏显示1条：家属付1｜手机号15088889990｜与患者关系配偶，底部分页显示“共1条”。页面实际请求 POST /api/baseDependentsInfo/page，体 {currentPage:1,pageSize:10,patientName:null,name:null}，响应 success=true,total=1,data长度1、首条为付1(id=3)，与数据库 base_dependents_info 1条一致。默认首屏与总数正常。证据：evidence/ui_mamagement_dependents.png、evidence/net_mamagement_dependents.jsonl。（该模块的筛选/翻页问题见同文件 TC-RV-003 与缺陷#7。）</div></details></td><td>—</td></tr>
+<tr><td>02-组织管理/家属管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#CF222E">未通过</span></summary><div class='actual'>未通过。admin登录进入「系统管理 → 家属管理」，页面首屏显示唯一的家属付1（15088889990，配偶，共1条）。在两个筛选框分别输入不存在的患者名称“不存在患者”和家属名称“不存在家属”后点击“搜索”，列表仍显示付1且共1条；浏览器实际请求 POST /api/baseDependentsInfo/page，体 {currentPage:1,pageSize:10,patientName:不存在患者,name:不存在家属}，响应 success=true,total=1，data仍为 id=3、name=付1、phoneNumber=15088889990、relation=配偶。另用接口分别传 name=不存在、patientName=不存在、两者同时不存在，均返回同一条；传 currentPage=2,pageSize=10 仍返回该记录。按名称筛选与分页均未生效，无匹配时没有返回空结果，判未通过。证据：evidence/03_dependents_filter_not_applied.png、evidence/net_mamagement_dependents.jsonl、evidence/api_execution_evidence.json。已提交禅道缺陷#7。</div></details></td><td>7</td></tr>
+<tr><td>02-组织管理/科室管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「系统管理 → 科室管理」，不筛选时页面显示2条：重庆医科大学附属第一医院／胃肠外科、重庆医科大学附属第一医院／ewqdwd2321312，底部分页“共2条”。页面实际请求 POST /api/medicalDepartment/page，体 {currentPage:1,pageSize:10,name:null,hospitalId:null,hospitalName:null}，响应 success=true,total=2,data长度2，与数据库 medical_department 2条一致。证据：evidence/ui_mamagement_department.png、evidence/net_mamagement_department.jsonl。</div></details></td><td>—</td></tr>
+<tr><td>02-组织管理/科室管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。调用页面实际使用的 POST /api/medicalDepartment/page 做组合筛选：name=胃肠 且 hospitalName=第一 → 1条（胃肠外科，属第一医院）；name=胃肠 且 hospitalName=第二 → 0条；name=null 且 hospitalName=第一 → 2条，success均为true、无报错。先按名称+医院得1条，清空名称条件后得2条、结果集扩大；无匹配时返回空列表且不报错。证据：evidence/api_execution_evidence.json。</div></details></td><td>—</td></tr>
+<tr><td>03-随访管理/调查问卷管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「业务管理 → 问卷管理」，默认首屏列出问卷（OAI-20量表、结直肠癌幸存者社会疏离感测评量表、患者积极度量表(PAM)、抑郁自评量表试、造瘘病人自我护理能力评价表等）。页面实际请求 POST /api/recordTemplate/queryTemplate，体 {currentPage:1,pageSize:10}，响应 success=true，data.page=1、data.totalCount=7、data.list长度7、data.pageSize=10，分页信息正常；与数据库 record_template 7条一致。证据：evidence/ui_bussiness_paper.png、evidence/net_bussiness_paper.jsonl。</div></details></td><td>—</td></tr>
+<tr><td>03-随访管理/调查问卷管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。调用页面实际使用的 POST /api/recordTemplate/queryTemplate：title=OAI 且 type=003001 → totalCount=1（OAI-20量表）；title=OAI 且 type=003002 → totalCount=0；title=不存在 → 0；success均为true。单独 title=OAI 返回1条，清空一个条件后结果集不缩小；type=003001单独7条；无匹配时返回空列表且不报错。证据：evidence/api_execution_evidence.json。</div></details></td><td>—</td></tr>
+<tr><td>03-随访管理/问卷题目管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「业务管理 → 问题管理」，默认首屏按每页10条展示题目（体重（kg）、年龄（岁）、1. 对造口的反应、身高（cm）等），页面显示“共91条”。页面实际请求 POST /api/recordProblem/queryBaseProblemByPage，体 {currentPage:1,pageSize:10}，响应 success=true，data.page=1、data.totalCount=91、data.list长度10、data.pageSize=10，分页信息正常；与数据库 record_problem 91条一致。证据：evidence/ui_bussiness_problem.png、evidence/net_bussiness_problem.jsonl。</div></details></td><td>—</td></tr>
+<tr><td>03-随访管理/问卷题目管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。调用页面实际使用的 POST /api/recordProblem/queryBaseProblemByPage 做组合筛选：description=体重 且 questionType=008002 → totalCount=1（体重（kg））；description=体重 且 questionType=008001 → totalCount=0；success均为true。单独 description=体重 返回1条，清空题型条件后结果集不缩小；单独 questionType=008002 返回5条；description=不存在 返回0条空列表且不报错。证据：evidence/api_execution_evidence.json。</div></details></td><td>—</td></tr>
+<tr><td>03-随访管理/随访记录 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「业务管理 → 随访记录」，不输入条件时页面显示“暂无数据”、底部分页“共0条”。页面实际请求 POST /api/recordFollowUp/queryBasicRecordByPage，体 {currentPage:1,pageSize:10}，响应 success=true，data.page=1、data.totalCount=0、data.list=[]；数据库 record_follow_up 实际为0条，空状态与总数0一致。证据：evidence/ui_bussiness_followup.png、evidence/net_bussiness_followup.jsonl。</div></details></td><td>—</td></tr>
+<tr><td>04-消息管理/公益活动发布 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「消息管理 → 活动管理」，默认首屏显示1条活动：“胃”您守护，健康“肠”伴——打造“五心”精品护理，底部分页“共1条”。页面实际请求 POST /api/activeInfo/queryByPage，体 {currentPage:1,pageSize:10,title:null,beginTime:null,endTime:null}，响应 success=true，data.page=1、data.totalCount=1、data.list长度1；与数据库 active_info 1条一致。证据：evidence/ui_message_activity.png、evidence/net_message_activity.jsonl。</div></details></td><td>—</td></tr>
+<tr><td>04-消息管理/公益活动发布 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。调用页面实际使用的 POST /api/activeInfo/queryByPage：title=胃 且 beginTime=2024-07-01 00:00:00 且 endTime=2024-07-31 00:00:00 → totalCount=1（该活动，活动起止为2024-07-01 00:00:00至2024-07-31 00:00:00）；title=不存在 且同一日期范围 → 0条；title=胃 且 beginTime=2030-01-01 00:00:00、endTime=2030-01-31 00:00:00 →0条，success均为true。单独 title=胃 返回1条；清空日期条件后结果仍为1条（不缩小）；无匹配返回空列表且不报错。证据：evidence/api_execution_evidence.json。</div></details></td><td>—</td></tr>
+<tr><td>04-消息管理/宣教知识管理 / TC-RV-002</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#2DA44E">通过</span></summary><div class='actual'>通过。admin登录后进入「消息管理 → 护理知识」，默认首屏展示4条：造口袋正确佩戴的方法和技巧、患者的皮肤护理、肠造口患者须知-分类及护理、造口人士的饮食禁忌，底部分页“共4条”。页面实际请求 POST /api/knowledgePush/queryByPage，体 {currentPage:1,pageSize:10,title:null}，响应 success=true，data.page=1、data.totalCount=4、data.list长度4；与数据库 essay_knowledge_push 4条一致。证据：evidence/ui_message_knowledge.png、evidence/net_message_knowledge.jsonl。</div></details></td><td>—</td></tr>
+</table>
+<div class="note" style="margin-top:14px"><b>如实说明：</b>上述实际判定是在已运行的 Web 管理端、真实接口与部署数据库上完成的黑盒核对；没有对未实际执行的 1170 条声称通过或失败。通过项只覆盖该条用例写明且实际核验的条件；不对未观察到的内容作保证。</div>
+
+<h2>三、4 条已进入核验但未形成通过/未通过结论的用例</h2>
+<table><tr><th style="width:19%">用例</th><th>类型</th><th>优先级</th><th style="width:63%">原因（点击展开）</th><th>关联缺陷</th></tr>
+<tr><td>01-系统管理/患者管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#B45309">跳过</span></summary><div class='actual'>跳过（前置阻塞，不计为独立的筛选失败）：进入「系统管理 → 患者管理」后默认列表即提示“请求失败，请联系管理员！”且接口 total=0（见缺陷#5），无法进入正常筛选结果验证；同一根因已在 TC-RV-002 记为未通过。</div></details></td><td>5</td></tr>
+<tr><td>02-组织管理/医护管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#B45309">跳过</span></summary><div class='actual'>跳过（前置阻塞）：「系统管理 → 护士管理」默认列表为空（/api/baseNurseInfo/page total=0，数据库有7条护士档案但缺对应用户，见缺陷#6），页面没有护士记录可供选择组合筛选条件，无法验证筛选结果、清空条件与无匹配空态。</div></details></td><td>6</td></tr>
+<tr><td>03-随访管理/随访记录 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#B45309">跳过</span></summary><div class='actual'>跳过（测试数据不足）：随访记录接口与数据库均为0条（totalCount=0），没有可同时按患者姓名/护士姓名/状态命中的真实记录，也没有清空条件后结果集扩大的数据基础；只能验证返回空列表，无法验证组合筛选正确性，故不计通过或失败。</div></details></td><td>—</td></tr>
+<tr><td>04-消息管理/宣教知识管理 / TC-RV-003</td><td>功能</td><td>P1</td><td><details><summary><span class="badge" style="background:#B45309">跳过</span></summary><div class='actual'>跳过（步骤与环境不匹配）：实际「消息管理 → 护理知识」页面仅有“标题”一个查询输入框（另有搜索/重置按钮），没有第二个可同时选择的筛选条件；用例未指明第二个条件及取值，无法按‘同时选择两个筛选条件’执行。后端虽支持 status 参数，但页面未提供该控件，不将其算作已执行。</div></details></td><td>—</td></tr>
+</table>
+
+<h2>四、1170 条跳过的原因分布（用例质量审查）</h2>
+<p class="sub">以下仅统计未进入 EXECUTED 的 1166 条用例缺陷类跳过；另有上表 4 条特殊跳过。同一份 .testcases.json 的 qualityGate 虽全部标 ok=true，但实际文本明显不合格，建议回到 testcase-generation 重新生成/人工修订后再补测。本报告不做成绩承诺，只如实记录本轮结果。</p>
+<table><tr><th>跳过原因（用例自身不可执行）</th><th style="width:90px">条数</th><th style="width:80px">占全部</th></tr>
+<tr><td>模板批量套出的异常/边界/状态/导入场景：缺具体字段/取值/并发或日志预期，多处占位[待确认]</td><td class='num'>333</td><td>28.0%</td></tr>
+<tr><td>验收条款清单：只重复标题/章节号/FR编号，无实际输入与步骤</td><td class='num'>258</td><td>21.7%</td></tr>
+<tr><td>模板“正常流程”对查询还要提交保存并核对操作日志，步骤自相矛盾、无可复现输入</td><td class='num'>149</td><td>12.5%</td></tr>
+<tr><td>当前PC管理端无对应页面/菜单（人工咨询或独立手术信息管理），用例未给可操作入口</td><td class='num'>102</td><td>8.6%</td></tr>
+<tr><td>规则复述：未给字段输入值、步骤与唯一阈值</td><td class='num'>70</td><td>5.9%</td></tr>
+<tr><td>重复文件：与01-系统管理/患者管理文件SHA-256完全相同，不重复计数</td><td class='num'>70</td><td>5.9%</td></tr>
+<tr><td>标题/模块被需求评审元讨论整段污染，非可执行对象</td><td class='num'>57</td><td>4.8%</td></tr>
+<tr><td>被测对象为占位/错误文本「写明·通过」，无法对应实际功能</td><td class='num'>41</td><td>3.5%</td></tr>
+<tr><td>性能：目标不是量化指标或为[待确认]，且未准备并发/数据量条件</td><td class='num'>35</td><td>2.9%</td></tr>
+<tr><td>其他泛化列表/筛选模板条目未达到可唯一映射与判定的条件</td><td class='num'>26</td><td>2.2%</td></tr>
+<tr><td>权限-未登录：审计日志无查询入口/观测方法，无法完整判定，未计入通过</td><td class='num'>11</td><td>0.9%</td></tr>
+<tr><td>权限-越权：种子环境只有admin可登录，缺低权限账号与他人数据前置条件</td><td class='num'>11</td><td>0.9%</td></tr>
+<tr><td>其他内容不完整、泛化的生成条目</td><td class='num'>3</td><td>0.3%</td></tr>
+</table>
+<h3>典型证据（用例原文）</h3>
+<ul>
+<li><b>对象是占位文字：</b>《参数配置…testcases.json》全部41条的标题/模块为「写明·通过列表查询-正常流程」等，前置写“具备「写明·通过」相关操作权限”，期望出现「请输入4-20位字母或数字」「XX不能为空」「[待确认]」——并非参数配置的真实字段或规则。</li>
+<li><b>把评审意见/章节号当用例：</b>多条“验收-§五 FR-01、§十二”“验收-源文 §3.2；BR-HM-05；AC-HM-09；B-05”，步骤只有“按验收标准执行：&lt;同一串文字&gt; → 记录实际结果并与标准比对”，预期重复标题；“验收-A 2.2、表2-2”等更是表格编号。</li>
+<li><b>模板拼接产生语义不相干的组合：</b>《用户管理》把“账户新增、修改、停用、重置密码、删除均写入不可篡改日志，留存≥180天”分别套上“必填为空/格式非法或超长/重复提交/停用即时生效/删除策略/账号生成与登录”；《患者管理》把“手机号、身份证号加密存储，展示脱敏”等需求评审发现也做成“正常流程”；《公益活动发布》《宣教知识》还有“验收-没有可观察的验收标准，需求是否完成无法判定”“验收-一条需求内包含多个可独立验证的行为…”这类评审结论。</li>
+<li><b>步骤自相矛盾/无具体输入：</b>列表查询的“正常流程”要求查询→“提交并保存”→核对“操作日志新增一条对应记录”；“异常场景-必填字段为空”只说构造场景并提交，未说哪个字段、填什么；“模板导入成功/超出单次上限500条”没有提供模板文件或数据；性能条目把“安全/日志与审计/可靠性”当实测目标且要求100并发/10万条但未准备。</li>
+<li><b>重复副本：</b>01-系统管理/患者管理…json 与 02-组织管理/患者管理…json 逐字节相同（60269字节，SHA-256前16位 fd0e6327ba9329b5…），后者70条按重复副本跳过，避免双计。</li>
+<li><b>标题被元讨论污染：</b>《患者基本信息…》57条的模块/标题整段拼接“组织管理—患者管理。角色材料称后台入口为‘系统管理—患者管理’；所属模块与菜单分组表述不同，按实际入口核对。”等评审记录；已由实际“系统管理→患者管理”页面测试覆盖该类页面。</li>
+<li><b>管理端无对应入口：</b>实际登录后的菜单是：首页；系统管理（用户管理、医院管理、科室管理、护士管理、患者管理、家属管理）；业务管理（问卷管理、问题管理、护士问卷、随访记录）；消息管理（护理知识、活动管理）。没有“参数配置”“人工咨询”“独立手术信息管理”等页面，相关用例只按想象页面编写。实际“医护管理”对应菜单名为“护士管理”，“调查问卷管理/问卷题目管理/宣教知识管理/公益活动发布”分别对应问卷管理/问题管理/护理知识/活动管理。</li>
+</ul>
+
+<h2>五、已提交禅道的缺陷（本轮 3 条）</h2>
+<p class="sub">本地禅道 http://127.0.0.1/zentao/ ，产品ID 1「造口患者术后回访应用系统」，学生账号 249970931 / 谭杰文。提交字段与插件一致：type=codeerror、openedBuild=trunk、severity=3、pri=3；已从禅道 zt_bug 表核对 openedBy、状态。禅道原有 #1~#4 为历史数据，不是本轮提交，未修改。</p>
+<div class="bug">
+<div class="bug-h"><span class="bug-id">禅道 #5</span><b>患者管理列表为空，并提示“请求失败，请联系管理员！”</b><span class="pill">active · 一般(3) · 优先级中(3) · codeerror</span></div>
+<p class="meta">提交人：249970931（谭杰文）　提交时间：2026-12-29 09:47:19　产品：造口患者术后回访应用系统（ID 1）　禅道详情：<a href="http://127.0.0.1/zentao/bug-view-5.html">bug-view-5.html</a></p>
+<p class="meta">禅道标题：患者管理列表为空，并提示“请求失败，请联系管理员！”</p>
+<p><b>缺陷摘要：</b>患者管理默认列表显示“暂无数据”并提示“请求失败，请联系管理员！”，系统中已有24条患者档案但列表未显示。</p>
+<p><b>关键证据：</b><a href="evidence/01_patient_list_error.png">evidence/01_patient_list_error.png</a>　<a href="evidence/net_patient.jsonl">evidence/net_patient.jsonl</a>　<a href="evidence/api_execution_evidence.json">evidence/api_execution_evidence.json</a></p>
+</div>
+<div class="bug">
+<div class="bug-h"><span class="bug-id">禅道 #6</span><b>护士管理列表为空，已有护士档案不显示</b><span class="pill">active · 一般(3) · 优先级中(3) · codeerror</span></div>
+<p class="meta">提交人：249970931（谭杰文）　提交时间：2026-12-29 09:47:20　产品：造口患者术后回访应用系统（ID 1）　禅道详情：<a href="http://127.0.0.1/zentao/bug-view-6.html">bug-view-6.html</a></p>
+<p class="meta">禅道标题：护士管理列表为空，已有护士档案不显示</p>
+<p><b>缺陷摘要：</b>护士管理默认列表显示“暂无数据”，系统中已有7条护士档案但列表未显示。</p>
+<p><b>关键证据：</b><a href="evidence/02_nurse_list_empty.png">evidence/02_nurse_list_empty.png</a>　<a href="evidence/net_mamagement_nurse.jsonl">evidence/net_mamagement_nurse.jsonl</a>　<a href="evidence/api_execution_evidence.json">evidence/api_execution_evidence.json</a></p>
+</div>
+<div class="bug">
+<div class="bug-h"><span class="bug-id">禅道 #7</span><b>家属管理筛选和分页不生效</b><span class="pill">active · 一般(3) · 优先级中(3) · codeerror</span></div>
+<p class="meta">提交人：249970931（谭杰文）　提交时间：2026-12-29 09:47:21　产品：造口患者术后回访应用系统（ID 1）　禅道详情：<a href="http://127.0.0.1/zentao/bug-view-7.html">bug-view-7.html</a></p>
+<p class="meta">禅道标题：家属管理筛选和分页不生效</p>
+<p><b>缺陷摘要：</b>家属管理筛选不生效：患者名称、家属名称输入不存在的值后搜索仍显示“付1”，共1条；第2页也仍显示同一条记录。</p>
+<p><b>关键证据：</b><a href="evidence/03_dependents_filter_not_applied.png">evidence/03_dependents_filter_not_applied.png</a>　<a href="evidence/net_mamagement_dependents.jsonl">evidence/net_mamagement_dependents.jsonl</a>　<a href="evidence/api_execution_evidence.json">evidence/api_execution_evidence.json</a></p>
+</div>
+
+<h2>六、逐文件统计（与插件生成的 16 份单文件汇总一致）</h2>
+<table><tr><th>目录</th><th>模块/文件简称</th><th>用例数</th><th>通过</th><th>未通过</th><th>跳过</th><th>未执行</th></tr>
+<tr><td>01-系统管理</td><td>参数配置</td><td>41</td><td class='pass'>0</td><td class='fail'>0</td><td class='skip'>41</td><td>0</td></tr>
+<tr><td>01-系统管理</td><td>患者管理</td><td>70</td><td class='pass'>0</td><td class='fail'>1</td><td class='skip'>69</td><td>0</td></tr>
+<tr><td>01-系统管理</td><td>用户管理</td><td>130</td><td class='pass'>2</td><td class='fail'>0</td><td class='skip'>128</td><td>0</td></tr>
+<tr><td>02-组织管理</td><td>医护管理</td><td>39</td><td class='pass'>0</td><td class='fail'>1</td><td class='skip'>38</td><td>0</td></tr>
+<tr><td>02-组织管理</td><td>医院管理</td><td>104</td><td class='pass'>2</td><td class='fail'>0</td><td class='skip'>102</td><td>0</td></tr>
+<tr><td>02-组织管理</td><td>家属管理</td><td>80</td><td class='pass'>1</td><td class='fail'>1</td><td class='skip'>78</td><td>0</td></tr>
+<tr><td>02-组织管理</td><td>患者基本信息</td><td>57</td><td class='pass'>0</td><td class='fail'>0</td><td class='skip'>57</td><td>0</td></tr>
+<tr><td>02-组织管理</td><td>患者管理</td><td>70</td><td class='pass'>0</td><td class='fail'>0</td><td class='skip'>70</td><td>0</td></tr>
+<tr><td>02-组织管理</td><td>手术信息管理与录入手术信息</td><td>61</td><td class='pass'>0</td><td class='fail'>0</td><td class='skip'>61</td><td>0</td></tr>
+<tr><td>02-组织管理</td><td>科室管理</td><td>89</td><td class='pass'>2</td><td class='fail'>0</td><td class='skip'>87</td><td>0</td></tr>
+<tr><td>03-随访管理</td><td>调查问卷管理</td><td>109</td><td class='pass'>2</td><td class='fail'>0</td><td class='skip'>107</td><td>0</td></tr>
+<tr><td>03-随访管理</td><td>问卷题目管理</td><td>85</td><td class='pass'>2</td><td class='fail'>0</td><td class='skip'>83</td><td>0</td></tr>
+<tr><td>03-随访管理</td><td>随访记录</td><td>93</td><td class='pass'>1</td><td class='fail'>0</td><td class='skip'>92</td><td>0</td></tr>
+<tr><td>04-消息管理</td><td>人工咨询</td><td>41</td><td class='pass'>0</td><td class='fail'>0</td><td class='skip'>41</td><td>0</td></tr>
+<tr><td>04-消息管理</td><td>公益活动发布</td><td>41</td><td class='pass'>2</td><td class='fail'>0</td><td class='skip'>39</td><td>0</td></tr>
+<tr><td>04-消息管理</td><td>宣教知识管理</td><td>78</td><td class='pass'>1</td><td class='fail'>0</td><td class='skip'>77</td><td>0</td></tr>
+</table>
+<p class="sub">插件原始生成物（未改动内容）：16 份 <code>&lt;用例文件&gt;-执行汇总.html</code>（单文件饼图/条形图/模块明细）位于本报告同目录的 <code>单文件汇总/&lt;01-系统管理|02-组织管理|03-随访管理|04-消息管理&gt;/</code> 下——两份同名的“患者管理”副本原始文件名相同，故按来源模块分目录保存，避免后生成的重复副本覆盖 01-系统管理的已判定汇总；总体《全部用例执行汇总.html》（1188条总体、失败用例清单、各文件汇总）在本报告同目录。</p>
+
+<h2>七、落盘位置、证据与可复核性</h2>
+<ul>
+<li><b>原始用例已回写：</b><code>D:\software-testing\cqietesting-course\students\249970931-谭杰文\cases\**\*.testcases.json</code>。每条均写入 status / actual / executor=谭杰文 / studentId=249970931 / executedAt=时间 / deviceId / bugId（失败及被阻塞项）/ signature；保留原用例步骤、预期、meta、qualityGate 不变。</li>
+<li><b>插件调用：</b>使用 <code>req-review-suite/plugin/pycharm-testcase-runner/dist/pycharm-testcase-runner.jar</code> 中真实的 <code>TestCaseDocument</code>、<code>ExecutionProof.deviceId()/sign()</code>、<code>SummaryReport.write()/writeAll()</code> 类，由 Java 驱动按插件标记流程批量回写并生成全部汇总 HTML（未修改插件源文件）；PID/进程外无 PyCharm GUI 手工点击，属无头自动化调用，如实说明。</li>
+<li><b>签名回执：</b><a href="执行凭证校验回执.json">执行凭证校验回执.json</a>：1188/1188 条 HMAC-SHA256 重新计算一致，学号/执行人/设备指纹一致；课程 <code>verify_execution.py</code> 对本学生目录判定“通过”（1188条有效、0条未签名/无效/身份不符）。</li>
+<li><b>全量明细：</b><a href="执行记录明细-249970931-谭杰文.csv">执行记录明细-249970931-谭杰文.csv</a>（1188行，可直接筛选/透视）；<a href="禅道缺陷清单-249970931-谭杰文.csv">禅道缺陷清单-249970931-谭杰文.csv</a>（3条，含禅道ID/提交人/时间/标题/摘要）。</li>
+<li><b>截图证据：</b><a href="evidence/01_login_page.png">登录页</a>、<a href="evidence/01_patient_list_error.png">患者管理报错红框</a>、<a href="evidence/02_nurse_list_empty.png">护士管理暂无数据</a>、<a href="evidence/03_dependents_filter_not_applied.png">家属管理输入不存在的双条件后仍显示付1</a>；其余实际页面首屏截图 <code>evidence/ui_*.png</code>。</li>
+<li><b>接口/数据库证据：</b><a href="evidence/api_execution_evidence.json">api_execution_evidence.json</a>（52次真实只读检查的请求、HTTP状态、success/code/message、数据摘要）、<a href="evidence/db_snapshot_counts.json">db_snapshot_counts.json</a>（各表精确行数，如患者24/护士7/用户1/随访0）、各页面真实 Network 请求响应 <code>evidence/net_*.jsonl</code>、<a href="evidence/api_filters_actual_ui.json">api_filters_actual_ui.json</a>。</li>
+<li><b>环境：</b>学生已部署项目在 D:\jmeter_result\visit_system；为执行本轮测试，检查时 ZenTao Apache(80) 未在监听，已启动 CHANDAO xampp Apache；项目后端(8080)、nginx(8091)、Redis(6379) 起初未运行，已启动。数据库使用本地 xampp MariaDB(3307) 的 stoma 库（从项目 stoma.sql 全新导入，25张表）；未改动 ZenTao 旧缺陷。执行期间只读查询与登录等操作未改变业务数据。</li>
+<li><b>探索性观察（不计入上述判定、未提交禅道）：</b>POST /api/baseUserInfo/page 传 currentPage=2&amp;pageSize=1 仍返回第1页唯一记录admin（分页偏移疑似无效）；POST /api/activeInfo/queryByPage 标题=胃 且日期范围 endTime=2024-07-31 23:59:59 时返回0条，而该活动结束时间为2024-07-31 00:00:00，日期范围边界/ge-le 条件疑似写反，需与需求确认；/medicalAuthorizedHospital/page 无匹配时返回UNK2026-12-29 11:58N_ERROR，但实际UI改用/list且/list正常，未按页面缺陷计。详见 api_execution_evidence.json 的“补充探测”。</li>
+</ul>
+<p class="sub">报告生成：2026-12-29 11:58　｜　配套文件均为本轮真实执行产物，不含臆造的通过记录。</p>
+</div></body></html>
